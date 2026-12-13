@@ -16,6 +16,7 @@
 <title>جیب من</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
   :root{
     --bg:#f4f8ff; --bg2:#e6efff; --card:#ffffff; --card2:#eaf2ff;
@@ -331,6 +332,55 @@
     background:rgba(47,123,255,.12);color:var(--blue2);
   }
   .goal-actions button.deposit{background:linear-gradient(135deg,#35d99a,#159a67);color:#fff}
+  /* ---------- ورود / ثبت‌نام ---------- */
+  [hidden]{display:none!important}
+  body.auth-locked{overflow:hidden}
+  body.auth-locked .app,body.auth-locked .bottom-nav{display:none}
+  .auth-screen{
+    position:fixed;inset:0;z-index:100;overflow-y:auto;
+    background:
+      radial-gradient(700px 420px at 85% -80px, rgba(47,123,255,.20), transparent 60%),
+      radial-gradient(600px 500px at -10% 55%, rgba(47,123,255,.10), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+  }
+  .auth-wrap{max-width:560px;margin:0 auto;padding:0 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .auth-hero{
+    margin:0 -16px;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 30px;color:#fff;text-align:center;
+    background:linear-gradient(135deg,#3b8bff,#1a5fe0 65%,#1449b8);
+    border-radius:0 0 30px 30px;box-shadow:0 18px 40px rgba(20,80,220,.35);
+  }
+  .auth-logo{
+    width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;
+    background:linear-gradient(145deg,#ffe9a8,#f2c14e);border:3px solid rgba(255,255,255,.65);
+  }
+  .auth-hero h1{margin:14px 0 0;font-size:1.7rem;font-weight:900}
+  .auth-hero p{margin:4px 0 0;color:#cfe2ff;font-size:.95rem}
+  .auth-card{
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    padding:20px;margin-top:18px;box-shadow:0 12px 32px rgba(26,95,224,.10);
+  }
+  .auth-card input{text-align:left}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-left:54px}
+  .pw-toggle{
+    position:absolute;left:6px;top:50%;transform:translateY(-50%);
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.1rem;
+  }
+  .pw-toggle:active{transform:translateY(-50%) scale(.95)}
+  .auth-msg{color:var(--green);font-size:.9rem;font-weight:700;text-align:center;margin-top:10px;line-height:1.9}
+  .auth-msg:empty{margin-top:0}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .spinner{
+    width:44px;height:44px;margin:18px auto 0;border-radius:50%;
+    border:4px solid rgba(47,123,255,.2);border-top-color:var(--blue);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+  @media (min-width:640px){
+    .auth-wrap{padding-top:18px}
+    .auth-hero{border-radius:30px;margin:0}
+  }
   @media (min-width:640px){
     .app{padding-top:18px}
     .topbar{border-radius:30px;margin:0}
@@ -338,7 +388,48 @@
   }
 </style>
 </head>
-<body>
+<body class="auth-locked">
+<!-- ======== ورود / ثبت‌نام ======== -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-wrap">
+    <div class="auth-hero">
+      <div class="auth-logo" aria-hidden="true">💰</div>
+      <h1>جیب من</h1>
+      <p>پول، تسک و برنامه‌هات همیشه همراهت ☁️</p>
+    </div>
+    <section class="auth-card" aria-label="ورود به حساب">
+      <div id="authLoading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="muted" id="authLoadingText" style="text-align:center;margin:14px 0 0">یه لحظه صبر کن…</p>
+        <button type="button" class="btn" id="authRetry" hidden>تلاش دوباره</button>
+      </div>
+      <div id="authFormWrap" hidden>
+        <div class="segmented" style="margin-top:0" role="tablist" aria-label="ورود یا ثبت‌نام">
+          <button type="button" id="tabLogin" class="active">ورود</button>
+          <button type="button" id="tabSignup">ثبت‌نام</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field">
+            <label for="authEmail">ایمیل</label>
+            <input id="authEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="authPassword">رمز عبور</label>
+            <div class="pw-wrap">
+              <input id="authPassword" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••">
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="نمایش یا پنهان کردن رمز">👁️</button>
+            </div>
+            <p class="muted small" id="pwHint" hidden style="margin:7px 0 0">رمز باید حداقل ۶ حرف باشه.</p>
+          </div>
+          <div class="err" id="authErr" role="alert"></div>
+          <div class="auth-msg" id="authMsg" role="status"></div>
+          <button type="submit" class="btn" id="authSubmit">ورود به جیب من</button>
+        </form>
+        <p class="muted small" style="text-align:center;margin:14px 0 0;line-height:1.9">هرکس حساب و دادهٔ خودش رو داره؛<br>کسی داده‌های تو رو نمی‌بینه 🔒</p>
+      </div>
+    </section>
+  </div>
+</div>
 <div class="app">
   <header class="topbar">
     <div class="top-row">
@@ -346,7 +437,7 @@
       <span class="lang-chip">فا</span>
     </div>
     <div class="greet">
-      <div class="avatar" aria-hidden="true">م</div>
+      <div class="avatar" id="avatarLetter" aria-hidden="true">م</div>
       <div>
         <h1 id="greetTitle">سلام مهدی 😎</h1>
         <p>امروزم می‌ترکونیم رفیق 💪</p>
@@ -470,6 +561,13 @@
 
   <!-- ======== بیشتر ======== -->
   <main class="view" id="view-more">
+    <section class="card" id="accountCard">
+      <h2>👤 حساب من</h2>
+      <div class="stat-line"><span>ایمیل</span><b id="accountEmail" dir="ltr"></b></div>
+      <div class="stat-line"><span id="syncStatus">☁️ در حال اتصال…</span></div>
+      <button type="button" class="btn danger" id="logoutBtn">خروج از حساب</button>
+    </section>
+
     <div class="section-title" style="margin-top:20px"><h2>برنامه‌ریزی</h2></div>
 
     <section class="card" id="installCard" hidden>
@@ -691,6 +789,9 @@
 
   /* ---------- ثابت‌ها ---------- */
   var STORE_KEY = "jyb-mn-v1";
+  var OWNER_KEY = "jyb-mn-v1-owner";
+  var SUPABASE_URL = "https://bmchkhmzgewwuaagdjrj.supabase.co";
+  var SUPABASE_KEY = "sb_publishable__cDD5p9OhYRBDbYsNfY8CA_DHaTYvcJ";
   var MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
   var WEEKDAYS = ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
   var EXPENSE_CATS = [
@@ -783,33 +884,124 @@
 
   /* ---------- داده ---------- */
   var state = load();
+  var displayName = "مهدی";
+  function normalizeState(d){
+    d = (d && typeof d==="object") ? d : {};
+    var savings = { goal:(d.savings&&d.savings.goal)||0, saved:(d.savings&&d.savings.saved)||0 };
+    var goals = Array.isArray(d.goals) ? d.goals : null;
+    if(goals===null){
+      goals = savings.goal>0
+        ? [{id:"legacy-goal", title:"هدف پس‌انداز", target:savings.goal, saved:savings.saved, createdAt:Date.now()}]
+        : [];
+    }
+    return {
+      transactions: Array.isArray(d.transactions) ? d.transactions : [],
+      budget: d.budget||0,
+      savings: savings,
+      debts: Array.isArray(d.debts) ? d.debts : [],
+      tasks: Array.isArray(d.tasks) ? d.tasks : [],
+      goals: goals
+    };
+  }
   function load(){
     try{
       var raw = localStorage.getItem(STORE_KEY);
-      if(raw){
-        var d = JSON.parse(raw);
-        var savings = { goal:(d.savings&&d.savings.goal)||0, saved:(d.savings&&d.savings.saved)||0 };
-        var goals = Array.isArray(d.goals) ? d.goals : null;
-        if(goals===null){
-          goals = savings.goal>0
-            ? [{id:"legacy-goal", title:"هدف پس‌انداز", target:savings.goal, saved:savings.saved, createdAt:Date.now()}]
-            : [];
-        }
-        return {
-          transactions: Array.isArray(d.transactions) ? d.transactions : [],
-          budget: d.budget||0,
-          savings: savings,
-          debts: Array.isArray(d.debts) ? d.debts : [],
-          tasks: Array.isArray(d.tasks) ? d.tasks : [],
-          goals: goals
-        };
-      }
+      if(raw) return normalizeState(JSON.parse(raw));
     }catch(e){}
-    return { transactions:[], budget:0, savings:{goal:0,saved:0}, debts:[], tasks:[], goals:[] };
+    return normalizeState(null);
   }
-  function save(){
+  function hasData(s){
+    return !!(s.transactions.length || s.tasks.length || s.goals.length || s.debts.length
+      || s.budget>0 || s.savings.goal>0 || s.savings.saved>0);
+  }
+  var sbClient=null, currentUser=null, enteredUserId=null;
+  var syncTimer=null, syncDirty=false, localRev=0, syncRetryDelay=5000;
+  function setSyncStatus(t){
+    var el=$("syncStatus");
+    if(el) el.textContent=t;
+  }
+  function save(localOnly){
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+    localRev++;
+    if(!localOnly) scheduleSync();
   }
+  function scheduleSync(){
+    if(!currentUser || !sbClient) return;
+    syncDirty=true;
+    setSyncStatus("☁️ در حال همگام‌سازی…");
+    clearTimeout(syncTimer);
+    syncTimer=setTimeout(pushNow, 800);
+  }
+  async function pushNow(){
+    if(!currentUser || !sbClient) return;
+    clearTimeout(syncTimer);
+    var userId=currentUser.id, revAtStart=localRev;
+    var payload=JSON.parse(JSON.stringify(state));
+    try{
+      var res=await sbClient.from("user_data").upsert(
+        {user_id:userId, data:payload, updated_at:new Date().toISOString()},
+        {onConflict:"user_id"}
+      );
+      if(res.error) throw res.error;
+      syncRetryDelay=5000;
+      if(currentUser && currentUser.id===userId){
+        if(localRev===revAtStart){
+          syncDirty=false;
+          setSyncStatus("☁️ همگام شد · داده‌هات آنلاینه");
+        }else{
+          scheduleSync();
+        }
+      }
+    }catch(e){
+      syncDirty=true;
+      setSyncStatus("⚠️ همگام‌سازی نشد؛ اینترنت رو چک کن، خودم دوباره تلاش می‌کنم");
+      if(currentUser && currentUser.id===userId){
+        clearTimeout(syncTimer);
+        syncTimer=setTimeout(pushNow, syncRetryDelay);
+        syncRetryDelay=Math.min(syncRetryDelay*2, 60000);
+      }
+    }
+  }
+  async function syncFromServer(user){
+    var revAtStart=localRev;
+    setSyncStatus("☁️ در حال گرفتن داده‌ها از سرور…");
+    try{
+      var res=await sbClient.from("user_data").select("data").eq("user_id",user.id).maybeSingle();
+      if(res.error) throw res.error;
+      if(!currentUser || currentUser.id!==user.id) return;
+      var serverData=res.data ? res.data.data : null;
+      var serverHas=!!(serverData && typeof serverData==="object"
+        && ("transactions" in serverData || "tasks" in serverData || "goals" in serverData));
+      var owner=null;
+      try{ owner=localStorage.getItem(OWNER_KEY); }catch(e){}
+      if(serverHas){
+        if(localRev!==revAtStart){ scheduleSync(); return; }
+        state=normalizeState(serverData);
+        try{ localStorage.setItem(OWNER_KEY,user.id); }catch(e){}
+        save(true); renderAll();
+        setSyncStatus("☁️ همگام شد · داده‌هات آنلاینه");
+      }else{
+        if(owner && owner!==user.id){
+          state=normalizeState(null);
+          save(true); renderAll();
+        }
+        var hadLocal=hasData(state);
+        try{ localStorage.setItem(OWNER_KEY,user.id); }catch(e){}
+        await pushNow();
+        if(hadLocal && (!owner || owner===user.id) && !syncDirty){
+          toast("داده‌های قبلی‌ت به حسابت منتقل شد ☁️");
+        }
+      }
+    }catch(e){
+      setSyncStatus("⚠️ به سرور وصل نشد؛ فعلاً آفلاین کار می‌کنی");
+    }
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="hidden" && syncDirty) pushNow();
+  });
+  window.addEventListener("online",function(){
+    if(syncDirty) pushNow();
+  });
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
   /* ---------- محاسبات ---------- */
@@ -1379,7 +1571,7 @@
       t.done=true;
     }
     save(); renderAll();
-    toast("آفرین مهدی! انجام شد ⭐+"+fa(10),"برگردون",function(){
+    toast("آفرین "+displayName+"! انجام شد ⭐+"+fa(10),"برگردون",function(){
       if(t.repeat==="daily"){
         t.doneDates=(t.doneDates||[]).filter(function(k){ return k!==occKey; });
       }else{
@@ -1643,9 +1835,13 @@
   /* ---------- شروع ---------- */
   function renderAll(){ renderTasks(); renderGoals(); renderHome(); renderTx(); renderReport(); renderMore(); }
 
-  var hour=now.getHours();
-  var greet = hour<5 ? "شب بخیر" : hour<12 ? "صبح بخیر" : hour<15 ? "ظهر بخیر" : hour<19 ? "عصر بخیر" : "شب بخیر";
-  $("greetTitle").textContent = greet+" مهدی 😎";
+  function updateGreeting(){
+    var hour=new Date().getHours();
+    var greet = hour<5 ? "شب بخیر" : hour<12 ? "صبح بخیر" : hour<15 ? "ظهر بخیر" : hour<19 ? "عصر بخیر" : "شب بخیر";
+    $("greetTitle").textContent = greet+" "+displayName+" 😎";
+    $("avatarLetter").textContent = displayName.charAt(0).toUpperCase();
+  }
+  updateGreeting();
   $("todayLabel").textContent = WEEKDAYS[now.getDay()]+" "+fmtDate(TODAY);
   renderAll();
 
@@ -1657,6 +1853,168 @@
   window.addEventListener("appinstalled", function(){
     $("installCard").hidden = true;
   });
+
+  /* ---------- ورود / ثبت‌نام و همگام‌سازی آنلاین ---------- */
+  var authMode="login";
+  function setAuthMode(mode){
+    authMode=mode;
+    $("tabLogin").classList.toggle("active", mode==="login");
+    $("tabSignup").classList.toggle("active", mode==="signup");
+    $("authSubmit").textContent = mode==="login" ? "ورود به جیب من" : "ساخت حساب 🎉";
+    $("authPassword").setAttribute("autocomplete", mode==="login" ? "current-password" : "new-password");
+    $("pwHint").hidden = mode!=="signup";
+    $("authErr").textContent="";
+  }
+  $("tabLogin").addEventListener("click",function(){ setAuthMode("login"); });
+  $("tabSignup").addEventListener("click",function(){ setAuthMode("signup"); });
+  $("pwToggle").addEventListener("click",function(){
+    var inp=$("authPassword");
+    inp.type = inp.type==="password" ? "text" : "password";
+    inp.focus();
+  });
+  function faAuthError(err){
+    var m=String((err && err.message) || err || "");
+    if(/invalid login credentials/i.test(m)) return "ایمیل یا رمز اشتباهه 😅 دوباره چک کن.";
+    if(/already registered|already exists/i.test(m)) return "این ایمیل قبلاً ثبت‌نام کرده؛ از تب «ورود» وارد شو.";
+    if(/email not confirmed/i.test(m)) return "اول ایمیلت رو تأیید کن 📩 لینک تأیید توی ایمیلته.";
+    if(/password/i.test(m) && /6|least|short/i.test(m)) return "رمز باید حداقل ۶ حرف باشه.";
+    if(/rate limit|too many/i.test(m)) return "یه کم صبر کن و دوباره تلاش کن ⏳";
+    if(/fetch|network|failed/i.test(m)) return "اتصال اینترنت رو چک کن و دوباره تلاش کن 📶";
+    return "یه مشکلی پیش اومد 😅 دوباره تلاش کن.";
+  }
+  function updateDisplayName(user){
+    var email=String((user && user.email) || "").toLowerCase();
+    if(/mahdi|abootorabi|aboturabi/.test(email)){
+      displayName="مهدی";
+    }else{
+      var prefix=email.split("@")[0].split(/[._-]/)[0];
+      displayName = prefix ? prefix.charAt(0).toUpperCase()+prefix.slice(1) : "رفیق";
+    }
+    updateGreeting();
+  }
+  function enterApp(user){
+    currentUser=user;
+    document.body.classList.remove("auth-locked");
+    $("authScreen").hidden=true;
+    $("accountEmail").textContent=user.email||"";
+    updateDisplayName(user);
+    if(enteredUserId!==user.id){
+      enteredUserId=user.id;
+      syncFromServer(user);
+    }
+  }
+  function showAuth(){
+    currentUser=null;
+    enteredUserId=null;
+    document.body.classList.add("auth-locked");
+    $("authScreen").hidden=false;
+    $("authLoading").hidden=true;
+    $("authFormWrap").hidden=false;
+  }
+  function authFatal(){
+    $("authLoading").hidden=false;
+    $("authFormWrap").hidden=true;
+    $("authLoadingText").textContent="اتصال به سرور برقرار نشد 📶 اینترنت رو چک کن.";
+    $("authRetry").hidden=false;
+    document.querySelector("#authLoading .spinner").hidden=true;
+  }
+  $("authRetry").addEventListener("click",function(){ location.reload(); });
+
+  $("authForm").addEventListener("submit",async function(e){
+    e.preventDefault();
+    var email=$("authEmail").value.trim();
+    var password=$("authPassword").value;
+    $("authErr").textContent="";
+    $("authMsg").textContent="";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      $("authErr").textContent="یه ایمیل درست بنویس 📩";
+      $("authEmail").focus();
+      return;
+    }
+    if(authMode==="signup" && password.length<6){
+      $("authErr").textContent="رمز باید حداقل ۶ حرف باشه.";
+      $("authPassword").focus();
+      return;
+    }
+    if(!password){
+      $("authErr").textContent="رمز رو بنویس 🔑";
+      $("authPassword").focus();
+      return;
+    }
+    if(!sbClient){ authFatal(); return; }
+    var btn=$("authSubmit");
+    btn.disabled=true;
+    btn.textContent="یه لحظه صبر کن…";
+    try{
+      if(authMode==="signup"){
+        var up=await sbClient.auth.signUp({email:email, password:password});
+        if(up.error) throw up.error;
+        if(up.data && up.data.session && up.data.user){
+          enterApp(up.data.user);
+        }else{
+          setAuthMode("login");
+          $("authMsg").textContent="حسابت ساخته شد 🎉 ایمیل تأیید فرستاده شد؛ روی لینک داخل ایمیلت بزن، بعد برگرد اینجا و وارد شو 📩";
+          $("authPassword").value="";
+        }
+      }else{
+        var inn=await sbClient.auth.signInWithPassword({email:email, password:password});
+        if(inn.error) throw inn.error;
+        if(inn.data && inn.data.user) enterApp(inn.data.user);
+      }
+    }catch(err){
+      $("authErr").textContent=faAuthError(err);
+    }finally{
+      btn.disabled=false;
+      btn.textContent = authMode==="login" ? "ورود به جیب من" : "ساخت حساب 🎉";
+    }
+  });
+
+  $("logoutBtn").addEventListener("click",async function(){
+    var btn=this;
+    btn.disabled=true;
+    btn.textContent="در حال خروج…";
+    try{
+      if(syncDirty) await pushNow();
+      if(sbClient) await sbClient.auth.signOut();
+    }catch(e){}
+    btn.disabled=false;
+    btn.textContent="خروج از حساب";
+    $("authPassword").value="";
+    showAuth();
+    setAuthMode("login");
+    $("authMsg").textContent="از حسابت خارج شدی 👋";
+  });
+
+  function initAuth(){
+    if(!window.supabase || !window.supabase.createClient){
+      var fallback=document.createElement("script");
+      fallback.src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js";
+      fallback.onload=function(){
+        if(window.supabase && window.supabase.createClient) initAuth();
+        else authFatal();
+      };
+      fallback.onerror=authFatal;
+      document.head.appendChild(fallback);
+      return;
+    }
+    try{
+      sbClient=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    }catch(e){ authFatal(); return; }
+    sbClient.auth.onAuthStateChange(function(event, session){
+      if(session && session.user) enterApp(session.user);
+      else if(event==="SIGNED_OUT") showAuth();
+    });
+    sbClient.auth.getSession().then(function(res){
+      var session=(res && res.data) ? res.data.session : null;
+      if(session && session.user) enterApp(session.user);
+      else showAuth();
+    }).catch(function(){ showAuth(); });
+    setTimeout(function(){
+      if(!$("authLoading").hidden && document.body.classList.contains("auth-locked")
+         && $("authRetry").hidden) showAuth();
+    }, 8000);
+  }
+  initAuth();
 })();
 </script>
 </body>
