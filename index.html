@@ -482,6 +482,151 @@ try{
   .switch[aria-checked="true"] .knob{transform:translateX(-26px)}
   html[dir="ltr"] .switch[aria-checked="true"] .knob{transform:translateX(26px)}
   @media (prefers-reduced-motion:reduce){.switch,.switch .knob{transition:none}}
+  /* ---------- پروفایل / بیشتر ---------- */
+  .profile-hero{
+    margin-top:18px;border-radius:28px;padding:26px 18px 20px;position:relative;overflow:hidden;
+    text-align:center;color:#fff;
+    background:linear-gradient(150deg,#4a97ff,#1a5fe0 58%,#1449b8);
+    border:1px solid rgba(140,180,255,.4);
+    box-shadow:0 20px 44px rgba(15,60,180,.35);
+  }
+  .profile-hero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.10);top:-140px;inset-inline-start:-70px}
+  .profile-hero::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.07);bottom:-120px;inset-inline-end:-40px}
+  html[data-theme="dark"] .profile-hero{background:linear-gradient(150deg,#2b6fe8,#123f96 60%,#0c2c6e);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+  .hero-refresh{
+    position:absolute;top:14px;inset-inline-end:14px;z-index:2;
+    background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff;
+  }
+  .hero-avatar{
+    width:96px;height:96px;flex:none;margin:0 auto;position:relative;z-index:1;
+    font-size:2.4rem;border:3.5px solid rgba(255,255,255,.75);
+    box-shadow:0 14px 32px rgba(6,25,70,.4);
+  }
+  .hero-avatar::after{
+    content:"✓";position:absolute;bottom:0;inset-inline-start:0;width:27px;height:27px;border-radius:50%;
+    background:#1db954;color:#fff;border:2.5px solid #fff;
+    display:grid;place-items:center;font-size:.85rem;font-weight:900;line-height:1;
+  }
+  .profile-name{position:relative;z-index:1;margin-top:13px;font-size:1.45rem;font-weight:900;line-height:1.4;word-break:break-word}
+  .profile-nickname{
+    position:relative;z-index:1;margin-top:3px;padding:4px 10px;border-radius:999px;
+    color:#dbe9ff;font-size:.95rem;font-weight:700;line-height:1.7;min-height:36px;
+  }
+  .profile-nickname.empty{color:#bcd4ff;font-size:.86rem;border:1px dashed rgba(255,255,255,.45)}
+  .profile-contact{position:relative;z-index:1;margin-top:7px;display:grid;gap:2px;color:#e6f0ff;font-size:.9rem;line-height:1.8}
+  .profile-contact span{word-break:break-all}
+  .profile-chips{
+    position:relative;z-index:1;margin-top:15px;
+    display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.05fr) minmax(0,.45fr);gap:8px;
+  }
+  .profile-chip{
+    min-height:42px;padding:8px 4px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);
+    display:grid;place-items:center;font-size:.8rem;font-weight:800;line-height:1.5;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .profile-chip.empty{background:transparent;border-color:transparent}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
+  .stat-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:16px 8px 13px;text-align:center;box-shadow:0 8px 24px rgba(26,95,224,.07);
+  }
+  .stat-card b{display:block;font-size:1.4rem;font-weight:900;line-height:1.3}
+  .stat-card span{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
+  .ach-card{text-align:center}
+  .ach-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:900}
+  .ach-progress{margin-top:13px}
+  .ach-medal{font-size:3.1rem;line-height:1.25;margin-top:14px}
+  .ach-medal.locked{filter:grayscale(1);opacity:.55}
+  .ach-msg{margin:6px 0 2px;color:var(--muted);line-height:1.9;font-size:.93rem}
+  .list-card{padding-top:6px;padding-bottom:14px}
+  .info-row{
+    display:flex;align-items:center;gap:12px;width:100%;
+    padding:13px 0;text-align:start;
+  }
+  .info-row + .info-row{border-top:1px solid var(--line)}
+  .row-btn{color:var(--text);min-height:64px}
+  .row-icon{
+    width:45px;height:45px;flex:0 0 45px;border-radius:15px;
+    background:rgba(47,123,255,.13);display:grid;place-items:center;font-size:1.25rem;line-height:1;
+  }
+  .row-icon.flag-icon{font-size:1.45rem;background:var(--chip-bg)}
+  .row-meta{flex:1;min-width:0;display:block}
+  .row-label{display:block;color:var(--muted);font-size:.82rem;line-height:1.6}
+  .row-value{display:block;font-weight:900;font-size:.99rem;line-height:1.7;word-break:break-word}
+  .row-value.break{word-break:break-all}
+  html[dir="rtl"] .row-value[dir="ltr"]{text-align:right}
+  .verified-badge{
+    display:inline-block;margin-top:4px;padding:3px 11px;border-radius:999px;
+    background:rgba(46,204,143,.16);color:var(--green);
+    font-size:.78rem;font-weight:800;line-height:1.7;
+  }
+  .verified-badge[hidden]{display:none}
+  .copy-btn{
+    width:42px;height:42px;flex:0 0 42px;border-radius:13px;
+    background:var(--chip-bg);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:1.05rem;line-height:1;
+  }
+  .chev{flex:0 0 auto;color:var(--muted2);transition:transform .22s ease}
+  html[dir="ltr"] .chev{transform:scaleX(-1)}
+  [aria-expanded="true"] .chev{transform:rotate(-90deg)}
+  html[dir="ltr"] [aria-expanded="true"] .chev{transform:rotate(90deg) scaleX(-1)}
+  @media (prefers-reduced-motion:reduce){.chev{transition:none}}
+  .sync-line{color:var(--muted);font-size:.85rem;padding:11px 0 2px;border-top:1px solid var(--line);line-height:1.8}
+  .edit-toggle{border-top:1px solid var(--line)}
+  #editProfilePanel{padding-bottom:4px}
+  #editProfilePanel .avatar-edit{margin-top:6px}
+  .wrap-row{flex-wrap:wrap}
+  .wrap-row .lang-seg{margin-inline-start:auto}
+  .pill-toggle{
+    flex:0 0 auto;min-width:76px;min-height:42px;padding:9px 16px;border-radius:999px;
+    background:rgba(47,123,255,.15);border:1px solid rgba(47,123,255,.4);
+    color:var(--blue2);font-weight:900;font-size:.88rem;
+  }
+  html[data-theme="dark"] .pill-toggle{color:#8dbcff}
+  .pill-toggle.off{background:var(--chip-bg);border-color:var(--line);color:var(--muted)}
+  .social-panel{
+    display:grid;grid-template-columns:1fr 1fr;gap:11px;
+    padding:4px 0 12px;
+  }
+  .social-box{
+    border:1px solid var(--line);border-radius:20px;background:var(--card2);
+    padding:18px 10px 15px;text-align:center;display:grid;justify-items:center;gap:7px;
+    opacity:.82;
+  }
+  .social-icon{
+    width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  }
+  .social-icon.telegram{background:linear-gradient(145deg,#37aee2,#1e96c8);box-shadow:0 10px 22px rgba(34,158,217,.4)}
+  .social-icon.instagram{
+    border-radius:17px;
+    background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);
+    box-shadow:0 10px 22px rgba(238,42,123,.35);
+  }
+  .social-box b{font-size:.98rem}
+  .soon-pill{
+    padding:3px 13px;border-radius:999px;background:var(--chip-bg);
+    border:1px solid var(--line);color:var(--muted);font-size:.79rem;font-weight:800;
+  }
+  /* ---------- انتخاب واحد پول ---------- */
+  .currency-sheet{max-height:94dvh}
+  .currency-list{
+    margin-top:13px;max-height:52dvh;overflow-y:auto;
+    border:1px solid var(--line);border-radius:18px;background:var(--card);
+    overscroll-behavior:contain;
+  }
+  .currency-item{
+    display:flex;align-items:center;gap:12px;width:100%;
+    padding:12px 14px;text-align:start;color:var(--text);min-height:62px;
+  }
+  .currency-item + .currency-item{border-top:1px solid var(--line)}
+  .currency-item .flag{font-size:1.65rem;line-height:1;flex:0 0 auto}
+  .currency-item .meta{flex:1;min-width:0}
+  .currency-item .country{display:block;font-weight:900;line-height:1.6;word-break:break-word}
+  .currency-item .curr{display:block;color:var(--muted);font-size:.84rem;line-height:1.6;word-break:break-word}
+  .currency-item .check{flex:0 0 auto;color:var(--green);font-weight:900;font-size:1.15rem}
+  .currency-item.sel{background:rgba(47,123,255,.10)}
+  .currency-empty{padding:30px 16px;text-align:center;color:var(--muted);line-height:1.9}
   /* ---------- دارک‌مود ---------- */
   html[data-theme="dark"] .topbar,html[data-theme="dark"] .auth-hero{
     background:linear-gradient(135deg,#1d5fd6,#123f96 65%,#0c2c6e);
@@ -630,7 +775,7 @@ try{
     <div id="goalList"></div>
 
     <div class="section-title"><h2 data-i18n="myMoney">💰 پولم</h2></div>
-    <section class="balance" aria-label="جمع حساب‌ها" data-i18n-aria="balanceAria" style="margin-top:12px">
+    <section class="balance" id="balanceCard" aria-label="جمع حساب‌ها" data-i18n-aria="balanceAria" style="margin-top:12px">
       <div class="balance-head">
         <span class="lbl" data-i18n="balanceLbl">🏦 جمع حساب‌ها</span>
         <span class="chip-gold" aria-hidden="true"></span>
@@ -663,7 +808,7 @@ try{
     </div>
     <div class="empty-note" id="homeEmpty">🌱 هنوز درآمدی ثبت نشده</div>
 
-    <section class="card coach" aria-label="مربی مالی" data-i18n-aria="coachAria">
+    <section class="card coach" id="coachCard" aria-label="مربی مالی" data-i18n-aria="coachAria">
       <div class="face" aria-hidden="true">😎</div>
       <div>
         <div class="who" data-i18n="coachName">بیل گیتس</div>
@@ -715,62 +860,193 @@ try{
     <div id="reportBody"></div>
   </main>
 
-  <!-- ======== بیشتر ======== -->
+  <!-- ======== بیشتر / پروفایل ======== -->
   <main class="view" id="view-more">
-    <section class="card" id="accountCard">
-      <h2 data-i18n="myAccount">👤 حساب من</h2>
-      <div class="profile-head">
-        <div class="profile-avatar" id="profileAvatar" aria-hidden="true">م</div>
-        <div class="profile-meta">
-          <div class="pname-row">
-            <div class="pname" id="accountName">رفیق</div>
-            <button type="button" class="refresh-btn" id="refreshBtn" aria-label="بروزرسانی اپ" data-i18n-aria="refreshAria" title="بروزرسانی اپ" data-i18n-title="refreshAria"><span aria-hidden="true">🔄</span></button>
+    <section class="profile-hero" id="accountCard" aria-label="پروفایل" data-i18n-aria="profileAria">
+      <button type="button" class="refresh-btn hero-refresh" id="refreshBtn" aria-label="بروزرسانی اپ" data-i18n-aria="refreshAria" title="بروزرسانی اپ" data-i18n-title="refreshAria"><span aria-hidden="true">🔄</span></button>
+      <button type="button" class="profile-avatar hero-avatar" id="profileAvatar" aria-label="عکس پروفایل" data-i18n-aria="avatarLblPlain">م</button>
+      <div class="profile-name" id="accountName">رفیق</div>
+      <button type="button" class="profile-nickname" id="profileNickname"></button>
+      <div class="profile-contact">
+        <span id="accountPhone" dir="ltr"></span>
+        <span id="accountEmail" dir="ltr"></span>
+      </div>
+      <div class="profile-chips">
+        <span class="profile-chip" id="chipPhone" dir="ltr"></span>
+        <span class="profile-chip" data-i18n="coachChip">بیل گیتس 😎</span>
+        <span class="profile-chip empty" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <div class="stats-grid">
+      <section class="stat-card"><b id="statsTx">۰</b><span data-i18n="statTx">تراکنش</span></section>
+      <section class="stat-card"><b id="statsDays">۰</b><span data-i18n="statActiveDays">روز فعال</span></section>
+      <section class="stat-card"><b id="statsAccounts">۱</b><span data-i18n="statAccounts">حساب</span></section>
+    </div>
+
+    <div class="section-title"><h2 data-i18n="achievementsTitle">دستاوردها</h2></div>
+    <section class="card ach-card">
+      <div class="ach-head">
+        <span id="achCount">۰ از ۸ تسک</span>
+        <span class="points" id="achPoints">⭐ ۰ امتیاز</span>
+      </div>
+      <div class="progress ach-progress"><div class="fill gold" id="achBar" style="width:0%"></div></div>
+      <div class="ach-medal" id="achMedal" aria-hidden="true">🥉</div>
+      <p class="ach-msg" id="achMsg"></p>
+    </section>
+
+    <div class="section-title"><h2 data-i18n="accountInfoTitle">اطلاعات حساب</h2></div>
+    <section class="card list-card">
+      <div class="info-row">
+        <span class="row-icon" aria-hidden="true">📱</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="mobileLbl">شمارهٔ موبایل</div>
+          <div class="row-value" id="infoPhone" dir="ltr"></div>
+          <span class="verified-badge" id="verifiedBadge" data-i18n="verifiedChannel" hidden>تأییدشده از طریق کانال ✓</span>
+        </div>
+        <button type="button" class="copy-btn" id="copyPhoneBtn" aria-label="کپی" data-i18n-aria="copyAria">📋</button>
+      </div>
+      <div class="info-row">
+        <span class="row-icon" aria-hidden="true">👤</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="nameLbl">نام</div>
+          <div class="row-value" id="infoName"></div>
+        </div>
+      </div>
+      <button type="button" class="info-row row-btn" id="nicknameRow">
+        <span class="row-icon" aria-hidden="true">✏️</span>
+        <span class="row-meta">
+          <span class="row-label" data-i18n="nicknameLbl">لقب</span>
+          <span class="row-value" id="infoNickname"></span>
+        </span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="info-row">
+        <span class="row-icon" aria-hidden="true">🪪</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="userIdLbl">شناسهٔ کاربر</div>
+          <div class="row-value" id="infoUserId"></div>
+        </div>
+        <button type="button" class="copy-btn" id="copyIdBtn" aria-label="کپی" data-i18n-aria="copyAria">📋</button>
+      </div>
+      <div class="info-row">
+        <span class="row-icon" aria-hidden="true">📅</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="joinedLbl">تاریخ عضویت</div>
+          <div class="row-value" id="infoJoined"></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="row-icon" aria-hidden="true">✉️</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="email">ایمیل</div>
+          <div class="row-value break" id="infoEmail" dir="ltr"></div>
+        </div>
+      </div>
+      <div class="sync-line" id="syncStatus">☁️ در حال اتصال…</div>
+      <button type="button" class="info-row row-btn edit-toggle" id="editProfileToggle" aria-expanded="false" aria-controls="editProfilePanel">
+        <span class="row-icon" aria-hidden="true">🖼️</span>
+        <span class="row-meta">
+          <span class="row-value" data-i18n="editProfileLbl">ویرایش پروفایل و عکس</span>
+        </span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div id="editProfilePanel" hidden>
+        <div class="avatar-edit">
+          <div class="lbl" data-i18n="avatarLbl">🖼️ عکس پروفایل</div>
+          <div class="avatar-actions">
+            <button type="button" class="btn ghost" id="avatarUploadBtn" data-i18n="avatarUpload">📷 آپلود عکس از گالری</button>
+            <button type="button" class="btn danger" id="avatarRemoveBtn" data-i18n="avatarRemove" hidden>حذف عکس</button>
           </div>
-          <div class="pphone" id="accountPhone" dir="ltr"></div>
+          <input type="file" id="avatarFile" accept="image/*" hidden aria-label="انتخاب عکس پروفایل" data-i18n-aria="avatarFileAria">
+          <div class="emoji-grid" id="emojiGrid" role="group" aria-label="انتخاب ایموجی پروفایل" data-i18n-aria="avatarEmojiAria"></div>
+          <p class="muted small" data-i18n="avatarHint" style="margin:9px 0 0;line-height:1.8">عکس خودت رو بذار یا یه ایموجی انتخاب کن؛ بالای اپ و اینجا نشون داده می‌شه.</p>
         </div>
-      </div>
-      <div class="avatar-edit">
-        <div class="lbl" data-i18n="avatarLbl">🖼️ عکس پروفایل</div>
-        <div class="avatar-actions">
-          <button type="button" class="btn ghost" id="avatarUploadBtn" data-i18n="avatarUpload">📷 آپلود عکس از گالری</button>
-          <button type="button" class="btn danger" id="avatarRemoveBtn" data-i18n="avatarRemove" hidden>حذف عکس</button>
+        <div class="field">
+          <label for="profileName" data-i18n="fullName">نام و نام خانوادگی</label>
+          <input id="profileName" type="text" autocomplete="name" placeholder="مثلاً مهدی ابوترابی" data-i18n-ph="fullNamePh">
         </div>
-        <input type="file" id="avatarFile" accept="image/*" hidden aria-label="انتخاب عکس پروفایل" data-i18n-aria="avatarFileAria">
-        <div class="emoji-grid" id="emojiGrid" role="group" aria-label="انتخاب ایموجی پروفایل" data-i18n-aria="avatarEmojiAria"></div>
-        <p class="muted small" data-i18n="avatarHint" style="margin:9px 0 0;line-height:1.8">عکس خودت رو بذار یا یه ایموجی انتخاب کن؛ بالای اپ و اینجا نشون داده می‌شه.</p>
+        <div class="field">
+          <label for="profileNicknameInput" data-i18n="nicknameLbl">لقب</label>
+          <input id="profileNicknameInput" type="text" maxlength="30" placeholder="مثلاً سلطان پس‌انداز 👑" data-i18n-ph="nicknamePh">
+        </div>
+        <div class="field">
+          <label for="profilePhone" data-i18n="phone">شماره تماس (موبایل)</label>
+          <input id="profilePhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxxx">
+        </div>
+        <button type="button" class="btn" id="profileSave" data-i18n="saveProfile">ذخیرهٔ پروفایل</button>
       </div>
-      <div class="stat-line"><span data-i18n="email">ایمیل</span><b id="accountEmail" dir="ltr"></b></div>
-      <div class="stat-line"><span id="syncStatus">☁️ در حال اتصال…</span></div>
-      <div class="field">
-        <label for="profileName" data-i18n="fullName">نام و نام خانوادگی</label>
-        <input id="profileName" type="text" autocomplete="name" placeholder="مثلاً مهدی ابوترابی" data-i18n-ph="fullNamePh">
-      </div>
-      <div class="field">
-        <label for="profilePhone" data-i18n="phone">شماره تماس (موبایل)</label>
-        <input id="profilePhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxxx">
-      </div>
-      <button type="button" class="btn" id="profileSave" data-i18n="saveProfile">ذخیرهٔ پروفایل</button>
       <button type="button" class="btn danger" id="logoutBtn" data-i18n="logout">خروج از حساب</button>
     </section>
 
-    <section class="card" id="appearanceCard">
-      <h2 data-i18n="appearanceTitle">🎨 ظاهر اپ</h2>
-      <div class="setting-row">
-        <div>
-          <div class="lbl" data-i18n="languageLbl">🌐 زبان</div>
-          <div class="hint" data-i18n="languageHint">فارسی یا English</div>
+    <div class="section-title"><h2 data-i18n="personalizationTitle">شخصی‌سازی</h2></div>
+    <section class="card list-card" id="appearanceCard">
+      <button type="button" class="info-row row-btn" id="coachRow">
+        <span class="row-icon" aria-hidden="true">😎</span>
+        <span class="row-meta">
+          <span class="row-label" data-i18n="coachCompanionLbl">مربی همراه</span>
+          <span class="row-value" data-i18n="coachName">بیل گیتس</span>
+        </span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="info-row wrap-row">
+        <span class="row-icon" aria-hidden="true">🌐</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="languageRowLbl">زبان</div>
+          <div class="row-value" id="languageValue">فارسی</div>
         </div>
         <div class="segmented lang-seg" role="group" aria-label="زبان" data-i18n-aria="languageLblPlain">
           <button type="button" id="langFaBtn" class="active">فارسی</button>
           <button type="button" id="langEnBtn">English</button>
         </div>
       </div>
-      <div class="setting-row">
-        <div>
-          <div class="lbl" data-i18n="darkModeLbl">🌙 حالت تیره</div>
-          <div class="hint" data-i18n="darkModeHint">تم تیرهٔ آبی، هماهنگ با رنگ‌های اپ</div>
+      <button type="button" class="info-row row-btn" id="currencyRow" aria-haspopup="dialog">
+        <span class="row-icon flag-icon" id="currencyFlag" aria-hidden="true">🇮🇷</span>
+        <span class="row-meta">
+          <span class="row-label" data-i18n="currencyLbl">واحد پول</span>
+          <span class="row-value" id="currencyValue"></span>
+        </span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="info-row">
+        <span class="row-icon" aria-hidden="true">🌙</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="dayNightLbl">حالت روز و شب</div>
+          <div class="row-value" id="themeValue">روز</div>
         </div>
-        <button type="button" class="switch" id="themeToggle" role="switch" aria-checked="false" aria-label="حالت تیره" data-i18n-aria="darkModeAria"><span class="knob" id="themeKnob" aria-hidden="true">☀️</span></button>
+        <button type="button" class="switch" id="themeToggle" role="switch" aria-checked="false" aria-label="حالت روز و شب" data-i18n-aria="darkModeAria"><span class="knob" id="themeKnob" aria-hidden="true">☀️</span></button>
+      </div>
+      <div class="info-row">
+        <span class="row-icon" aria-hidden="true">⚡</span>
+        <div class="row-meta">
+          <div class="row-label" data-i18n="todayFrameLbl">کادر صفحهٔ امروز</div>
+          <div class="row-value" data-i18n="todayFrameValue">برآیند لحظه‌ای</div>
+        </div>
+        <button type="button" class="pill-toggle" id="todayFrameToggle" aria-pressed="true">نمایش</button>
+      </div>
+      <button type="button" class="info-row row-btn" id="announcementsRow" aria-expanded="false" aria-controls="announcementsPanel">
+        <span class="row-icon" aria-hidden="true">📣</span>
+        <span class="row-meta">
+          <span class="row-label" data-i18n="announcementsLbl">اطلاعیه‌ها و آپدیت‌ها</span>
+          <span class="row-value" data-i18n="announcementsValue">تلگرام و اینستاگرام</span>
+        </span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="social-panel" id="announcementsPanel" hidden>
+        <div class="social-box" aria-disabled="true">
+          <span class="social-icon telegram" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.8z"/></svg>
+          </span>
+          <b data-i18n="telegramLbl">تلگرام</b>
+          <span class="soon-pill" data-i18n="soonLbl">به‌زودی</span>
+        </div>
+        <div class="social-box" aria-disabled="true">
+          <span class="social-icon instagram" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <b data-i18n="instagramLbl">اینستاگرام</b>
+          <span class="soon-pill" data-i18n="soonLbl">به‌زودی</span>
+        </div>
       </div>
     </section>
 
@@ -828,14 +1104,7 @@ try{
       </div>
       <button type="button" class="btn" id="debtAdd" data-i18n="debtAdd">ثبت بدهی / قسط</button>
     </section>
-
-    <section class="card">
-      <h2 data-i18n="resetTitleCard">🗑️ ریست اطلاعات</h2>
-      <p class="muted small" data-i18n="resetHint" style="margin:6px 0 0">حذف همهٔ مبلغ‌ها و داده‌ها و شروع از صفر.</p>
-      <button type="button" class="btn danger" id="resetBtn" data-i18n="resetBtn">حذف همهٔ اطلاعات</button>
-    </section>
   </main>
-</div>
 
 <!-- ======== ناوبری پایین ======== -->
 <nav class="bottom-nav" aria-label="ناوبری اصلی" data-i18n-aria="navAria">
@@ -967,16 +1236,18 @@ try{
   </div>
 </div>
 
-<!-- ======== تأیید ریست ======== -->
-<div class="overlay center" id="resetOverlay" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
-  <div class="modal-card">
-    <div style="font-size:2.6rem">🗑️</div>
-    <h2 id="resetTitle" data-i18n="resetModalTitle">همه‌چیز پاک بشه؟</h2>
-    <p data-i18n="resetModalBody">همهٔ تراکنش‌ها، تسک‌ها، برنامه‌ها، هدف‌ها، بودجه، پس‌انداز و بدهی‌ها حذف می‌شن و قابل برگشت نیستن.</p>
-    <div class="modal-btns">
-      <button type="button" class="btn danger" id="resetConfirm" data-i18n="resetConfirm">آره، پاک کن</button>
-      <button type="button" class="btn ghost" id="resetCancel" data-i18n="resetCancel">نه، بمونه</button>
+<!-- ======== انتخاب واحد پول ======== -->
+<div class="overlay" id="currencyOverlay" role="dialog" aria-modal="true" aria-labelledby="currencyTitle">
+  <div class="sheet currency-sheet">
+    <div class="grab"></div>
+    <h2 id="currencyTitle" data-i18n="currencyTitle">🌍 انتخاب واحد پول</h2>
+    <p class="muted small" data-i18n="currencyHint" style="text-align:center;margin:6px 0 0;line-height:1.9">مبلغ‌ها تبدیل نمی‌شن؛ فقط واحد نمایش مبلغ‌ها عوض می‌شه.</p>
+    <div class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="currencySearch" type="search" placeholder="جستجوی کشور یا واحد پول..." data-i18n-ph="currencySearchPh" aria-label="جستجوی کشور یا واحد پول" data-i18n-aria="currencySearchAria">
     </div>
+    <div class="currency-list" id="currencyList" role="listbox" aria-label="کشورها" data-i18n-aria="currencyListAria"></div>
+    <button type="button" class="btn ghost" id="currencyClose" data-i18n="cancel">انصراف</button>
   </div>
 </div>
 
@@ -1009,6 +1280,65 @@ try{
   ];
   var CAT_ICON = {};
   EXPENSE_CATS.concat(INCOME_CATS).forEach(function(c){ CAT_ICON[c[0]] = c[1]; });
+
+  /* ---------- کشورها و واحد پول جهان ---------- */
+  var COUNTRY_CURRENCY = {};
+  ("AF:AFN AL:ALL DZ:DZD AS:USD AD:EUR AO:AOA AI:XCD AG:XCD AR:ARS AM:AMD AW:AWG AU:AUD AT:EUR AZ:AZN AX:EUR " +
+   "BS:BSD BH:BHD BD:BDT BB:BBD BY:BYN BE:EUR BZ:BZD BJ:XOF BM:BMD BT:BTN BO:BOB BQ:USD BA:BAM BW:BWP BR:BRL IO:USD BN:BND BG:EUR BF:XOF BI:BIF " +
+   "CV:CVE KH:KHR CM:XAF CA:CAD KY:KYD CF:XAF TD:XAF CL:CLP CN:CNY CX:AUD CC:AUD CO:COP KM:KMF CG:XAF CD:CDF CK:NZD CR:CRC CI:XOF HR:EUR CU:CUP CW:XCG CY:EUR CZ:CZK " +
+   "DK:DKK DJ:DJF DM:XCD DO:DOP EC:USD EG:EGP SV:USD GQ:XAF ER:ERN EE:EUR SZ:SZL ET:ETB FK:FKP FO:DKK FJ:FJD FI:EUR FR:EUR GF:EUR PF:XPF " +
+   "GA:XAF GM:GMD GE:GEL DE:EUR GH:GHS GI:GIP GR:EUR GL:DKK GD:XCD GP:EUR GU:USD GT:GTQ GG:GBP GN:GNF GW:XOF GY:GYD " +
+   "HT:HTG VA:EUR HN:HNL HK:HKD HU:HUF IS:ISK IN:INR ID:IDR IR:IRR IQ:IQD IE:EUR IM:GBP IL:ILS IT:EUR JM:JMD JP:JPY JE:GBP JO:JOD " +
+   "KZ:KZT KE:KES KI:AUD KP:KPW KR:KRW KW:KWD KG:KGS LA:LAK LV:EUR LB:LBP LS:LSL LR:LRD LY:LYD LI:CHF LT:EUR LU:EUR " +
+   "MO:MOP MG:MGA MW:MWK MY:MYR MV:MVR ML:XOF MT:EUR MH:USD MQ:EUR MR:MRU MU:MUR YT:EUR MX:MXN FM:USD MD:MDL MC:EUR MN:MNT ME:EUR MS:XCD MA:MAD MZ:MZN MM:MMK " +
+   "NA:NAD NR:AUD NP:NPR NL:EUR NC:XPF NZ:NZD NI:NIO NE:XOF NG:NGN NU:NZD NF:AUD MK:MKD MP:USD NO:NOK OM:OMR " +
+   "PK:PKR PW:USD PS:ILS PA:USD PG:PGK PY:PYG PE:PEN PH:PHP PN:NZD PL:PLN PT:EUR PR:USD QA:QAR RE:EUR RO:RON RU:RUB RW:RWF " +
+   "BL:EUR SH:SHP KN:XCD LC:XCD MF:EUR PM:EUR VC:XCD WS:WST SM:EUR ST:STN SA:SAR SN:XOF RS:RSD SC:SCR SL:SLE SG:SGD SX:XCG SK:EUR SI:EUR SB:SBD SO:SOS ZA:ZAR GS:GBP SS:SSP ES:EUR LK:LKR SD:SDG SR:SRD SJ:NOK SE:SEK CH:CHF SY:SYP " +
+   "TW:TWD TJ:TJS TZ:TZS TH:THB TL:USD TG:XOF TK:NZD TO:TOP TT:TTD TN:TND TR:TRY TM:TMT TC:USD TV:AUD UG:UGX UA:UAH AE:AED GB:GBP US:USD UY:UYU UZ:UZS " +
+   "VU:VUV VE:VES VN:VND VG:USD VI:USD WF:XPF EH:MAD XK:EUR YE:YER ZM:ZMW ZW:ZWG")
+  .split(" ").forEach(function(pair){
+    var parts=pair.split(":");
+    COUNTRY_CURRENCY[parts[0]]=parts[1];
+  });
+  var displayNamesCache={};
+  function intlName(type, code, lang){
+    try{
+      var key=type+"|"+lang;
+      if(!displayNamesCache[key]){
+        displayNamesCache[key]=new Intl.DisplayNames([lang],{type:type});
+      }
+      return displayNamesCache[key].of(code) || code;
+    }catch(e){ return code; }
+  }
+  function countryNameLang(code, lang){ return intlName("region", code, lang); }
+  function currencyNameLang(code, lang){ return intlName("currency", code, lang); }
+  function flagEmoji(code){
+    return String.fromCodePoint(127397+code.charCodeAt(0), 127397+code.charCodeAt(1));
+  }
+  function currentCurrencyCountry(){
+    var c=(typeof state!=="undefined" && state && state.settings && state.settings.currencyCountry) || "IR";
+    return COUNTRY_CURRENCY[c] ? c : "IR";
+  }
+  function currentCurrencyCode(){ return COUNTRY_CURRENCY[currentCurrencyCountry()]; }
+  /* واحد نمایشی مبلغ‌ها: ایران «تومان»، بقیه نام فارسی واحد پول یا کد آن در انگلیسی */
+  function currencyUnitLabel(){
+    var country=currentCurrencyCountry();
+    if(country==="IR") return isEn() ? "Toman" : "تومان";
+    var code=COUNTRY_CURRENCY[country];
+    return isEn() ? code : currencyNameLang(code,"fa");
+  }
+  function applyCurrencyUnit(str){
+    var unit=currencyUnitLabel();
+    if(unit!=="تومان") str=str.split("تومان").join(unit);
+    if(unit!=="Toman") str=str.split("Toman").join(unit);
+    return str;
+  }
+  function currencyDisplayValue(){
+    var country=currentCurrencyCountry(), code=COUNTRY_CURRENCY[country];
+    var lang=isEn() ? "en" : "fa";
+    var currName = country==="IR" ? currencyUnitLabel() : currencyNameLang(code, lang);
+    return countryNameLang(country, lang)+" · "+currName+" ("+code+")";
+  }
 
   /* ---------- زبان (فارسی / English) ---------- */
   var MONTHS_EN = ["Farvardin","Ordibehesht","Khordad","Tir","Mordad","Shahrivar","Mehr","Aban","Azar","Dey","Bahman","Esfand"];
@@ -1080,7 +1410,7 @@ try{
       logout:"خروج از حساب", loggingOut:"در حال خروج…", planning:"برنامه‌ریزی",
       appearanceTitle:"🎨 ظاهر اپ", languageLbl:"🌐 زبان", languageLblPlain:"زبان",
       languageHint:"فارسی یا English",
-      darkModeLbl:"🌙 حالت تیره", darkModeAria:"حالت تیره",
+      darkModeLbl:"🌙 حالت روز و شب", darkModeAria:"حالت روز و شب",
       darkModeHint:"تم تیرهٔ آبی، هماهنگ با رنگ‌های اپ",
       langChanged:"زبان فارسی شد 🌐",
       themeDarkToast:"حالت تیره روشن شد 🌙", themeLightToast:"حالت روشن برگشت ☀️",
@@ -1208,7 +1538,42 @@ try{
       avatarRemovedToast:"عکس پروفایل حذف شد",
       avatarErrToast:"این عکس خونده نشد 😅 یه عکس دیگه انتخاب کن",
       refreshSyncToast:"داده‌هات هنوز همگام نشده ☁️ اینترنت رو چک کن و دوباره بزن",
-      refreshFailToast:"نسخهٔ جدید گرفته نشد 📶 اینترنت رو چک کن و دوباره بزن"
+      refreshFailToast:"نسخهٔ جدید گرفته نشد 📶 اینترنت رو چک کن و دوباره بزن",
+      profileAria:"پروفایل", avatarLblPlain:"عکس پروفایل",
+      coachChip:"بیل گیتس 😎",
+      profileNicknameHint:"لقب بساز ✏️",
+      statTx:"تراکنش", statActiveDays:"روز فعال", statAccounts:"حساب",
+      achievementsTitle:"دستاوردها",
+      achCount:"{done} از {target} تسک",
+      achFirst:"اولین تسکت رو انجام بده تا اولین مدالت رو بگیری 🌱",
+      achNext:"{n} تسک دیگه تا مدال بعدی 🏅",
+      achChampion:"همهٔ مدال‌ها رو گرفتی، قهرمان 🏆",
+      accountInfoTitle:"اطلاعات حساب",
+      mobileLbl:"شمارهٔ موبایل", verifiedChannel:"تأییدشده از طریق کانال ✓",
+      nameLbl:"نام", nicknameLbl:"لقب", nicknameCreate:"ایجاد لقب ✏️",
+      nicknamePh:"مثلاً سلطان پس‌انداز 👑",
+      userIdLbl:"شناسهٔ کاربر", joinedLbl:"تاریخ عضویت",
+      editProfileLbl:"ویرایش پروفایل و عکس",
+      copyAria:"کپی", copiedToast:"کپی شد 📋",
+      personalizationTitle:"شخصی‌سازی",
+      coachCompanionLbl:"مربی همراه",
+      languageRowLbl:"زبان",
+      currencyLbl:"واحد پول",
+      dayNightLbl:"حالت روز و شب", dayLbl:"روز", nightLbl:"شب",
+      todayFrameLbl:"کادر صفحهٔ امروز", todayFrameValue:"برآیند لحظه‌ای",
+      showLbl:"نمایش", hideLbl:"پنهان",
+      todayFrameOnToast:"کادر برآیند لحظه‌ای توی صفحهٔ امروز نمایش داده می‌شه ⚡",
+      todayFrameOffToast:"کادر برآیند لحظه‌ای از صفحهٔ امروز پنهان شد ⚡",
+      announcementsLbl:"اطلاعیه‌ها و آپدیت‌ها",
+      announcementsValue:"تلگرام و اینستاگرام",
+      telegramLbl:"تلگرام", instagramLbl:"اینستاگرام", soonLbl:"به‌زودی",
+      currencyTitle:"🌍 انتخاب واحد پول",
+      currencyHint:"مبلغ‌ها تبدیل نمی‌شن؛ فقط واحد نمایش مبلغ‌ها عوض می‌شه.",
+      currencySearchPh:"جستجوی کشور یا واحد پول...",
+      currencySearchAria:"جستجوی کشور یا واحد پول",
+      currencyListAria:"کشورها",
+      currencyNotFound:"کشوری پیدا نشد 🔍",
+      currencyChangedToast:"واحد پول شد {name} 🌍"
     },
     en: {
       appTitle:"My Wallet",
@@ -1271,7 +1636,7 @@ try{
       logout:"Log out", loggingOut:"Logging out…", planning:"Planning",
       appearanceTitle:"🎨 Appearance", languageLbl:"🌐 Language", languageLblPlain:"Language",
       languageHint:"Persian or English",
-      darkModeLbl:"🌙 Dark mode", darkModeAria:"Dark mode",
+      darkModeLbl:"🌙 Day & night mode", darkModeAria:"Day and night mode",
       darkModeHint:"A dark blue theme matching the app colors",
       langChanged:"Language set to English 🌐",
       themeDarkToast:"Dark mode on 🌙", themeLightToast:"Light mode on ☀️",
@@ -1399,7 +1764,42 @@ try{
       avatarRemovedToast:"Profile photo removed",
       avatarErrToast:"Couldn't read that photo 😅 Try another one",
       refreshSyncToast:"Your data hasn't synced yet ☁️ Check your connection and try again",
-      refreshFailToast:"Couldn't fetch the new version 📶 Check your connection and try again"
+      refreshFailToast:"Couldn't fetch the new version 📶 Check your connection and try again",
+      profileAria:"Profile", avatarLblPlain:"Profile photo",
+      coachChip:"Bill Gates 😎",
+      profileNicknameHint:"Create a nickname ✏️",
+      statTx:"Transactions", statActiveDays:"Active days", statAccounts:"Account",
+      achievementsTitle:"Achievements",
+      achCount:"{done} of {target} tasks",
+      achFirst:"Complete your first task to earn your first medal 🌱",
+      achNext:"{n} more tasks to the next medal 🏅",
+      achChampion:"You've earned every medal, champion 🏆",
+      accountInfoTitle:"Account info",
+      mobileLbl:"Mobile number", verifiedChannel:"Verified via channel ✓",
+      nameLbl:"Name", nicknameLbl:"Nickname", nicknameCreate:"Create a nickname ✏️",
+      nicknamePh:"e.g. Savings King 👑",
+      userIdLbl:"User ID", joinedLbl:"Member since",
+      editProfileLbl:"Edit profile & photo",
+      copyAria:"Copy", copiedToast:"Copied 📋",
+      personalizationTitle:"Personalization",
+      coachCompanionLbl:"Companion coach",
+      languageRowLbl:"Language",
+      currencyLbl:"Currency",
+      dayNightLbl:"Day & night mode", dayLbl:"Day", nightLbl:"Night",
+      todayFrameLbl:"Today page frame", todayFrameValue:"Live total",
+      showLbl:"Show", hideLbl:"Hidden",
+      todayFrameOnToast:"The live-total frame now shows on the Today page ⚡",
+      todayFrameOffToast:"The live-total frame is hidden from the Today page ⚡",
+      announcementsLbl:"Announcements & updates",
+      announcementsValue:"Telegram & Instagram",
+      telegramLbl:"Telegram", instagramLbl:"Instagram", soonLbl:"Coming soon",
+      currencyTitle:"🌍 Choose currency",
+      currencyHint:"Amounts aren't converted; only the display unit changes.",
+      currencySearchPh:"Search country or currency...",
+      currencySearchAria:"Search country or currency",
+      currencyListAria:"Countries",
+      currencyNotFound:"No country found 🔍",
+      currencyChangedToast:"Currency set to {name} 🌍"
     }
   };
 
@@ -1440,7 +1840,7 @@ try{
     var d=new Date();
     var day=Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000);
     var q=DAILY_QUOTES[((day%DAILY_QUOTES.length)+DAILY_QUOTES.length)%DAILY_QUOTES.length];
-    return isEn() ? q[1] : q[0];
+    return applyCurrencyUnit(isEn() ? q[1] : q[0]);
   }
   function isEn(){
     if(typeof state!=="undefined" && state && state.settings) return state.settings.lang==="en";
@@ -1452,7 +1852,7 @@ try{
     if(vars) Object.keys(vars).forEach(function(k){
       str=str.split("{"+k+"}").join(vars[k]);
     });
-    return str;
+    return applyCurrencyUnit(str);
   }
   function monthName(m){ return isEn() ? MONTHS_EN[m-1] : MONTHS[m-1]; }
   function weekdayName(i){ return isEn() ? WEEKDAYS_EN[i] : WEEKDAYS[i]; }
@@ -1562,11 +1962,16 @@ try{
         avatar: (d.profile && typeof d.profile.avatar==="string"
           && (d.profile.avatar.indexOf("data:image/")===0
             ? d.profile.avatar.length<400000
-            : d.profile.avatar.length<=16)) ? d.profile.avatar : ""
+            : d.profile.avatar.length<=16)) ? d.profile.avatar : "",
+        nickname: (d.profile && typeof d.profile.nickname==="string") ? d.profile.nickname.slice(0,30) : "",
+        userId: (d.profile && Number.isInteger(d.profile.userId) && d.profile.userId>=100000) ? d.profile.userId : 0,
+        joinedAt: (d.profile && typeof d.profile.joinedAt==="string") ? d.profile.joinedAt : ""
       },
       settings: {
         lang: (d.settings && d.settings.lang==="en") ? "en" : "fa",
-        theme: (d.settings && d.settings.theme==="dark") ? "dark" : "light"
+        theme: (d.settings && d.settings.theme==="dark") ? "dark" : "light",
+        currencyCountry: (d.settings && COUNTRY_CURRENCY[d.settings.currencyCountry]) ? d.settings.currencyCountry : "IR",
+        showBalance: !(d.settings && d.settings.showBalance===false)
       }
     };
   }
@@ -1602,16 +2007,62 @@ try{
     var m=(user && user.user_metadata) || {};
     return {
       name: String(m.full_name || m.name || "").trim(),
-      phone: normalizePhone(m.phone || "")
+      phone: normalizePhone(m.phone || ""),
+      nickname: String(m.nickname || "").trim().slice(0,30)
     };
   }
-  /* نام/شمارهٔ متادیتای سوپابیس رو اگه توی state خالیه وارد state می‌کنه؛ true یعنی چیزی عوض شد */
+  /* نام/شماره/لقب متادیتای سوپابیس رو اگه توی state خالیه وارد state می‌کنه؛ true یعنی چیزی عوض شد */
   function mergeProfileFromMetadata(user){
     var meta=metaProfile(user), changed=false;
-    if(!state.profile) state.profile={name:"",phone:""};
+    if(!state.profile) state.profile={name:"",phone:"",avatar:"",nickname:"",userId:0,joinedAt:""};
     if(meta.name && !state.profile.name){ state.profile.name=meta.name; changed=true; }
     if(meta.phone && !state.profile.phone){ state.profile.phone=meta.phone; changed=true; }
+    if(meta.nickname && !state.profile.nickname){ state.profile.nickname=meta.nickname; changed=true; }
     return changed;
+  }
+  /* شناسهٔ کاربر: جدول/سکانس سرور نداریم، پس از آی‌دی حساب سوپابیس یک شمارهٔ
+     یکتا و پایدار از ۱۰۰٬۰۰۰ به بالا ساخته و در state ذخیره می‌شود */
+  function userIdFromAccountId(id){
+    var h1=0xdeadbeef, h2=0x41c6ce57, str=String(id||""), i, ch;
+    for(i=0;i<str.length;i++){
+      ch=str.charCodeAt(i);
+      h1=Math.imul(h1^ch,2654435761);
+      h2=Math.imul(h2^ch,1597334677);
+    }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return 100000 + ((h2>>>0)%8900000);
+  }
+  /* شناسه و تاریخ عضویت (تاریخ ساخت حساب) را در state تثبیت می‌کند؛ true یعنی چیزی عوض شد */
+  function ensureAccountMeta(user){
+    if(!user) return false;
+    if(!state.profile) state.profile={name:"",phone:"",avatar:"",nickname:"",userId:0,joinedAt:""};
+    var changed=false;
+    if(!state.profile.userId && user.id){
+      state.profile.userId=userIdFromAccountId(user.id);
+      changed=true;
+    }
+    if(user.created_at && state.profile.joinedAt!==user.created_at){
+      state.profile.joinedAt=user.created_at;
+      changed=true;
+    }
+    return changed;
+  }
+  function formatPhoneIntl(phone){
+    var p=normalizePhone(phone);
+    if(/^09\d{9}$/.test(p)){
+      return "+98 "+p.slice(1,4)+" "+p.slice(4,7)+" "+p.slice(7);
+    }
+    return p;
+  }
+  function joinedDateText(){
+    var iso=(currentUser && currentUser.created_at)
+      || (state.profile && state.profile.joinedAt) || "";
+    if(!iso) return "—";
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return "—";
+    var j=gregorianToJalali(d.getFullYear(), d.getMonth()+1, d.getDate());
+    return faPlain(j.y)+"/"+faPlain(String(j.m).padStart(2,"0"))+"/"+faPlain(String(j.d).padStart(2,"0"));
   }
   function renderAvatar(el){
     if(!el) return;
@@ -1623,22 +2074,53 @@ try{
     }
   }
   function applyProfileUI(){
-    var p=state.profile||{name:"",phone:""};
+    var p=state.profile||{name:"",phone:"",avatar:"",nickname:"",userId:0,joinedAt:""};
     if(p.name) displayName=firstNameOf(p.name)||displayName;
     updateGreeting();
+    var phoneIntl=p.phone ? formatPhoneIntl(p.phone) : "";
+    var email=(currentUser && currentUser.email) || "";
+    var emailEl=$("accountEmail");
+    if(!email && emailEl) email=emailEl.textContent.replace(/^✉️\s*/,"").trim();
     var nameEl=$("accountName"), phoneEl=$("accountPhone"), avEl=$("profileAvatar");
     if(nameEl) nameEl.textContent=p.name||displayName;
-    if(phoneEl) phoneEl.textContent=p.phone ? faPlain(p.phone) : t("noPhone");
+    if(phoneEl) phoneEl.textContent=p.phone ? "📱 "+phoneIntl : "📱 "+t("noPhone");
+    if(emailEl){
+      emailEl.textContent=email ? "✉️ "+email : "";
+      emailEl.hidden=!email;
+    }
+    var nickEl=$("profileNickname");
+    if(nickEl){
+      nickEl.textContent=p.nickname ? "🏷️ "+p.nickname : t("profileNicknameHint");
+      nickEl.classList.toggle("empty", !p.nickname);
+    }
+    var chipPhone=$("chipPhone");
+    if(chipPhone) chipPhone.textContent=p.phone ? phoneIntl : t("noPhone");
     renderAvatar(avEl);
+    /* اطلاعات حساب */
+    var infoPhone=$("infoPhone");
+    if(infoPhone) infoPhone.textContent=p.phone ? phoneIntl : t("noPhone");
+    var badge=$("verifiedBadge");
+    if(badge) badge.hidden=!p.phone;
+    var infoName=$("infoName");
+    if(infoName) infoName.textContent=p.name||displayName;
+    var infoNick=$("infoNickname");
+    if(infoNick) infoNick.textContent=p.nickname||t("nicknameCreate");
+    var infoId=$("infoUserId");
+    if(infoId) infoId.textContent=p.userId ? fa(p.userId) : "—";
+    var infoJoined=$("infoJoined");
+    if(infoJoined) infoJoined.textContent=joinedDateText();
+    var infoEmail=$("infoEmail");
+    if(infoEmail) infoEmail.textContent=email||"—";
     var rmBtn=$("avatarRemoveBtn");
     if(rmBtn) rmBtn.hidden=!(p.avatar);
     document.querySelectorAll("#emojiGrid button").forEach(function(b){
       b.classList.toggle("sel", !!p.avatar && b.getAttribute("data-emoji")===p.avatar);
     });
     if(!profileDirty){
-      var nInp=$("profileName"), pInp=$("profilePhone");
+      var nInp=$("profileName"), pInp=$("profilePhone"), nickInp=$("profileNicknameInput");
       if(nInp) nInp.value=p.name||"";
       if(pInp) pInp.value=p.phone||"";
+      if(nickInp) nickInp.value=p.nickname||"";
     }
   }
   var sbClient=null, currentUser=null, enteredUserId=null;
@@ -1706,7 +2188,7 @@ try{
       if(serverHas){
         if(localRev!==revAtStart){ scheduleSync(); return; }
         state=normalizeState(serverData);
-        var mergedProfile=mergeProfileFromMetadata(user);
+        var mergedProfile=mergeProfileFromMetadata(user) || ensureAccountMeta(user);
         try{ localStorage.setItem(OWNER_KEY,user.id); }catch(e){}
         applySettings(); applyProfileUI();
         if(mergedProfile){ save(); }
@@ -1717,6 +2199,7 @@ try{
           save(true); renderAll();
         }
         mergeProfileFromMetadata(user);
+        ensureAccountMeta(user);
         applyProfileUI();
         var hadLocal=hasData(state);
         try{ localStorage.setItem(OWNER_KEY,user.id); }catch(e){}
@@ -1811,6 +2294,8 @@ try{
   }
 
   function renderHome(){
+    var balanceCard=$("balanceCard");
+    if(balanceCard) balanceCard.hidden = state.settings.showBalance===false;
     var all = sums(state.transactions);
     var mon = sums(monthTxs(TODAY.y, TODAY.m));
     $("totalBalance").textContent = fa(all.net);
@@ -1967,8 +2452,65 @@ try{
   }
 
   /* ---------- رندر: بیشتر ---------- */
+  function activeDaysCount(){
+    var days={};
+    state.transactions.forEach(function(tx){ if(tx.date) days[dayKey(tx.date)]=true; });
+    state.tasks.forEach(function(task){
+      if(task.repeat==="daily"){
+        (Array.isArray(task.doneDates)?task.doneDates:[]).forEach(function(k){ days[k]=true; });
+      }else if(task.done && task.date){
+        days[dayKey(task.date)]=true;
+      }
+    });
+    return Object.keys(days).length;
+  }
+  function renderProfileExtras(){
+    /* آمار */
+    var txEl=$("statsTx"), daysEl=$("statsDays"), accEl=$("statsAccounts");
+    if(txEl) txEl.textContent=fa(state.transactions.length);
+    if(daysEl) daysEl.textContent=fa(activeDaysCount());
+    if(accEl) accEl.textContent=fa(1);
+    /* دستاوردها: مدال تسک‌ها */
+    var done=totalPoints()/10;
+    var milestones=[8,20,50,100,200,500];
+    var target=milestones[milestones.length-1], i;
+    for(i=0;i<milestones.length;i++){
+      if(done<milestones[i]){ target=milestones[i]; break; }
+    }
+    if(done>=target) target=done;
+    var achCount=$("achCount"), achBar=$("achBar"), achMedal=$("achMedal"),
+        achMsg=$("achMsg"), achPoints=$("achPoints");
+    if(achCount) achCount.textContent=t("achCount",{done:fa(done),target:fa(target)});
+    if(achPoints) achPoints.textContent=t("points",{n:fa(totalPoints())});
+    if(achBar) achBar.style.width=(target>0 ? Math.min(100,Math.round(done/target*100)) : 0)+"%";
+    if(achMedal){
+      achMedal.textContent = done>=100 ? "🏆" : done>=50 ? "🥇" : done>=20 ? "🥈" : "🥉";
+      achMedal.classList.toggle("locked", done<8);
+    }
+    if(achMsg){
+      achMsg.textContent = done===0 ? t("achFirst")
+        : done>=500 ? t("achChampion")
+        : t("achNext",{n:fa(Math.max(0,target-done))});
+    }
+    /* شخصی‌سازی */
+    var langVal=$("languageValue");
+    if(langVal) langVal.textContent=isEn() ? "English" : "فارسی";
+    var flagEl=$("currencyFlag"), currVal=$("currencyValue");
+    if(flagEl) flagEl.textContent=flagEmoji(currentCurrencyCountry());
+    if(currVal) currVal.textContent=currencyDisplayValue();
+    var themeVal=$("themeValue");
+    if(themeVal) themeVal.textContent=t(state.settings.theme==="dark" ? "nightLbl" : "dayLbl");
+    var frameBtn=$("todayFrameToggle");
+    if(frameBtn){
+      var show=state.settings.showBalance!==false;
+      frameBtn.textContent=t(show ? "showLbl" : "hideLbl");
+      frameBtn.classList.toggle("off", !show);
+      frameBtn.setAttribute("aria-pressed", show ? "true" : "false");
+    }
+  }
   function renderMore(){
     applyProfileUI();
+    renderProfileExtras();
     var mon=sums(monthTxs(TODAY.y,TODAY.m));
     /* بودجه */
     var bBox=$("budgetStatus");
@@ -2077,18 +2619,6 @@ try{
     toast(t("debtSavedToast"));
   });
 
-  /* ریست */
-  $("resetBtn").addEventListener("click",function(){ $("resetOverlay").classList.add("open"); });
-  $("resetCancel").addEventListener("click",function(){ $("resetOverlay").classList.remove("open"); });
-  $("resetConfirm").addEventListener("click",function(){
-    state={transactions:[],budget:0,savings:{goal:0,saved:0},debts:[],tasks:[],goals:[],profile:state.profile||{name:"",phone:""},settings:state.settings||{lang:"fa",theme:"light"}};
-    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
-    save(); renderAll();
-    $("resetOverlay").classList.remove("open");
-    goto("home");
-    toast(t("resetDoneToast"));
-  });
-
   /* ---------- شیت ثبت تراکنش ---------- */
   var addType="expense", addCat="خوراک";
   function buildDateSelects(){
@@ -2139,9 +2669,8 @@ try{
   });
   $("addCancel").addEventListener("click",closeAdd);
   $("addOverlay").addEventListener("click",function(e){ if(e.target===this) closeAdd(); });
-  $("resetOverlay").addEventListener("click",function(e){ if(e.target===this) this.classList.remove("open"); });
   document.addEventListener("keydown",function(e){
-    if(e.key==="Escape"){ closeAdd(); $("resetOverlay").classList.remove("open"); $("taskOverlay").classList.remove("open"); $("goalOverlay").classList.remove("open"); }
+    if(e.key==="Escape"){ closeAdd(); $("taskOverlay").classList.remove("open"); $("goalOverlay").classList.remove("open"); $("currencyOverlay").classList.remove("open"); }
   });
 
   $("addSubmit").addEventListener("click",function(){
@@ -2632,6 +3161,127 @@ try{
     save(); applySettings();
     toast(t(dark ? "themeDarkToast" : "themeLightToast"));
   });
+  /* ---------- پروفایل: ویرایش، کپی، شخصی‌سازی ---------- */
+  function openEditProfile(focusNickname){
+    var panel=$("editProfilePanel"), toggle=$("editProfileToggle");
+    if(!panel) return;
+    panel.hidden=false;
+    if(toggle) toggle.setAttribute("aria-expanded","true");
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+    if(focusNickname){
+      setTimeout(function(){ $("profileNicknameInput").focus(); },250);
+    }
+  }
+  $("editProfileToggle").addEventListener("click",function(){
+    var panel=$("editProfilePanel");
+    var willOpen=panel.hidden;
+    panel.hidden=!willOpen;
+    this.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
+  $("nicknameRow").addEventListener("click",function(){ openEditProfile(true); });
+  $("profileNickname").addEventListener("click",function(){ openEditProfile(true); });
+  $("profileAvatar").addEventListener("click",function(){ openEditProfile(false); });
+  $("profileNicknameInput").addEventListener("input",function(){ profileDirty=true; });
+
+  function copyText(text){
+    if(!text) return;
+    var done=function(){ toast(t("copiedToast")); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    }else{
+      fallbackCopy(text); done();
+    }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){}
+  }
+  $("copyPhoneBtn").addEventListener("click",function(){
+    var phone=state.profile && state.profile.phone;
+    if(phone) copyText(formatPhoneIntl(phone).replace(/\s/g,""));
+  });
+  $("copyIdBtn").addEventListener("click",function(){
+    var id=state.profile && state.profile.userId;
+    if(id) copyText(String(id));
+  });
+
+  $("coachRow").addEventListener("click",function(){ goto("home","coachCard"); });
+
+  $("todayFrameToggle").addEventListener("click",function(){
+    var show=state.settings.showBalance===false;
+    state.settings.showBalance=show;
+    save(); renderAll();
+    toast(t(show ? "todayFrameOnToast" : "todayFrameOffToast"));
+  });
+
+  $("announcementsRow").addEventListener("click",function(){
+    var panel=$("announcementsPanel");
+    var willOpen=panel.hidden;
+    panel.hidden=!willOpen;
+    this.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
+
+  /* ---------- انتخاب واحد پول ---------- */
+  function renderCurrencyList(){
+    var q=$("currencySearch").value.trim().toLowerCase();
+    var selected=currentCurrencyCountry();
+    var lang=isEn() ? "en" : "fa";
+    var rows=Object.keys(COUNTRY_CURRENCY).map(function(country){
+      var code=COUNTRY_CURRENCY[country];
+      return {
+        country:country, code:code,
+        name:countryNameLang(country,lang),
+        currName: country==="IR" ? currencyUnitLabel() : currencyNameLang(code,lang),
+        search:(countryNameLang(country,"fa")+" "+countryNameLang(country,"en")+" "
+          +currencyNameLang(code,"fa")+" "+currencyNameLang(code,"en")+" "+code+" "+country).toLowerCase()
+      };
+    }).filter(function(r){ return !q || r.search.indexOf(q)!==-1; });
+    rows.sort(function(a,b){
+      if(a.country==="IR") return -1;
+      if(b.country==="IR") return 1;
+      return a.name.localeCompare(b.name, lang);
+    });
+    var box=$("currencyList");
+    if(!rows.length){
+      box.innerHTML='<div class="currency-empty">'+esc(t("currencyNotFound"))+"</div>";
+      return;
+    }
+    box.innerHTML=rows.map(function(r){
+      var sel=r.country===selected;
+      return '<button type="button" class="currency-item'+(sel?" sel":"")+'" data-currency-country="'+r.country+'" role="option" aria-selected="'+(sel?"true":"false")+'">'
+        + '<span class="flag" aria-hidden="true">'+flagEmoji(r.country)+"</span>"
+        + '<span class="meta"><span class="country">'+esc(r.name)+"</span>"
+        + '<span class="curr">'+esc(r.currName)+" ("+r.code+")</span></span>"
+        + (sel ? '<span class="check" aria-hidden="true">✓</span>' : "")
+        + "</button>";
+    }).join("");
+  }
+  function openCurrencySheet(){
+    $("currencySearch").value="";
+    renderCurrencyList();
+    $("currencyOverlay").classList.add("open");
+    var sel=$("currencyList").querySelector(".currency-item.sel");
+    if(sel) sel.scrollIntoView({block:"center"});
+  }
+  function closeCurrencySheet(){ $("currencyOverlay").classList.remove("open"); }
+  $("currencyRow").addEventListener("click",openCurrencySheet);
+  $("currencyClose").addEventListener("click",closeCurrencySheet);
+  $("currencyOverlay").addEventListener("click",function(e){ if(e.target===this) closeCurrencySheet(); });
+  $("currencySearch").addEventListener("input",renderCurrencyList);
+  $("currencyList").addEventListener("click",function(e){
+    var item=e.target.closest("[data-currency-country]");
+    if(!item) return;
+    state.settings.currencyCountry=item.getAttribute("data-currency-country");
+    save(); closeCurrencySheet(); applySettings();
+    toast(t("currencyChangedToast",{name:currencyDisplayValue()}));
+  });
   applySettings();
 
   /* ---------- نصب PWA ---------- */
@@ -2668,9 +3318,15 @@ try{
   $("profileSave").addEventListener("click",async function(){
     var name=$("profileName").value.trim();
     var phone=normalizePhone($("profilePhone").value);
+    var nickname=$("profileNicknameInput").value.trim().slice(0,30);
     if(name.length<2){ toast(t("profileNameToast")); $("profileName").focus(); return; }
     if(phone && !isValidPhone(phone)){ toast(t("profilePhoneToast")); $("profilePhone").focus(); return; }
-    state.profile={name:name, phone:phone, avatar:(state.profile&&state.profile.avatar)||""};
+    state.profile={
+      name:name, phone:phone, nickname:nickname,
+      avatar:(state.profile&&state.profile.avatar)||"",
+      userId:(state.profile&&state.profile.userId)||0,
+      joinedAt:(state.profile&&state.profile.joinedAt)||""
+    };
     profileDirty=false;
     save(); renderAll(); applyProfileUI();
     var btn=this;
@@ -2678,7 +3334,7 @@ try{
     var metaOk=true;
     try{
       if(sbClient && currentUser){
-        var res=await sbClient.auth.updateUser({data:{full_name:name, name:name, phone:phone}});
+        var res=await sbClient.auth.updateUser({data:{full_name:name, name:name, phone:phone, nickname:nickname}});
         if(res.error) throw res.error;
         if(res.data && res.data.user) currentUser=res.data.user;
       }
@@ -2690,7 +3346,7 @@ try{
   /* ---------- عکس / ایموجی پروفایل ---------- */
   var PROFILE_EMOJIS=["😎","🦁","🐯","🐼","🦊","🐸","🐵","🦉","🐺","🦅","🚀","⭐","🔥","💎","🎨","⚽","🎧","📚","💰","🌙","☀️","🌈","🍀","🦋"];
   function setAvatar(value, toastKey){
-    if(!state.profile) state.profile={name:"",phone:"",avatar:""};
+    if(!state.profile) state.profile={name:"",phone:"",avatar:"",nickname:"",userId:0,joinedAt:""};
     state.profile.avatar=value;
     save(); applyProfileUI();
     if(toastKey) toast(t(toastKey,{emoji:value}));
@@ -2852,10 +3508,11 @@ try{
     var meta=metaProfile(user), owner=null;
     try{ owner=localStorage.getItem(OWNER_KEY); }catch(e){}
     if((meta.name||meta.phone) && owner && owner!==user.id){
-      state.profile={name:meta.name, phone:meta.phone, avatar:""};
+      state.profile={name:meta.name, phone:meta.phone, avatar:"", nickname:meta.nickname, userId:0, joinedAt:""};
     }else{
       mergeProfileFromMetadata(user);
     }
+    ensureAccountMeta(user);
     updateDisplayName(user);
     applyProfileUI();
     if(enteredUserId!==user.id){
@@ -2933,7 +3590,13 @@ try{
         if(up.data && up.data.user && Array.isArray(up.data.user.identities) && up.data.user.identities.length===0){
           throw new Error("User already registered");
         }
-        state.profile={name:fullName, phone:phone, avatar:(state.profile&&state.profile.avatar)||""};
+        state.profile={
+          name:fullName, phone:phone, nickname:"",
+          avatar:(state.profile&&state.profile.avatar)||"",
+          userId:0,
+          joinedAt:(up.data && up.data.user && up.data.user.created_at) || ""
+        };
+        if(up.data && up.data.user) ensureAccountMeta(up.data.user);
         profileDirty=false;
         save(true);
         applyProfileUI();
