@@ -91,7 +91,19 @@ try{
   }
   .avatar::after{content:"";position:absolute;bottom:1px;inset-inline-start:1px;width:13px;height:13px;border-radius:50%;background:#2ecc8f;border:2.5px solid #1a5fe0}
   .greet h1{margin:0;font-size:1.32rem;font-weight:900;line-height:1.35}
-  .greet p{margin:2px 0 0;color:#cfe2ff;font-size:.9rem}
+  .greet p{margin:2px 0 0;color:#cfe2ff;font-size:.9rem;line-height:1.8}
+  .avatar img,.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  .avatar-edit{margin-top:16px}
+  .avatar-edit .lbl{font-size:.86rem;color:var(--muted);font-weight:700}
+  .avatar-actions{display:flex;gap:9px;margin-top:9px}
+  .avatar-actions .btn{margin-top:0;flex:1;padding:12px;min-height:48px;font-size:.93rem}
+  .avatar-actions .btn[hidden]{display:none}
+  .emoji-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .emoji-grid button{
+    width:46px;height:46px;border-radius:14px;font-size:1.35rem;line-height:1;
+    background:var(--chip-bg);border:1px solid var(--line);display:grid;place-items:center;
+  }
+  .emoji-grid button.sel{border-color:var(--blue);background:rgba(47,123,255,.18);box-shadow:0 0 0 2px rgba(47,123,255,.35)}
   /* ---------- generic ---------- */
   .view{display:none;animation:fade .25s ease}
   .view.active{display:block}
@@ -584,7 +596,7 @@ try{
       <div class="avatar" id="avatarLetter" aria-hidden="true">م</div>
       <div>
         <h1 id="greetTitle">سلام مهدی 😎</h1>
-        <p data-i18n="greetSub">امروزم می‌ترکونیم رفیق 💪</p>
+        <p id="dailyQuote"></p>
       </div>
     </div>
   </header>
@@ -654,7 +666,7 @@ try{
     <section class="card coach" aria-label="مربی مالی" data-i18n-aria="coachAria">
       <div class="face" aria-hidden="true">😎</div>
       <div>
-        <div class="who" dir="ltr">manager</div>
+        <div class="who" data-i18n="coachName">بیل گیتس</div>
         <div class="role" data-i18n="coachRole">مربی مالی تو</div>
         <p id="coachText"></p>
       </div>
@@ -716,6 +728,16 @@ try{
           </div>
           <div class="pphone" id="accountPhone" dir="ltr"></div>
         </div>
+      </div>
+      <div class="avatar-edit">
+        <div class="lbl" data-i18n="avatarLbl">🖼️ عکس پروفایل</div>
+        <div class="avatar-actions">
+          <button type="button" class="btn ghost" id="avatarUploadBtn" data-i18n="avatarUpload">📷 آپلود عکس از گالری</button>
+          <button type="button" class="btn danger" id="avatarRemoveBtn" data-i18n="avatarRemove" hidden>حذف عکس</button>
+        </div>
+        <input type="file" id="avatarFile" accept="image/*" hidden aria-label="انتخاب عکس پروفایل" data-i18n-aria="avatarFileAria">
+        <div class="emoji-grid" id="emojiGrid" role="group" aria-label="انتخاب ایموجی پروفایل" data-i18n-aria="avatarEmojiAria"></div>
+        <p class="muted small" data-i18n="avatarHint" style="margin:9px 0 0;line-height:1.8">عکس خودت رو بذار یا یه ایموجی انتخاب کن؛ بالای اپ و اینجا نشون داده می‌شه.</p>
       </div>
       <div class="stat-line"><span data-i18n="email">ایمیل</span><b id="accountEmail" dir="ltr"></b></div>
       <div class="stat-line"><span id="syncStatus">☁️ در حال اتصال…</span></div>
@@ -1038,7 +1060,7 @@ try{
       balanceSub:"برآیند لحظه‌ای · حساب اصلی",
       balanceSubTx:"برآیند لحظه‌ای · حساب اصلی · {n} تراکنش",
       balanceSubTxOne:"برآیند لحظه‌ای · حساب اصلی · {n} تراکنش",
-      coachAria:"مربی مالی", coachRole:"مربی مالی تو",
+      coachAria:"مربی مالی", coachRole:"مربی مالی تو", coachName:"بیل گیتس",
       quickTitle:"ثبت سریع ⚡", quickCoffee:"☕ قهوه", quickLunch:"🍔 ناهار",
       quickTaxi:"🚕 تاکسی", quickSalary:"💼 حقوق",
       quickHint:"یکی رو بزن، مبلغش رو بنویس، تمام؛ بریم بترکونیم 🔥",
@@ -1177,6 +1199,14 @@ try{
       loggedOutMsg:"از حسابت خارج شدی 👋",
       authFatalText:"اتصال به سرور برقرار نشد 📶 اینترنت رو چک کن.",
       migratedToast:"داده‌های قبلی‌ت به حسابت منتقل شد ☁️",
+      avatarLbl:"🖼️ عکس پروفایل", avatarUpload:"📷 آپلود عکس از گالری",
+      avatarRemove:"حذف عکس", avatarFileAria:"انتخاب عکس پروفایل",
+      avatarEmojiAria:"انتخاب ایموجی پروفایل",
+      avatarHint:"عکس خودت رو بذار یا یه ایموجی انتخاب کن؛ بالای اپ و اینجا نشون داده می‌شه.",
+      avatarSavedToast:"عکس پروفایلت ثبت شد 🖼️",
+      avatarEmojiToast:"ایموجی پروفایلت ثبت شد {emoji}",
+      avatarRemovedToast:"عکس پروفایل حذف شد",
+      avatarErrToast:"این عکس خونده نشد 😅 یه عکس دیگه انتخاب کن",
       refreshSyncToast:"داده‌هات هنوز همگام نشده ☁️ اینترنت رو چک کن و دوباره بزن",
       refreshFailToast:"نسخهٔ جدید گرفته نشد 📶 اینترنت رو چک کن و دوباره بزن"
     },
@@ -1221,7 +1251,7 @@ try{
       balanceSub:"Live total · Main account",
       balanceSubTx:"Live total · Main account · {n} transactions",
       balanceSubTxOne:"Live total · Main account · {n} transaction",
-      coachAria:"Money coach", coachRole:"Your money coach",
+      coachAria:"Money coach", coachRole:"Your money coach", coachName:"Bill Gates",
       quickTitle:"Quick add ⚡", quickCoffee:"☕ Coffee", quickLunch:"🍔 Lunch",
       quickTaxi:"🚕 Taxi", quickSalary:"💼 Salary",
       quickHint:"Tap one, enter the amount, done — let's go 🔥",
@@ -1360,10 +1390,58 @@ try{
       loggedOutMsg:"You've been logged out 👋",
       authFatalText:"Couldn't connect to the server 📶 Check your internet connection.",
       migratedToast:"Your previous data was moved to your account ☁️",
+      avatarLbl:"🖼️ Profile photo", avatarUpload:"📷 Upload from gallery",
+      avatarRemove:"Remove photo", avatarFileAria:"Choose a profile photo",
+      avatarEmojiAria:"Choose a profile emoji",
+      avatarHint:"Add your own photo or pick an emoji — it shows at the top of the app and here.",
+      avatarSavedToast:"Profile photo saved 🖼️",
+      avatarEmojiToast:"Profile emoji saved {emoji}",
+      avatarRemovedToast:"Profile photo removed",
+      avatarErrToast:"Couldn't read that photo 😅 Try another one",
       refreshSyncToast:"Your data hasn't synced yet ☁️ Check your connection and try again",
       refreshFailToast:"Couldn't fetch the new version 📶 Check your connection and try again"
     }
   };
+
+  /* جملهٔ انگیزشی روزانه: بر اساس تاریخ روز انتخاب می‌شود؛ برای همه در یک روز یکسان است */
+  var DAILY_QUOTES=[
+    ["هر تسکی که ثبت می‌کنی، یه قدم به هدفت نزدیک‌تری 📋","Every task you write down is one step closer to your goal 📋"],
+    ["پولت رو ثبت کن تا پولت تو رو مدیریت نکنه 💰","Track your money, or your money will manage you 💰"],
+    ["امروز فقط یه کار مهم رو تموم کن؛ بقیه‌ش خودش میاد 🔥","Finish just one important task today; the rest will follow 🔥"],
+    ["پس‌انداز کوچیکِ هر روز، ثروت بزرگِ فرداست 🌱","Small savings every day become tomorrow's wealth 🌱"],
+    ["لیست امروزت رو بنویس؛ ذهنت سبک می‌شه، کارت سنگین‌تر نه ✨","Write today's list — a lighter mind, not heavier work ✨"],
+    ["خرج کوچیکِ ثبت‌نشده، بودجهٔ بزرگ رو می‌خوره 👀","Small unrecorded expenses eat big budgets 👀"],
+    ["تسک انجام‌شده رو تیک بزن؛ حس خوبش سوخت فرداته ✅","Tick off a finished task — that good feeling fuels tomorrow ✅"],
+    ["قبل از خرید بپرس: لازمش دارم یا فقط دلم می‌خواد؟ 🛒","Before buying, ask: do I need it, or just want it? 🛒"],
+    ["برنامه‌ریزی یعنی امروز تصمیم بگیری فردا چطور بترکونی 🚀","Planning means deciding today how you'll crush tomorrow 🚀"],
+    ["هر تومانی که کنار می‌ذاری، یه سرباز برای آینده‌ته 🛡️","Every Toman you set aside is a soldier for your future 🛡️"],
+    ["کار عقب‌افتاده رو اول انجام بده؛ روزت سبک می‌شه 💪","Do the overdue task first and your day gets lighter 💪"],
+    ["درآمدت رو همون لحظه ثبت کن، قبل از اینکه فراموش بشه ⚡","Record income the moment it lands, before you forget ⚡"],
+    ["هدف بدون برنامه فقط یه آرزوئه؛ برنامه‌ش رو بنویس 🎯","A goal without a plan is just a wish — write the plan 🎯"],
+    ["بودجه یعنی به پولت بگی کجا بره، نه بپرسی کجا رفت 🧭","A budget tells your money where to go instead of asking where it went 🧭"],
+    ["پنج دقیقه ثبت کردن، یک ساعت سردرگمی رو نجات می‌ده ⏰","Five minutes of tracking saves an hour of confusion ⏰"],
+    ["تسک بزرگ رو تیکه‌تیکه کن؛ هر تیکه یه برد کوچیکه 🧩","Break big tasks into pieces — each piece is a small win 🧩"],
+    ["آب‌باریکه از قطره‌های کوچیک ساخته می‌شه 💧","A steady stream is built from small drops 💧"],
+    ["امشب قبل خواب، فردات رو بنویس؛ صبح با قدرت شروع کن 🌙","Write tomorrow's plan before bed; start the morning strong 🌙"],
+    ["خرجت رو بشناس تا کنترلش دست خودت باشه 🎛️","Know your spending so the control stays in your hands 🎛️"],
+    ["هر روز یه قدم کوچیک، بهتر از یه جهشِ هرگزه 🐢","One small step daily beats a leap that never happens 🐢"],
+    ["تسک‌هات رو اولویت‌بندی کن؛ مهم‌ترین اول ⭐","Prioritize your tasks — the most important one first ⭐"],
+    ["پولِ ثبت‌شده، پولِ قابل‌مدیریته 📊","Recorded money is manageable money 📊"],
+    ["به هدفت هر هفته یه مبلغ کوچیک اضافه کن 🎯","Add a small amount to your goal every week 🎯"],
+    ["انجام دادنِ ناقص، بهتر از کاملِ انجام‌نشده‌ست ✔️","Done imperfectly beats perfect never done ✔️"],
+    ["قبل از خواب خرج‌های امروز رو مرور کن؛ فردا بهتر خرج می‌کنی 🔍","Review today's spending before bed; tomorrow you'll spend smarter 🔍"],
+    ["یادآوری بذار تا هیچ سررسیدی غافلگیرت نکنه 🔔","Set reminders so no due date can surprise you 🔔"],
+    ["ثروت از عادت ساخته می‌شه، نه از شانس 🍀","Wealth is built from habits, not luck 🍀"],
+    ["امروز رو با یه تسک تموم‌شده ببند؛ فردا با انگیزه بازش کن 🌅","Close today with a finished task; open tomorrow with motivation 🌅"],
+    ["هر ثبت کوچیک، یه رأی به آیندهٔ خودته 🗳️","Every small entry is a vote for your future self 🗳️"],
+    ["پول و وقتت رو مثل یه مدیر اداره کن؛ تو رئیسشی 👑","Run your money and time like a manager — you're the boss 👑"]
+  ];
+  function dailyQuote(){
+    var d=new Date();
+    var day=Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000);
+    var q=DAILY_QUOTES[((day%DAILY_QUOTES.length)+DAILY_QUOTES.length)%DAILY_QUOTES.length];
+    return isEn() ? q[1] : q[0];
+  }
   function isEn(){
     if(typeof state!=="undefined" && state && state.settings) return state.settings.lang==="en";
     return document.documentElement.getAttribute("lang")==="en";
@@ -1480,7 +1558,11 @@ try{
       goals: goals,
       profile: {
         name: (d.profile && typeof d.profile.name==="string") ? d.profile.name : "",
-        phone: (d.profile && typeof d.profile.phone==="string") ? d.profile.phone : ""
+        phone: (d.profile && typeof d.profile.phone==="string") ? d.profile.phone : "",
+        avatar: (d.profile && typeof d.profile.avatar==="string"
+          && (d.profile.avatar.indexOf("data:image/")===0
+            ? d.profile.avatar.length<400000
+            : d.profile.avatar.length<=16)) ? d.profile.avatar : ""
       },
       settings: {
         lang: (d.settings && d.settings.lang==="en") ? "en" : "fa",
@@ -1531,6 +1613,15 @@ try{
     if(meta.phone && !state.profile.phone){ state.profile.phone=meta.phone; changed=true; }
     return changed;
   }
+  function renderAvatar(el){
+    if(!el) return;
+    var av=(state.profile && state.profile.avatar) || "";
+    if(av.indexOf("data:image/")===0){
+      el.innerHTML='<img alt="" src="'+av+'">';
+    }else{
+      el.textContent=av || displayName.charAt(0).toUpperCase();
+    }
+  }
   function applyProfileUI(){
     var p=state.profile||{name:"",phone:""};
     if(p.name) displayName=firstNameOf(p.name)||displayName;
@@ -1538,7 +1629,12 @@ try{
     var nameEl=$("accountName"), phoneEl=$("accountPhone"), avEl=$("profileAvatar");
     if(nameEl) nameEl.textContent=p.name||displayName;
     if(phoneEl) phoneEl.textContent=p.phone ? faPlain(p.phone) : t("noPhone");
-    if(avEl) avEl.textContent=displayName.charAt(0).toUpperCase();
+    renderAvatar(avEl);
+    var rmBtn=$("avatarRemoveBtn");
+    if(rmBtn) rmBtn.hidden=!(p.avatar);
+    document.querySelectorAll("#emojiGrid button").forEach(function(b){
+      b.classList.toggle("sel", !!p.avatar && b.getAttribute("data-emoji")===p.avatar);
+    });
     if(!profileDirty){
       var nInp=$("profileName"), pInp=$("profilePhone");
       if(nInp) nInp.value=p.name||"";
@@ -2475,7 +2571,9 @@ try{
     var hour=new Date().getHours();
     var greet = hour<5 ? t("greetNight") : hour<12 ? t("greetMorning") : hour<15 ? t("greetNoon") : hour<19 ? t("greetAfternoon") : t("greetEvening");
     $("greetTitle").textContent = greet+" "+displayName+" 😎";
-    $("avatarLetter").textContent = displayName.charAt(0).toUpperCase();
+    renderAvatar($("avatarLetter"));
+    var dq=$("dailyQuote");
+    if(dq) dq.textContent=dailyQuote();
   }
 
   /* ---------- اعمال زبان و تم ---------- */
@@ -2572,7 +2670,7 @@ try{
     var phone=normalizePhone($("profilePhone").value);
     if(name.length<2){ toast(t("profileNameToast")); $("profileName").focus(); return; }
     if(phone && !isValidPhone(phone)){ toast(t("profilePhoneToast")); $("profilePhone").focus(); return; }
-    state.profile={name:name, phone:phone};
+    state.profile={name:name, phone:phone, avatar:(state.profile&&state.profile.avatar)||""};
     profileDirty=false;
     save(); renderAll(); applyProfileUI();
     var btn=this;
@@ -2588,6 +2686,58 @@ try{
     btn.disabled=false; btn.textContent=t("saveProfile");
     toast(metaOk ? t("profileSavedToast",{name:firstNameOf(name)}) : t("profileSavedPartialToast"));
   });
+
+  /* ---------- عکس / ایموجی پروفایل ---------- */
+  var PROFILE_EMOJIS=["😎","🦁","🐯","🐼","🦊","🐸","🐵","🦉","🐺","🦅","🚀","⭐","🔥","💎","🎨","⚽","🎧","📚","💰","🌙","☀️","🌈","🍀","🦋"];
+  function setAvatar(value, toastKey){
+    if(!state.profile) state.profile={name:"",phone:"",avatar:""};
+    state.profile.avatar=value;
+    save(); applyProfileUI();
+    if(toastKey) toast(t(toastKey,{emoji:value}));
+  }
+  (function buildEmojiGrid(){
+    var grid=$("emojiGrid");
+    if(!grid) return;
+    PROFILE_EMOJIS.forEach(function(emoji){
+      var b=document.createElement("button");
+      b.type="button";
+      b.textContent=emoji;
+      b.setAttribute("data-emoji",emoji);
+      b.setAttribute("aria-label",emoji);
+      b.addEventListener("click",function(){ setAvatar(emoji,"avatarEmojiToast"); });
+      grid.appendChild(b);
+    });
+  })();
+  $("avatarUploadBtn").addEventListener("click",function(){ $("avatarFile").click(); });
+  $("avatarRemoveBtn").addEventListener("click",function(){ setAvatar("","avatarRemovedToast"); });
+  $("avatarFile").addEventListener("change",function(){
+    var file=this.files && this.files[0];
+    this.value="";
+    if(!file) return;
+    var done=function(bitmap, w, h){
+      try{
+        var size=256, side=Math.min(w,h);
+        var canvas=document.createElement("canvas");
+        canvas.width=size; canvas.height=size;
+        var ctx=canvas.getContext("2d");
+        ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,size,size);
+        ctx.drawImage(bitmap,(w-side)/2,(h-side)/2,side,side,0,0,size,size);
+        setAvatar(canvas.toDataURL("image/jpeg",0.82),"avatarSavedToast");
+      }catch(e){ toast(t("avatarErrToast")); }
+    };
+    if(window.createImageBitmap){
+      createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bmp){
+        done(bmp,bmp.width,bmp.height);
+        if(bmp.close) bmp.close();
+      }).catch(function(){ toast(t("avatarErrToast")); });
+    }else{
+      var url=URL.createObjectURL(file), img=new Image();
+      img.onload=function(){ done(img,img.naturalWidth,img.naturalHeight); URL.revokeObjectURL(url); };
+      img.onerror=function(){ URL.revokeObjectURL(url); toast(t("avatarErrToast")); };
+      img.src=url;
+    }
+  });
+
   $("tabLogin").addEventListener("click",function(){ setAuthMode("login"); });
   $("tabSignup").addEventListener("click",function(){ setAuthMode("signup"); });
   $("pwToggle").addEventListener("click",function(){
@@ -2702,7 +2852,7 @@ try{
     var meta=metaProfile(user), owner=null;
     try{ owner=localStorage.getItem(OWNER_KEY); }catch(e){}
     if((meta.name||meta.phone) && owner && owner!==user.id){
-      state.profile={name:meta.name, phone:meta.phone};
+      state.profile={name:meta.name, phone:meta.phone, avatar:""};
     }else{
       mergeProfileFromMetadata(user);
     }
@@ -2783,7 +2933,7 @@ try{
         if(up.data && up.data.user && Array.isArray(up.data.user.identities) && up.data.user.identities.length===0){
           throw new Error("User already registered");
         }
-        state.profile={name:fullName, phone:phone};
+        state.profile={name:fullName, phone:phone, avatar:(state.profile&&state.profile.avatar)||""};
         profileDirty=false;
         save(true);
         applyProfileUI();
