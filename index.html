@@ -398,6 +398,17 @@
   }
   .profile-head .pname{font-weight:900;font-size:1.05rem;word-break:break-word}
   .profile-head .pphone{color:var(--muted);font-size:.88rem;margin-top:2px}
+  .profile-meta{flex:1;min-width:0}
+  .pname-row{display:flex;align-items:center;gap:8px}
+  .refresh-btn{
+    width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+    background:var(--card2);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:1.15rem;line-height:1;
+  }
+  .refresh-btn span{display:block;line-height:1}
+  .refresh-btn[disabled]{opacity:.65;cursor:default}
+  .refresh-btn.spinning span{animation:spin .8s linear infinite}
+  @media (prefers-reduced-motion:reduce){.refresh-btn.spinning span{animation:none}}
   .btn[disabled]{opacity:.6;cursor:default}
   .spinner{
     width:44px;height:44px;margin:18px auto 0;border-radius:50%;
@@ -617,8 +628,11 @@
       <h2>👤 حساب من</h2>
       <div class="profile-head">
         <div class="profile-avatar" id="profileAvatar" aria-hidden="true">م</div>
-        <div>
-          <div class="pname" id="accountName">رفیق</div>
+        <div class="profile-meta">
+          <div class="pname-row">
+            <div class="pname" id="accountName">رفیق</div>
+            <button type="button" class="refresh-btn" id="refreshBtn" aria-label="بروزرسانی اپ" title="بروزرسانی اپ"><span aria-hidden="true">🔄</span></button>
+          </div>
           <div class="pphone" id="accountPhone" dir="ltr"></div>
         </div>
       </div>
@@ -2259,6 +2273,61 @@
     showAuth();
     setAuthMode("login");
     $("authMsg").textContent="از حسابت خارج شدی 👋";
+  });
+
+  /* بروزرسانی اپ (برای وقتی روی صفحهٔ اصلی نصبه و دکمهٔ رفرش مرورگر نیست):
+     اول دادهٔ همگام‌نشده ذخیره می‌شه، بعد کش دور زده می‌شه تا نسخهٔ جدید بیاد */
+  var refreshingApp=false;
+  $("refreshBtn").addEventListener("click",async function(){
+    if(refreshingApp) return;
+    refreshingApp=true;
+    var btn=this, reloading=false;
+    btn.disabled=true;
+    btn.classList.add("spinning");
+    try{
+      save(true);
+      var attempts=0;
+      while(syncDirty && attempts<3){
+        attempts++;
+        var timedOut=false;
+        await Promise.race([
+          pushNow(),
+          new Promise(function(resolve){
+            setTimeout(function(){ timedOut=true; resolve(); },5000);
+          })
+        ]);
+        if(timedOut) break;
+      }
+      if(syncDirty){
+        toast("داده‌هات هنوز همگام نشده ☁️ اینترنت رو چک کن و دوباره بزن");
+        return;
+      }
+      var ctrl=("AbortController" in window) ? new AbortController() : null;
+      var fetchTimer=ctrl ? setTimeout(function(){ ctrl.abort(); },8000) : null;
+      try{
+        var res=await fetch(location.href,{
+          cache:"reload",
+          credentials:"same-origin",
+          signal:ctrl ? ctrl.signal : undefined
+        });
+        if(!res.ok) throw new Error("bad status");
+      }catch(e){
+        toast("نسخهٔ جدید گرفته نشد 📶 اینترنت رو چک کن و دوباره بزن");
+        return;
+      }finally{
+        if(fetchTimer) clearTimeout(fetchTimer);
+      }
+      reloading=true;
+      var url=new URL(location.href);
+      url.searchParams.set("v",String(Date.now()));
+      location.replace(url.toString());
+    }finally{
+      if(!reloading){
+        refreshingApp=false;
+        btn.disabled=false;
+        btn.classList.remove("spinning");
+      }
+    }
   });
 
   function initAuth(){
