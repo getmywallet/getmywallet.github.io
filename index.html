@@ -369,6 +369,35 @@
   .pw-toggle:active{transform:translateY(-50%) scale(.95)}
   .auth-msg{color:var(--green);font-size:.9rem;font-weight:700;text-align:center;margin-top:10px;line-height:1.9}
   .auth-msg:empty{margin-top:0}
+  .auth-welcome{text-align:center;margin:0 0 16px;line-height:1.9}
+  .auth-welcome b{display:block;font-size:1.12rem;font-weight:900}
+  .auth-welcome span{color:var(--muted);font-size:.9rem}
+  #authName,#profileName{text-align:right}
+  #authPhone,#profilePhone{letter-spacing:.04em}
+  .verify-box{text-align:center;padding:6px 2px 2px}
+  .verify-icon{
+    width:84px;height:84px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;font-size:2.5rem;
+    background:linear-gradient(145deg,#ffe9a8,#f2c14e);border:3px solid rgba(47,123,255,.25);
+    box-shadow:0 14px 30px rgba(242,193,78,.35);
+  }
+  .verify-box h2{margin:16px 0 0;font-size:1.3rem;font-weight:900}
+  .verify-box p{color:var(--muted);line-height:2;margin:8px 0 0;font-size:.95rem}
+  .verify-box .verify-email{color:var(--blue2);font-weight:900;direction:ltr;unicode-bidi:embed;word-break:break-all}
+  .verify-timer{
+    width:96px;height:96px;margin:20px auto 0;border-radius:50%;display:grid;place-items:center;
+    background:var(--card2);border:3px solid rgba(47,123,255,.3);color:var(--blue2);
+    font-size:1.7rem;font-weight:900;line-height:1;
+  }
+  .verify-timer small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-top:4px}
+  .verify-timer.done{border-color:rgba(20,154,104,.5);color:var(--green);background:rgba(46,204,143,.12)}
+  .profile-head{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .profile-avatar{
+    width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;
+    font-size:1.35rem;font-weight:900;color:#0b2a66;
+    background:linear-gradient(145deg,#ffe9a8,#f2c14e);border:2px solid rgba(47,123,255,.3);
+  }
+  .profile-head .pname{font-weight:900;font-size:1.05rem;word-break:break-word}
+  .profile-head .pphone{color:var(--muted);font-size:.88rem;margin-top:2px}
   .btn[disabled]{opacity:.6;cursor:default}
   .spinner{
     width:44px;height:44px;margin:18px auto 0;border-radius:50%;
@@ -394,8 +423,8 @@
   <div class="auth-wrap">
     <div class="auth-hero">
       <div class="auth-logo" aria-hidden="true">💰</div>
-      <h1>جیب من</h1>
-      <p>پول، تسک و برنامه‌هات همیشه همراهت ☁️</p>
+      <h1>به جیب من خوش آمدی</h1>
+      <p>رفیق، پول و تسک و برنامه‌هات اینجاست؛ مرتب، امن و همیشه همراهت ☁️</p>
     </div>
     <section class="auth-card" aria-label="ورود به حساب">
       <div id="authLoading">
@@ -408,7 +437,18 @@
           <button type="button" id="tabLogin" class="active">ورود</button>
           <button type="button" id="tabSignup">ثبت‌نام</button>
         </div>
+        <p class="auth-welcome" id="authWelcome"><b>دلمون برات تنگ شده بود 👋</b><span>وارد شو تا ادامه بدیم رفیق</span></p>
         <form id="authForm" novalidate>
+          <div id="signupFields" hidden>
+            <div class="field">
+              <label for="authName">نام و نام خانوادگی</label>
+              <input id="authName" type="text" autocomplete="name" placeholder="مثلاً مهدی ابوترابی">
+            </div>
+            <div class="field">
+              <label for="authPhone">شماره تماس (موبایل)</label>
+              <input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxxx">
+            </div>
+          </div>
           <div class="field">
             <label for="authEmail">ایمیل</label>
             <input id="authEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
@@ -426,6 +466,18 @@
           <button type="submit" class="btn" id="authSubmit">ورود به جیب من</button>
         </form>
         <p class="muted small" style="text-align:center;margin:14px 0 0;line-height:1.9">هرکس حساب و دادهٔ خودش رو داره؛<br>کسی داده‌های تو رو نمی‌بینه 🔒</p>
+      </div>
+      <div id="authVerify" hidden>
+        <div class="verify-box">
+          <div class="verify-icon" aria-hidden="true">📩</div>
+          <h2>ایمیل تأیید ارسال شد</h2>
+          <p id="verifyText">حسابت ساخته شد 🎉<br>یه لینک تأیید فرستادیم به <span class="verify-email" id="verifyEmail"></span><br>روی لینک داخل ایمیلت بزن، بعد برگرد اینجا و وارد شو. اگه پیداش نکردی، پوشهٔ اسپم رو هم یه نگاه بنداز 👀</p>
+          <div class="verify-timer" id="verifyTimer" aria-live="polite"><span><span id="verifySeconds">۶۰</span><small>ثانیه</small></span></div>
+          <div class="err" id="verifyErr" role="alert"></div>
+          <div class="auth-msg" id="verifyMsg" role="status"></div>
+          <button type="button" class="btn" id="resendBtn" disabled>ارسال دوبارهٔ ایمیل تأیید</button>
+          <button type="button" class="btn ghost" id="verifyBackBtn">برگشت به ورود</button>
+        </div>
       </div>
     </section>
   </div>
@@ -563,8 +615,24 @@
   <main class="view" id="view-more">
     <section class="card" id="accountCard">
       <h2>👤 حساب من</h2>
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar" aria-hidden="true">م</div>
+        <div>
+          <div class="pname" id="accountName">رفیق</div>
+          <div class="pphone" id="accountPhone" dir="ltr"></div>
+        </div>
+      </div>
       <div class="stat-line"><span>ایمیل</span><b id="accountEmail" dir="ltr"></b></div>
       <div class="stat-line"><span id="syncStatus">☁️ در حال اتصال…</span></div>
+      <div class="field">
+        <label for="profileName">نام و نام خانوادگی</label>
+        <input id="profileName" type="text" autocomplete="name" placeholder="مثلاً مهدی ابوترابی">
+      </div>
+      <div class="field">
+        <label for="profilePhone">شماره تماس (موبایل)</label>
+        <input id="profilePhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxxx">
+      </div>
+      <button type="button" class="btn" id="profileSave">ذخیرهٔ پروفایل</button>
       <button type="button" class="btn danger" id="logoutBtn">خروج از حساب</button>
     </section>
 
@@ -900,7 +968,11 @@
       savings: savings,
       debts: Array.isArray(d.debts) ? d.debts : [],
       tasks: Array.isArray(d.tasks) ? d.tasks : [],
-      goals: goals
+      goals: goals,
+      profile: {
+        name: (d.profile && typeof d.profile.name==="string") ? d.profile.name : "",
+        phone: (d.profile && typeof d.profile.phone==="string") ? d.profile.phone : ""
+      }
     };
   }
   function load(){
@@ -913,6 +985,52 @@
   function hasData(s){
     return !!(s.transactions.length || s.tasks.length || s.goals.length || s.debts.length
       || s.budget>0 || s.savings.goal>0 || s.savings.saved>0);
+  }
+  /* ---------- پروفایل کاربر ---------- */
+  var profileDirty=false;
+  function normalizePhone(str){
+    var s=String(str||"")
+      .replace(/[۰-۹]/g,function(c){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); })
+      .replace(/[٠-٩]/g,function(c){ return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+      .replace(/[\s\-()]/g,"");
+    if(s.indexOf("+98")===0) s="0"+s.slice(3);
+    else if(s.indexOf("0098")===0) s="0"+s.slice(4);
+    else if(/^98\d{10}$/.test(s)) s="0"+s.slice(2);
+    return s;
+  }
+  function isValidPhone(str){ return /^09\d{9}$/.test(normalizePhone(str)); }
+  function firstNameOf(fullName){
+    var parts=String(fullName||"").trim().split(/\s+/);
+    return parts[0]||"";
+  }
+  function metaProfile(user){
+    var m=(user && user.user_metadata) || {};
+    return {
+      name: String(m.full_name || m.name || "").trim(),
+      phone: normalizePhone(m.phone || "")
+    };
+  }
+  /* نام/شمارهٔ متادیتای سوپابیس رو اگه توی state خالیه وارد state می‌کنه؛ true یعنی چیزی عوض شد */
+  function mergeProfileFromMetadata(user){
+    var meta=metaProfile(user), changed=false;
+    if(!state.profile) state.profile={name:"",phone:""};
+    if(meta.name && !state.profile.name){ state.profile.name=meta.name; changed=true; }
+    if(meta.phone && !state.profile.phone){ state.profile.phone=meta.phone; changed=true; }
+    return changed;
+  }
+  function applyProfileUI(){
+    var p=state.profile||{name:"",phone:""};
+    if(p.name) displayName=firstNameOf(p.name)||displayName;
+    updateGreeting();
+    var nameEl=$("accountName"), phoneEl=$("accountPhone"), avEl=$("profileAvatar");
+    if(nameEl) nameEl.textContent=p.name||displayName;
+    if(phoneEl) phoneEl.textContent=p.phone ? faPlain(p.phone) : "شماره‌ای ثبت نشده";
+    if(avEl) avEl.textContent=displayName.charAt(0).toUpperCase();
+    if(!profileDirty){
+      var nInp=$("profileName"), pInp=$("profilePhone");
+      if(nInp) nInp.value=p.name||"";
+      if(pInp) pInp.value=p.phone||"";
+    }
   }
   var sbClient=null, currentUser=null, enteredUserId=null;
   var syncTimer=null, syncDirty=false, localRev=0, syncRetryDelay=5000;
@@ -977,14 +1095,18 @@
       if(serverHas){
         if(localRev!==revAtStart){ scheduleSync(); return; }
         state=normalizeState(serverData);
+        var mergedProfile=mergeProfileFromMetadata(user);
         try{ localStorage.setItem(OWNER_KEY,user.id); }catch(e){}
-        save(true); renderAll();
-        setSyncStatus("☁️ همگام شد · داده‌هات آنلاینه");
+        renderAll(); applyProfileUI();
+        if(mergedProfile){ save(); }
+        else{ save(true); setSyncStatus("☁️ همگام شد · داده‌هات آنلاینه"); }
       }else{
         if(owner && owner!==user.id){
           state=normalizeState(null);
           save(true); renderAll();
         }
+        mergeProfileFromMetadata(user);
+        applyProfileUI();
         var hadLocal=hasData(state);
         try{ localStorage.setItem(OWNER_KEY,user.id); }catch(e){}
         await pushNow();
@@ -1235,6 +1357,7 @@
 
   /* ---------- رندر: بیشتر ---------- */
   function renderMore(){
+    applyProfileUI();
     var mon=sums(monthTxs(TODAY.y,TODAY.m));
     /* بودجه */
     var bBox=$("budgetStatus");
@@ -1347,7 +1470,7 @@
   $("resetBtn").addEventListener("click",function(){ $("resetOverlay").classList.add("open"); });
   $("resetCancel").addEventListener("click",function(){ $("resetOverlay").classList.remove("open"); });
   $("resetConfirm").addEventListener("click",function(){
-    state={transactions:[],budget:0,savings:{goal:0,saved:0},debts:[],tasks:[],goals:[]};
+    state={transactions:[],budget:0,savings:{goal:0,saved:0},debts:[],tasks:[],goals:[],profile:state.profile||{name:"",phone:""}};
     try{ localStorage.removeItem(STORE_KEY); }catch(e){}
     save(); renderAll();
     $("resetOverlay").classList.remove("open");
@@ -1863,8 +1986,42 @@
     $("authSubmit").textContent = mode==="login" ? "ورود به جیب من" : "ساخت حساب 🎉";
     $("authPassword").setAttribute("autocomplete", mode==="login" ? "current-password" : "new-password");
     $("pwHint").hidden = mode!=="signup";
+    $("signupFields").hidden = mode!=="signup";
+    $("authWelcome").innerHTML = mode==="login"
+      ? "<b>دلمون برات تنگ شده بود 👋</b><span>وارد شو تا ادامه بدیم رفیق</span>"
+      : "<b>به جمع جیب من خوش آمدی 🎉</b><span>یه حساب بساز تا پول و برنامه‌هات همیشه همراهت باشه</span>";
     $("authErr").textContent="";
   }
+  /* تبدیل ارقام فارسی/عربی شماره به انگلیسی هنگام تایپ */
+  ["authPhone","profilePhone"].forEach(function(id){
+    $(id).addEventListener("input",function(){
+      var v=normalizePhone(this.value.replace(/[^\d۰-۹٠-٩+]/g,""));
+      if(this.value!==v) this.value=v;
+    });
+  });
+  $("profileName").addEventListener("input",function(){ profileDirty=true; });
+  $("profilePhone").addEventListener("input",function(){ profileDirty=true; });
+  $("profileSave").addEventListener("click",async function(){
+    var name=$("profileName").value.trim();
+    var phone=normalizePhone($("profilePhone").value);
+    if(name.length<2){ toast("نام و نام خانوادگی رو بنویس 👤"); $("profileName").focus(); return; }
+    if(phone && !isValidPhone(phone)){ toast("شماره موبایل درست نیست؛ با ۰۹ شروع می‌شه 📱"); $("profilePhone").focus(); return; }
+    state.profile={name:name, phone:phone};
+    profileDirty=false;
+    save(); renderAll(); applyProfileUI();
+    var btn=this;
+    btn.disabled=true; btn.textContent="در حال ذخیره…";
+    var metaOk=true;
+    try{
+      if(sbClient && currentUser){
+        var res=await sbClient.auth.updateUser({data:{full_name:name, name:name, phone:phone}});
+        if(res.error) throw res.error;
+        if(res.data && res.data.user) currentUser=res.data.user;
+      }
+    }catch(e){ metaOk=false; }
+    btn.disabled=false; btn.textContent="ذخیرهٔ پروفایل";
+    toast(metaOk ? "پروفایلت ذخیره شد "+firstNameOf(name)+" جان ✅" : "پروفایل توی اپ ذخیره شد ✅ (به‌روزرسانی حساب نشد، بعداً دوباره ذخیره کن)");
+  });
   $("tabLogin").addEventListener("click",function(){ setAuthMode("login"); });
   $("tabSignup").addEventListener("click",function(){ setAuthMode("signup"); });
   $("pwToggle").addEventListener("click",function(){
@@ -1883,21 +2040,108 @@
     return "یه مشکلی پیش اومد 😅 دوباره تلاش کن.";
   }
   function updateDisplayName(user){
-    var email=String((user && user.email) || "").toLowerCase();
-    if(/mahdi|abootorabi|aboturabi/.test(email)){
-      displayName="مهدی";
+    var meta=metaProfile(user);
+    if(meta.name){
+      displayName=firstNameOf(meta.name);
+    }else if(state.profile && state.profile.name){
+      displayName=firstNameOf(state.profile.name);
     }else{
-      var prefix=email.split("@")[0].split(/[._-]/)[0];
-      displayName = prefix ? prefix.charAt(0).toUpperCase()+prefix.slice(1) : "رفیق";
+      var email=String((user && user.email) || "").toLowerCase();
+      if(/mahdi|abootorabi|aboturabi/.test(email)){
+        displayName="مهدی";
+      }else{
+        var prefix=email.split("@")[0].split(/[._-]/)[0];
+        displayName = prefix ? prefix.charAt(0).toUpperCase()+prefix.slice(1) : "رفیق";
+      }
     }
     updateGreeting();
   }
+  /* ---------- صفحهٔ تأیید ایمیل + تایمر ارسال دوباره ---------- */
+  var verifyEmailAddr="", verifyTimerId=null, verifySecondsLeft=0;
+  function renderVerifyTimer(){
+    $("verifySeconds").textContent=faPlain(Math.max(0,verifySecondsLeft));
+    var done=verifySecondsLeft<=0;
+    $("verifyTimer").classList.toggle("done", done);
+    var btn=$("resendBtn");
+    btn.disabled=!done;
+    btn.textContent=done
+      ? "ارسال دوبارهٔ ایمیل تأیید"
+      : "ارسال دوبارهٔ ایمیل تأیید ("+faPlain(verifySecondsLeft)+" ثانیه دیگه)";
+  }
+  function startVerifyTimer(seconds){
+    clearInterval(verifyTimerId);
+    verifySecondsLeft=seconds;
+    renderVerifyTimer();
+    if(seconds<=0) return;
+    verifyTimerId=setInterval(function(){
+      verifySecondsLeft--;
+      if(verifySecondsLeft<=0){
+        verifySecondsLeft=0;
+        clearInterval(verifyTimerId);
+        verifyTimerId=null;
+      }
+      renderVerifyTimer();
+    },1000);
+  }
+  function stopVerifyTimer(){
+    clearInterval(verifyTimerId);
+    verifyTimerId=null;
+  }
+  function showVerify(email, name, seconds){
+    verifyEmailAddr=email;
+    $("verifyEmail").textContent=email;
+    $("verifyText").innerHTML=(name ? esc(firstNameOf(name))+" جان، به جیب من خوش آمدی 🎉<br>" : "به جیب من خوش آمدی 🎉<br>")
+      +"حسابت ساخته شد؛ یه لینک تأیید فرستادیم به <span class=\"verify-email\">"+esc(email)+"</span><br>"
+      +"روی لینک داخل ایمیلت بزن، بعد برگرد اینجا و وارد شو. اگه پیداش نکردی، پوشهٔ اسپم رو هم یه نگاه بنداز 👀";
+    $("verifyErr").textContent="";
+    $("verifyMsg").textContent="";
+    $("authLoading").hidden=true;
+    $("authFormWrap").hidden=true;
+    $("authVerify").hidden=false;
+    startVerifyTimer(typeof seconds==="number" ? seconds : 60);
+  }
+  $("resendBtn").addEventListener("click",async function(){
+    if(verifySecondsLeft>0 || !verifyEmailAddr) return;
+    if(!sbClient){ $("verifyErr").textContent="اتصال اینترنت رو چک کن و دوباره تلاش کن 📶"; return; }
+    var btn=this;
+    btn.disabled=true;
+    btn.textContent="در حال ارسال…";
+    $("verifyErr").textContent="";
+    $("verifyMsg").textContent="";
+    try{
+      var res=await sbClient.auth.resend({type:"signup", email:verifyEmailAddr});
+      if(res.error) throw res.error;
+      $("verifyMsg").textContent="ایمیل تأیید دوباره فرستاده شد 📩 صندوق ورودی (و اسپم) رو چک کن.";
+      startVerifyTimer(60);
+    }catch(err){
+      $("verifyErr").textContent=faAuthError(err);
+      renderVerifyTimer();
+    }
+  });
+  $("verifyBackBtn").addEventListener("click",function(){
+    stopVerifyTimer();
+    $("authVerify").hidden=true;
+    $("authFormWrap").hidden=false;
+    setAuthMode("login");
+    if(verifyEmailAddr) $("authEmail").value=verifyEmailAddr;
+    $("authPassword").focus();
+  });
   function enterApp(user){
     currentUser=user;
+    stopVerifyTimer();
     document.body.classList.remove("auth-locked");
     $("authScreen").hidden=true;
+    $("authVerify").hidden=true;
     $("accountEmail").textContent=user.email||"";
+    var meta=metaProfile(user), owner=null;
+    try{ owner=localStorage.getItem(OWNER_KEY); }catch(e){}
+    if((meta.name||meta.phone) && owner && owner!==user.id){
+      state.profile={name:meta.name, phone:meta.phone};
+    }else{
+      mergeProfileFromMetadata(user);
+    }
     updateDisplayName(user);
+    applyProfileUI();
     if(enteredUserId!==user.id){
       enteredUserId=user.id;
       syncFromServer(user);
@@ -1906,13 +2150,17 @@
   function showAuth(){
     currentUser=null;
     enteredUserId=null;
+    stopVerifyTimer();
     document.body.classList.add("auth-locked");
     $("authScreen").hidden=false;
     $("authLoading").hidden=true;
+    $("authVerify").hidden=true;
     $("authFormWrap").hidden=false;
   }
   function authFatal(){
+    stopVerifyTimer();
     $("authLoading").hidden=false;
+    $("authVerify").hidden=true;
     $("authFormWrap").hidden=true;
     $("authLoadingText").textContent="اتصال به سرور برقرار نشد 📶 اینترنت رو چک کن.";
     $("authRetry").hidden=false;
@@ -1924,8 +2172,20 @@
     e.preventDefault();
     var email=$("authEmail").value.trim();
     var password=$("authPassword").value;
+    var fullName=$("authName").value.trim();
+    var phone=normalizePhone($("authPhone").value);
     $("authErr").textContent="";
     $("authMsg").textContent="";
+    if(authMode==="signup" && fullName.length<2){
+      $("authErr").textContent="نام و نام خانوادگی رو بنویس 👤";
+      $("authName").focus();
+      return;
+    }
+    if(authMode==="signup" && !isValidPhone(phone)){
+      $("authErr").textContent="شماره موبایل درست نیست؛ یه شمارهٔ ۱۱ رقمی با ۰۹ بنویس 📱";
+      $("authPhone").focus();
+      return;
+    }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
       $("authErr").textContent="یه ایمیل درست بنویس 📩";
       $("authEmail").focus();
@@ -1947,14 +2207,24 @@
     btn.textContent="یه لحظه صبر کن…";
     try{
       if(authMode==="signup"){
-        var up=await sbClient.auth.signUp({email:email, password:password});
+        var up=await sbClient.auth.signUp({
+          email:email,
+          password:password,
+          options:{data:{full_name:fullName, name:fullName, phone:phone}}
+        });
         if(up.error) throw up.error;
+        if(up.data && up.data.user && Array.isArray(up.data.user.identities) && up.data.user.identities.length===0){
+          throw new Error("User already registered");
+        }
+        state.profile={name:fullName, phone:phone};
+        profileDirty=false;
+        save(true);
+        applyProfileUI();
+        $("authPassword").value="";
         if(up.data && up.data.session && up.data.user){
           enterApp(up.data.user);
         }else{
-          setAuthMode("login");
-          $("authMsg").textContent="حسابت ساخته شد 🎉 ایمیل تأیید فرستاده شد؛ روی لینک داخل ایمیلت بزن، بعد برگرد اینجا و وارد شو 📩";
-          $("authPassword").value="";
+          showVerify(email, fullName, 60);
         }
       }else{
         var inn=await sbClient.auth.signInWithPassword({email:email, password:password});
@@ -1962,7 +2232,13 @@
         if(inn.data && inn.data.user) enterApp(inn.data.user);
       }
     }catch(err){
-      $("authErr").textContent=faAuthError(err);
+      if(authMode==="login" && /email not confirmed/i.test(String((err && err.message)||""))){
+        $("authPassword").value="";
+        showVerify(email, "", 0);
+        $("verifyMsg").textContent="ایمیلت هنوز تأیید نشده 📩 اگه لینک قبلی رو پیدا نکردی، از دکمهٔ زیر دوباره بفرست.";
+      }else{
+        $("authErr").textContent=faAuthError(err);
+      }
     }finally{
       btn.disabled=false;
       btn.textContent = authMode==="login" ? "ورود به جیب من" : "ساخت حساب 🎉";
