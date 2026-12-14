@@ -891,6 +891,10 @@ try{
   .onboard-nav{display:flex;gap:9px;margin-top:18px}
   .onboard-nav .btn{margin-top:0;flex:1}
   .onboard-later{margin-top:9px}
+  /* پاپ‌آپ فعال‌سازی نوتیفیکیشن بعد از معرفی اولین ورود */
+  .notif-prompt-icon{font-size:2.6rem;line-height:1}
+  .btn.grey{background:#e8ebf0;color:#3c4656;box-shadow:none;border:1px solid #d3d9e2}
+  html[data-theme="dark"] .btn.grey{background:#2a3a55;color:#d7e2f2;border-color:rgba(255,255,255,.14)}
   @media (max-width:420px){
     .shortcuts{gap:8px}
     .shortcut{font-size:.7rem;padding:12px 2px 10px;min-height:90px}
@@ -1671,6 +1675,19 @@ try{
   </div>
 </div>
 
+<!-- ======== پاپ‌آپ فعال‌سازی نوتیفیکیشن (فقط یک بار، بعد از معرفی اولین ورود) ======== -->
+<div class="overlay center" id="notifPromptOverlay" role="dialog" aria-modal="true" aria-labelledby="notifPromptTitle" aria-describedby="notifPromptText">
+  <div class="modal-card">
+    <div class="notif-prompt-icon" aria-hidden="true">🔔</div>
+    <h2 id="notifPromptTitle" data-i18n="notifPromptTitle">فعال‌سازی نوتیفیکیشن</h2>
+    <p id="notifPromptText" data-i18n="notifPromptText">برای یادآوری تسک‌ها و اعلان‌های مهم، اجازهٔ نوتیفیکیشن لازم است.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn green" id="notifPromptAllow" data-i18n="notifPromptAllow">اجازه می‌دم</button>
+      <button type="button" class="btn grey" id="notifPromptLater" data-i18n="notifPromptLater">فعلاً نه</button>
+    </div>
+  </div>
+</div>
+
 <!-- ======== مشاهدهٔ رسید ======== -->
 <div class="overlay center" id="receiptOverlay" role="dialog" aria-modal="true" aria-label="عکس رسید">
   <div class="sheet receipt-sheet">
@@ -2033,6 +2050,10 @@ try{
       notifSaveFailToast:"نوتیفیکیشن روی گوشی فعال شد ولی ذخیره‌ش روی سرور نشد 😅 اینترنت رو چک کن و دوباره فعالش کن",
       notifFailToast:"فعال‌سازی نوتیفیکیشن نشد 😅 اینترنت رو چک کن و دوباره تلاش کن",
       notifLoginToast:"اول وارد حسابت شو تا نوتیفیکیشن برات فعال بشه 👤",
+      notifPromptTitle:"فعال‌سازی نوتیفیکیشن",
+      notifPromptText:"برای یادآوری تسک‌ها و اعلان‌های مهم، اجازهٔ نوتیفیکیشن لازم است.",
+      notifPromptAllow:"اجازه می‌دم",
+      notifPromptLater:"فعلاً نه",
       reminderNotifTitle:"یادآوری تسک 🔔"
     },
     en: {
@@ -2282,6 +2303,10 @@ try{
       notifSaveFailToast:"Notifications turned on but couldn't be saved on the server 😅 Check your connection and enable again",
       notifFailToast:"Couldn't enable notifications 😅 Check your connection and try again",
       notifLoginToast:"Log in first so notifications can be enabled for you 👤",
+      notifPromptTitle:"Enable notifications",
+      notifPromptText:"Notification permission is needed for task reminders and important alerts.",
+      notifPromptAllow:"Allow",
+      notifPromptLater:"Not now",
       reminderNotifTitle:"Task reminder 🔔"
     }
   };
@@ -2489,6 +2514,7 @@ try{
         currencyCountry: (d.settings && COUNTRY_CURRENCY[d.settings.currencyCountry]) ? d.settings.currencyCountry : "IR",
         showBalance: !(d.settings && d.settings.showBalance===false),
         onboarded: !!(d.settings && d.settings.onboarded),
+        notifPrompted: !!(d.settings && d.settings.notifPrompted),
         bannersHidden: {
           telegram: !!(d.settings && d.settings.bannersHidden && d.settings.bannersHidden.telegram),
           instagram: !!(d.settings && d.settings.bannersHidden && d.settings.bannersHidden.instagram)
@@ -4541,7 +4567,7 @@ try{
     ["usd","eur","gbp","gold","sekee","nim","rob"].forEach(function(k){
       if(!(state.market[k] > 0)) state.market[k] = 0;
     });
-    if(!state.settings) state.settings = {lang:"fa", theme:"light", currencyCountry:"IR", showBalance:true, onboarded:false};
+    if(!state.settings) state.settings = {lang:"fa", theme:"light", currencyCountry:"IR", showBalance:true, onboarded:false, notifPrompted:false};
   }
   function prevMonthOf(y,m){ return m===1 ? {y:y-1,m:12} : {y:y,m:m-1}; }
   function nextMonthOf(y,m){ return m===12 ? {y:y+1,m:1} : {y:y,m:m+1}; }
@@ -5498,6 +5524,7 @@ try{
   /* ---------- معرفی و آموزش نصب (مرحله‌به‌مرحله، فقط اولین ورود) ---------- */
   var onboardStep = 0;
   var onboardShownFor = "";
+  var notifPromptCheckingFor = "";
   function onboardPlatform(){
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua)
@@ -5651,6 +5678,38 @@ try{
         toast(L("باشه رفیق؛ هر وقت خواستی از «بیشتر ← معرفی و آموزش نصب» ببینش 📱",
                 "No problem; reopen it anytime from “More ← Intro & install guide” 📱"));
       }
+    }
+    /* بعد از پاپ‌آپ معرفی اولین ورود، پاپ‌آپ فعال‌سازی نوتیفیکیشن نشان داده می‌شود؛
+       فقط یک بار برای هر کاربر (پرچم notifPrompted در state) */
+    if(currentUser && state.settings && !state.settings.notifPrompted){
+      setTimeout(maybeShowNotifPrompt, 350);
+    }
+  }
+  function closeNotifPrompt(){
+    $("notifPromptOverlay").classList.remove("open");
+  }
+  async function maybeShowNotifPrompt(){
+    if(!currentUser || !state.settings || state.settings.notifPrompted) return;
+    if(notifPromptCheckingFor === currentUser.id) return;
+    var userId = currentUser.id;
+    notifPromptCheckingFor = userId;
+    try{
+      /* وضعیت واقعی اشتراک این دستگاه تازه بررسی می‌شود؛
+         اگر نوتیفیکیشن از قبل فعال است، پاپ‌آپ نشان داده نمی‌شود */
+      await refreshPushState();
+      if(!currentUser || currentUser.id !== userId) return;
+      if(!state.settings || state.settings.notifPrompted) return;
+      if(document.body.classList.contains("auth-locked")) return;
+      /* پرچم همین حالا در state ذخیره و با save() همگام می‌شود تا فقط یک بار دیده شود؛
+         حتی اگر کاربر «فعلاً نه» بزند، بیرون پاپ‌آپ بزند یا اپ را ببندد */
+      state.settings.notifPrompted = true;
+      save();
+      if(pushState === "on") return;
+      $("notifPromptOverlay").classList.add("open");
+      var allowBtn = $("notifPromptAllow");
+      if(allowBtn) allowBtn.focus();
+    }finally{
+      if(notifPromptCheckingFor === userId) notifPromptCheckingFor = "";
     }
   }
   /* نمایش خودکار فقط در اولین ورود: بعد از پایان همگام‌سازی اولیه، تا پرچم
@@ -5880,10 +5939,20 @@ try{
   var onboardAuthBtn = $("onboardOpenAuth");
   if(onboardAuthBtn) onboardAuthBtn.addEventListener("click", openOnboard);
   $("onboardOverlay").addEventListener("click", function(e){ if(e.target === this) closeOnboard(); });
+  /* پاپ‌آپ فعال‌سازی نوتیفیکیشن: «اجازه می‌دم» همان فعال‌سازی موجود را اجرا می‌کند
+     (requestPermission + subscribe + ذخیره در push_subscriptions) */
+  var notifPromptAllowBtn = $("notifPromptAllow"), notifPromptLaterBtn = $("notifPromptLater");
+  if(notifPromptAllowBtn) notifPromptAllowBtn.addEventListener("click", function(){
+    closeNotifPrompt();
+    enablePush();
+  });
+  if(notifPromptLaterBtn) notifPromptLaterBtn.addEventListener("click", closeNotifPrompt);
+  $("notifPromptOverlay").addEventListener("click", function(e){ if(e.target === this) closeNotifPrompt(); });
   $("receiptOverlay").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("open"); });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
       if($("onboardOverlay").classList.contains("open")) closeOnboard();
+      if($("notifPromptOverlay").classList.contains("open")) closeNotifPrompt();
       $("receiptOverlay").classList.remove("open");
     }
   });
