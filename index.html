@@ -480,6 +480,22 @@ try{
   .switch[aria-checked="true"] .knob{transform:translateX(-26px)}
   html[dir="ltr"] .switch[aria-checked="true"] .knob{transform:translateX(26px)}
   @media (prefers-reduced-motion:reduce){.switch,.switch .knob{transition:none}}
+  /* ---------- ردیف سه‌قسمتی تنظیمات صفحهٔ اول ---------- */
+  .home-toggles{
+    margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 4px 12px;
+  }
+  .home-toggle{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:0 4px;min-width:0;text-align:center;
+  }
+  .home-toggle + .home-toggle{border-inline-start:1px solid var(--line)}
+  .home-toggle .ht-lbl{font-weight:800;font-size:.84rem;line-height:1.5;white-space:nowrap}
+  .home-toggle .ht-val{color:var(--muted);font-size:.78rem;font-weight:700;line-height:1.5;white-space:nowrap}
+  .home-toggle .switch .knob.txt{font-size:.62rem;font-weight:900;color:var(--blue2)}
+  .home-toggle .switch.green[aria-checked="true"]{background:linear-gradient(135deg,#35d99a,#159a67)}
+  .home-toggle .switch:disabled{opacity:.55;cursor:default}
   /* ---------- پروفایل / بیشتر ---------- */
   .profile-hero{
     margin-top:18px;border-radius:28px;padding:26px 18px 20px;position:relative;overflow:hidden;
@@ -1090,6 +1106,23 @@ try{
 
   <!-- ======== امروز ======== -->
   <main class="view active" id="view-home">
+    <section class="home-toggles" aria-label="تنظیمات سریع" data-i18n-aria="homeTogglesAria">
+      <div class="home-toggle">
+        <span class="ht-lbl" data-i18n="homeThemeLbl">روز و شب</span>
+        <button type="button" class="switch" id="homeThemeToggle" role="switch" aria-checked="false" aria-label="حالت روز و شب" data-i18n-aria="darkModeAria"><span class="knob" id="homeThemeKnob" aria-hidden="true">☀️</span></button>
+        <span class="ht-val" id="homeThemeValue">روز ☀️</span>
+      </div>
+      <div class="home-toggle">
+        <span class="ht-lbl" data-i18n="languageRowLbl">زبان</span>
+        <button type="button" class="switch" id="homeLangToggle" role="switch" aria-checked="false" aria-label="زبان فارسی یا انگلیسی" data-i18n-aria="homeLangAria"><span class="knob txt" id="homeLangKnob" aria-hidden="true">فا</span></button>
+        <span class="ht-val" id="homeLangValue">فارسی</span>
+      </div>
+      <div class="home-toggle">
+        <span class="ht-lbl" data-i18n="homeNotifLbl">نوتیفیکیشن</span>
+        <button type="button" class="switch green" id="homeNotifToggle" role="switch" aria-checked="false" aria-label="نوتیفیکیشن یادآوری تسک‌ها" data-i18n-aria="notifLbl"><span class="knob" id="homeNotifKnob" aria-hidden="true">❌</span></button>
+        <span class="ht-val" id="homeNotifValue">در حال بررسی…</span>
+      </div>
+    </section>
     <section class="balance" id="balanceCard" aria-label="جمع حساب‌ها" data-i18n-aria="balanceAria">
       <div class="balance-head">
         <span class="lbl" data-i18n="balanceLbl">🏦 جمع حساب‌ها</span>
@@ -2032,6 +2065,9 @@ try{
       currencyListAria:"کشورها",
       currencyNotFound:"کشوری پیدا نشد 🔍",
       currencyChangedToast:"واحد پول شد {name} 🌍",
+      homeTogglesAria:"تنظیمات سریع", homeThemeLbl:"روز و شب",
+      homeLangAria:"زبان فارسی یا انگلیسی", homeNotifLbl:"نوتیفیکیشن",
+      homeNotifOn:"فعال ✅", homeNotifOff:"غیرفعال ❌",
       notifLbl:"نوتیفیکیشن یادآوری تسک‌ها",
       notifEnableBtn:"فعال‌سازی نوتیفیکیشن 🔔",
       notifDisableBtn:"خاموش کردن 🔕",
@@ -2285,6 +2321,9 @@ try{
       currencyListAria:"Countries",
       currencyNotFound:"No country found 🔍",
       currencyChangedToast:"Currency set to {name} 🌍",
+      homeTogglesAria:"Quick settings", homeThemeLbl:"Day & night",
+      homeLangAria:"Persian or English language", homeNotifLbl:"Notifications",
+      homeNotifOn:"On ✅", homeNotifOff:"Off ❌",
       notifLbl:"Task reminder notifications",
       notifEnableBtn:"Enable notifications 🔔",
       notifDisableBtn:"Turn off 🔕",
@@ -2712,6 +2751,19 @@ try{
     btn.textContent = state==="on" ? t("notifDisableBtn") : t("notifEnableBtn");
     btn.classList.toggle("off", state==="on");
     btn.disabled = state==="busy";
+    /* سوییچ نوتیفیکیشن صفحهٔ اول، همگام با همین وضعیت واقعی */
+    var homeSw=$("homeNotifToggle"), homeKnob=$("homeNotifKnob"), homeVal=$("homeNotifValue");
+    if(homeSw && homeKnob && homeVal){
+      homeSw.setAttribute("aria-checked", state==="on" ? "true" : "false");
+      homeSw.disabled = state==="busy";
+      homeKnob.textContent = state==="on" ? "✅" : "❌";
+      homeVal.textContent =
+        state==="on" ? t("homeNotifOn") :
+        state==="off" ? t("homeNotifOff") :
+        state==="denied" ? t("notifDenied") :
+        state==="busy" ? t("notifWorking") :
+        state==="unknown" ? t("notifChecking") : t("notifUnavailable");
+    }
     var hintKey =
       state==="on" ? "notifHintOn" :
       state==="off" ? "notifHintOff" :
@@ -2833,11 +2885,13 @@ try{
       toast(t("notifDisabledToast"));
     }
   }
-  $("notifToggleBtn").addEventListener("click",function(){
+  function togglePush(){
     if(pushState==="busy") return;
     if(pushState==="on") disablePush();
     else enablePush();
-  });
+  }
+  $("notifToggleBtn").addEventListener("click",togglePush);
+  $("homeNotifToggle").addEventListener("click",togglePush);
   /* نوتیفیکیشن محلی وقتی اپ بازه و ساعت تسک می‌رسه */
   function showLocalTaskNotification(task, occDate){
     if(!("Notification" in window) || Notification.permission!=="granted") return;
@@ -3896,6 +3950,13 @@ try{
     $("langEnBtn").classList.toggle("active", en);
     $("themeToggle").setAttribute("aria-checked", dark ? "true" : "false");
     $("themeKnob").textContent=dark ? "🌙" : "☀️";
+    /* سوییچ‌های صفحهٔ اول، همگام با تنظیمات «بیشتر» */
+    $("homeThemeToggle").setAttribute("aria-checked", dark ? "true" : "false");
+    $("homeThemeKnob").textContent=dark ? "🌙" : "☀️";
+    $("homeThemeValue").textContent=t(dark ? "nightLbl" : "dayLbl")+(dark ? " 🌙" : " ☀️");
+    $("homeLangToggle").setAttribute("aria-checked", en ? "true" : "false");
+    $("homeLangKnob").textContent=en ? "EN" : "فا";
+    $("homeLangValue").textContent=en ? "English" : "فارسی";
     applyStatic();
     updateGreeting();
     $("todayLabel").textContent = weekdayName(now.getDay())+(en ? ", " : " ")+fmtDate(TODAY);
@@ -3912,12 +3973,15 @@ try{
   }
   $("langFaBtn").addEventListener("click",function(){ setLang("fa"); });
   $("langEnBtn").addEventListener("click",function(){ setLang("en"); });
-  $("themeToggle").addEventListener("click",function(){
+  $("homeLangToggle").addEventListener("click",function(){ setLang(isEn() ? "fa" : "en"); });
+  function toggleTheme(){
     var dark=state.settings.theme!=="dark";
     state.settings.theme=dark ? "dark" : "light";
     save(); applySettings();
     toast(t(dark ? "themeDarkToast" : "themeLightToast"));
-  });
+  }
+  $("themeToggle").addEventListener("click",toggleTheme);
+  $("homeThemeToggle").addEventListener("click",toggleTheme);
   /* ---------- پروفایل: ویرایش، کپی، شخصی‌سازی ---------- */
   function openEditProfile(focusNickname){
     var panel=$("editProfilePanel"), toggle=$("editProfileToggle");
