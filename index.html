@@ -42,7 +42,7 @@ try{
     --nav-bg:rgba(255,255,255,.94); --empty-bg:rgba(255,255,255,.6);
     --nearest-bg:linear-gradient(150deg,#cfe3ff,#eef5ff 70%); --nearest-meta:#41618f;
     --points-bg:#fff6d8; --points-line:#f2df9a; --points-text:#b8860b;
-    --radius:22px;
+    --radius:22px; --shadow:0 8px 24px rgba(26,95,224,.08);
     color-scheme:light;
   }
   html[data-theme="dark"]{
@@ -55,6 +55,7 @@ try{
     --nav-bg:rgba(10,25,52,.94); --empty-bg:rgba(21,48,94,.45);
     --nearest-bg:linear-gradient(150deg,#173d7d,#0e2a58 70%); --nearest-meta:#bcd4ff;
     --points-bg:rgba(242,193,78,.16); --points-line:rgba(242,193,78,.45); --points-text:#f2c14e;
+    --shadow:0 8px 24px rgba(0,0,0,.35);
     color-scheme:dark;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -108,7 +109,7 @@ try{
   .view.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.view{animation:none}button:active{transform:none}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:0 8px 24px rgba(26,95,224,.07)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px;box-shadow:var(--shadow)}
   .card h2{margin:0;font-size:1.02rem;font-weight:800}
   .muted{color:var(--muted)} .small{font-size:.83rem}
   .section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 0}
@@ -116,7 +117,7 @@ try{
   .link-btn{color:var(--blue);font-size:.85rem;font-weight:700;padding:8px 4px;min-height:36px}
   /* ---------- balance ---------- */
   .balance{
-    margin-top:18px;border-radius:26px;padding:20px;position:relative;overflow:hidden;
+    margin-top:16px;border-radius:var(--radius);padding:22px 20px;position:relative;overflow:hidden;
     background:linear-gradient(140deg,#2b6fe8,#173f96 70%,#102c6e);
     border:1px solid rgba(140,180,255,.35);color:#fff;
     box-shadow:0 20px 44px rgba(15,60,180,.35);
@@ -127,27 +128,22 @@ try{
   .chip-gold{width:56px;height:40px;border-radius:9px;background:linear-gradient(145deg,#ffe29a,#e8b93e);position:relative;flex:0 0 auto}
   .chip-gold::before,.chip-gold::after{content:"";position:absolute;inset-inline:0;height:1.5px;background:rgba(120,85,0,.45)}
   .chip-gold::before{top:13px}.chip-gold::after{bottom:13px}
-  .balance-amount{position:relative;margin-top:16px;font-size:2.05rem;font-weight:900;line-height:1.2;word-break:break-word}
+  .balance-amount{position:relative;margin-top:14px;font-size:2.35rem;font-weight:900;line-height:1.2;word-break:break-word}
   .balance-amount .unit{font-size:1rem;font-weight:600;color:#cfe2ff}
   .balance-sub{position:relative;color:#cfe2ff;font-size:.86rem;margin-top:2px}
   .balance-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .balance-grid button{
     text-align:start;background:rgba(6,18,46,.45);border:1px solid rgba(140,180,255,.25);
-    border-radius:16px;padding:12px 14px;min-height:64px;color:#fff;
+    border-radius:18px;padding:13px 14px;min-height:78px;color:#fff;
+    display:flex;flex-direction:column;gap:7px;align-items:flex-start;min-width:0;
   }
-  .balance-grid .k{font-size:.8rem;color:#b9d2ff;display:block}
-  .balance-grid .v{font-weight:800;font-size:.98rem;display:block;margin-top:3px}
-  /* ---------- month cards ---------- */
-  .month-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  .month-card{border-radius:20px;padding:16px;border:1px solid var(--line);background:var(--card)}
-  .month-card.income{background:linear-gradient(160deg,rgba(46,204,143,.16),rgba(46,204,143,.04));border-color:rgba(46,204,143,.35)}
-  .month-card.expense{background:linear-gradient(160deg,rgba(255,93,115,.16),rgba(255,93,115,.04));border-color:rgba(255,93,115,.35)}
-  .month-card .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
-  .income .ic{background:rgba(46,204,143,.2);color:var(--green)}
-  .expense .ic{background:rgba(255,93,115,.2);color:var(--red)}
-  .month-card .k{font-size:.88rem;color:var(--muted)}
-  .month-card .v{font-size:1.22rem;font-weight:900;margin-top:4px;word-break:break-word}
-  .month-card .v .unit{font-size:.78rem;font-weight:600;color:var(--muted)}
+  .balance-cell-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .balance-ic{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center}
+  .balance-cell.income .balance-ic{background:rgba(46,204,143,.28);color:#7bf0bd}
+  .balance-cell.expense .balance-ic{background:rgba(255,93,115,.28);color:#ffb3c0}
+  .balance-grid .k{font-size:.82rem;color:#b9d2ff;font-weight:700}
+  .balance-grid .v{font-weight:900;font-size:1.08rem;display:block;word-break:break-word;line-height:1.4}
+  .balance-grid .v .unit{font-size:.78rem;font-weight:600;color:#b9d2ff}
   .empty-note{margin-top:14px;border:1.5px dashed rgba(47,123,255,.4);background:var(--empty-bg);border-radius:16px;padding:14px;text-align:center;color:var(--muted);font-size:.9rem}
   /* ---------- quick chips / coach ---------- */
   .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -173,7 +169,7 @@ try{
   .search input:focus{border-color:var(--blue)}
   .search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted2)}
   .day-head{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 8px;color:var(--muted);font-size:.85rem;font-weight:700}
-  .tx-list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(26,95,224,.06)}
+  .tx-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .tx{display:flex;align-items:center;gap:12px;padding:14px 16px}
   .tx + .tx{border-top:1px solid var(--line)}
   .tx .ic{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:rgba(255,93,115,.13)}
@@ -315,18 +311,18 @@ try{
   .toast button{color:var(--gold);font-weight:900;padding:6px 2px;min-height:36px}
   /* ---------- تسک / برنامه / هدف ---------- */
   .nearest-card{
-    margin-top:18px;border-radius:26px;padding:20px;
+    margin-top:14px;border-radius:var(--radius);padding:18px;
     background:var(--nearest-bg);
     border:1px solid rgba(47,123,255,.3);
-    box-shadow:0 16px 36px rgba(26,95,224,.16);
+    box-shadow:var(--shadow);
   }
   .nearest-card .lbl{font-weight:900;color:var(--blue2);font-size:1rem}
-  .nearest-title{font-size:1.4rem;font-weight:900;line-height:1.5;margin-top:10px;word-break:break-word}
+  .nearest-title{font-size:1.28rem;font-weight:900;line-height:1.5;margin-top:8px;word-break:break-word}
   .nearest-meta{color:var(--nearest-meta);font-size:.92rem;margin-top:4px}
   .btn-done{
-    display:block;width:100%;margin-top:16px;padding:16px;border-radius:18px;min-height:58px;
+    display:block;width:100%;margin-top:14px;padding:14px;border-radius:16px;min-height:54px;
     background:linear-gradient(135deg,#3b8bff,var(--blue2));color:#fff;
-    font-weight:900;font-size:1.08rem;box-shadow:0 14px 30px rgba(26,95,224,.4);
+    font-weight:900;font-size:1.02rem;box-shadow:0 12px 26px rgba(26,95,224,.35);
   }
   .quick-add{display:flex;gap:10px;margin-top:14px}
   .quick-add input{
@@ -341,7 +337,7 @@ try{
     box-shadow:0 12px 26px rgba(26,95,224,.4);display:grid;place-items:center;
   }
   .points{font-weight:900;color:var(--points-text);font-size:.92rem;background:var(--points-bg);border:1px solid var(--points-line);padding:6px 12px;border-radius:999px}
-  .task-list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(26,95,224,.06)}
+  .task-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .task{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer}
   .task + .task{border-top:1px solid var(--line)}
   .task .check{
@@ -358,7 +354,7 @@ try{
   .chip.yellow{background:#fff0b8;color:#7a5600}
   .chip.star{background:#fff6d8;color:#8a6100}
   .chip.off{background:#f1f4f9;color:var(--muted2)}
-  .plan-list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(26,95,224,.06);margin-top:12px}
+  .plan-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:12px}
   .plan{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer}
   .plan + .plan{border-top:1px solid var(--line)}
   .plan .ic{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:rgba(47,123,255,.12);display:grid;place-items:center;font-size:1.25rem}
@@ -528,7 +524,7 @@ try{
   .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
   .stat-card{
     background:var(--card);border:1px solid var(--line);border-radius:20px;
-    padding:16px 8px 13px;text-align:center;box-shadow:0 8px 24px rgba(26,95,224,.07);
+    padding:16px 8px 13px;text-align:center;box-shadow:var(--shadow);
   }
   .stat-card b{display:block;font-size:1.4rem;font-weight:900;line-height:1.3}
   .stat-card span{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
@@ -659,10 +655,6 @@ try{
   html[data-theme="dark"] .verify-box .verify-email{color:#8dbcff}
   html[data-theme="dark"] .link-btn{color:#6ea8ff}
   html[data-theme="dark"] .nav-btn.active{color:#8dbcff}
-  html[data-theme="dark"] .card,html[data-theme="dark"] .tx-list,
-  html[data-theme="dark"] .task-list,html[data-theme="dark"] .plan-list{
-    box-shadow:0 8px 24px rgba(0,0,0,.35);
-  }
   html[data-theme="dark"] .bottom-nav{box-shadow:0 -8px 28px rgba(0,0,0,.45)}
   @media (min-width:640px){
     .auth-wrap{padding-top:18px}
@@ -682,25 +674,47 @@ try{
   .x-actions.wrap{flex-wrap:wrap}
   .x-actions.wrap .btn{flex:1 1 46%}
   .x-row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
-  .market-card{background:linear-gradient(150deg,var(--card),var(--card2));overflow:hidden;position:relative}
-  .market-group-title{display:flex;align-items:center;gap:7px;margin-top:16px;font-size:.88rem;font-weight:900;color:var(--muted)}
-  .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
-  .market-grid.fx{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .market-item{border:1px solid var(--line);border-radius:18px;padding:13px 14px;background:var(--empty-bg);min-width:0}
-  .market-grid.fx .market-item{padding:11px 7px;text-align:center}
+  .market-card{background:linear-gradient(150deg,var(--card),var(--card2));overflow:hidden;position:relative;padding:16px 18px 12px}
+  .market-card h2{font-size:.98rem}
+  .market-scroll{
+    display:flex;gap:10px;overflow-x:auto;margin:12px -18px 0;padding:2px 18px 8px;
+    scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+  }
+  .market-scroll::-webkit-scrollbar{display:none}
+  .market-item{
+    flex:0 0 136px;scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;
+    padding:12px;background:var(--empty-bg);min-width:0;
+  }
   .market-item.gold{border-color:rgba(242,193,78,.55);background:rgba(242,193,78,.10)}
-  .market-k{display:block;color:var(--muted);font-size:.83rem;font-weight:700;line-height:1.7}
-  .market-item b{display:block;font-size:1.16rem;font-weight:900;margin-top:4px;white-space:nowrap}
-  .market-grid.fx .market-item b{font-size:1.03rem}
-  .market-u{color:var(--muted);font-size:.78rem;font-weight:600}
+  .market-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+  .market-ic,.shortcut-ic{
+    width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:var(--chip-bg);
+    border:1px solid var(--line);display:grid;place-items:center;font-size:1.3rem;line-height:1;
+  }
+  .market-k{color:var(--muted);font-size:.8rem;font-weight:800;line-height:1.55;min-width:0;min-height:2.5em;display:block}
+  .market-item b{display:block;font-size:1.08rem;font-weight:900;margin-top:4px;white-space:nowrap}
+  .market-u{color:var(--muted);font-size:.74rem;font-weight:600;margin-top:1px;display:block}
+  .market-foot{margin-top:2px}
   .market-manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
   .x-mini[disabled]{opacity:.6;cursor:default}
-  .shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
-  .shortcut{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 4px;border-radius:18px;
-    background:var(--card);border:1px solid var(--line);font-weight:800;font-size:.76rem;line-height:1.5;
-    box-shadow:0 6px 18px rgba(26,95,224,.06);min-height:78px}
-  .shortcut span{font-size:1.45rem;line-height:1}
+  .shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .shortcuts.three{grid-template-columns:repeat(3,1fr)}
+  .shortcut{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;
+    padding:14px 4px 12px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);font-weight:800;font-size:.76rem;line-height:1.55;
+    box-shadow:var(--shadow);min-height:96px;color:var(--text);text-align:center}
   .shortcut:active{transform:scale(.96)}
+  /* کارت وضعیت بودجه در صفحهٔ اول */
+  .budget-home{padding:16px 18px 8px}
+  .budget-home-main{display:block;width:100%;text-align:start;padding:0;color:var(--text)}
+  .budget-home .progress{margin-top:12px}
+  .budget-home-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    padding:12px 0;margin-top:6px;border-top:1px solid var(--line);
+    font-weight:800;font-size:.92rem;color:var(--text);text-align:start;min-height:48px;
+  }
+  .budget-home-row b{font-weight:900;white-space:nowrap}
   .day-bars{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:16px;padding-top:6px}
   .day-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
   .day-bar-fill{width:100%;max-width:14px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#ff8a9c,var(--red));transition:height .5s ease}
@@ -805,11 +819,101 @@ try{
   .onboard-nav .btn{margin-top:0;flex:1}
   .onboard-later{margin-top:9px}
   @media (max-width:420px){
-    .shortcuts{grid-template-columns:repeat(4,1fr);gap:7px}
-    .shortcut{font-size:.7rem;padding:11px 2px}
-    .market-item{padding:12px 10px}
-    .market-item b{font-size:1.05rem}
-    .market-grid.fx .market-item b{font-size:.95rem}
+    .shortcuts{gap:8px}
+    .shortcut{font-size:.7rem;padding:12px 2px 10px;min-height:90px}
+    .market-item{flex-basis:128px;padding:11px}
+    .market-item b{font-size:1.02rem}
+    .balance-amount{font-size:2.1rem}
+  }
+  /* ---------- انیمیشن‌های سبک ---------- */
+  @keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes navIn{from{opacity:0;transform:translateX(-50%) translateY(24px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+  @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+  @keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes checkPop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  @keyframes taskOut{to{opacity:.35;transform:translateX(-8px)}}
+  @keyframes pointsPop{40%{transform:scale(1.18)}}
+  @keyframes donePulse{40%{transform:scale(.97)}}
+  /* ورود نرم کارت‌ها هنگام جابه‌جایی بین بخش‌ها */
+  .view.anim-in>*:nth-child(-n+10):not(#dashTop):not(#dashExtra):not(#reportBody):not(#reportExtra):not(#moreExtra):not(#txGroups):not(#taskGroups):not(#planList):not(#goalList):not(#txTools),
+  .view.anim-in #dashTop>*:nth-child(-n+10),.view.anim-in #dashExtra>*:nth-child(-n+10),
+  .view.anim-in #reportBody>*:nth-child(-n+10),.view.anim-in #reportExtra>*:nth-child(-n+10),
+  .view.anim-in #moreExtra>*:nth-child(-n+10),.view.anim-in #txGroups>*:nth-child(-n+10),
+  .view.anim-in #taskGroups>*:nth-child(-n+10),.view.anim-in #planList>*:nth-child(-n+10),
+  .view.anim-in #goalList>*:nth-child(-n+10),.view.anim-in #txTools>*:nth-child(-n+10){
+    animation:riseIn .45s cubic-bezier(.22,.61,.36,1) backwards;
+  }
+  .view.anim-in>*:nth-child(2),.view.anim-in #dashExtra>*:nth-child(2),.view.anim-in #reportExtra>*:nth-child(2),.view.anim-in #moreExtra>*:nth-child(2),.view.anim-in #txGroups>*:nth-child(2),.view.anim-in #taskGroups>*:nth-child(2),.view.anim-in #goalList>*:nth-child(2){animation-delay:.04s}
+  .view.anim-in>*:nth-child(3),.view.anim-in #dashExtra>*:nth-child(3),.view.anim-in #reportExtra>*:nth-child(3),.view.anim-in #moreExtra>*:nth-child(3),.view.anim-in #txGroups>*:nth-child(3),.view.anim-in #taskGroups>*:nth-child(3),.view.anim-in #goalList>*:nth-child(3){animation-delay:.08s}
+  .view.anim-in>*:nth-child(4),.view.anim-in #dashExtra>*:nth-child(4),.view.anim-in #moreExtra>*:nth-child(4),.view.anim-in #txGroups>*:nth-child(4),.view.anim-in #taskGroups>*:nth-child(4),.view.anim-in #goalList>*:nth-child(4){animation-delay:.12s}
+  .view.anim-in>*:nth-child(5),.view.anim-in #txGroups>*:nth-child(5),.view.anim-in #taskGroups>*:nth-child(5){animation-delay:.16s}
+  .view.anim-in>*:nth-child(6),.view.anim-in #txGroups>*:nth-child(6),.view.anim-in #taskGroups>*:nth-child(6){animation-delay:.20s}
+  .view.anim-in>*:nth-child(7),.view.anim-in>*:nth-child(8),.view.anim-in>*:nth-child(9),.view.anim-in>*:nth-child(10){animation-delay:.24s}
+  /* ورود اولیهٔ اپ و صفحهٔ ورود */
+  body.app-in .topbar{animation:riseIn .5s cubic-bezier(.22,.61,.36,1) backwards}
+  body.app-in .bottom-nav{animation:navIn .5s cubic-bezier(.22,.61,.36,1) backwards}
+  .auth-hero{animation:riseIn .5s cubic-bezier(.22,.61,.36,1) backwards}
+  .auth-card{animation:riseIn .5s cubic-bezier(.22,.61,.36,1) .08s backwards}
+  /* پر شدن نمودارها و نوارهای پیشرفت */
+  .fill{transition:width .7s cubic-bezier(.22,.61,.36,1)}
+  .day-bar-fill{transition:height .6s cubic-bezier(.22,.61,.36,1)}
+  .trend-bar{transition:height .6s cubic-bezier(.22,.61,.36,1)}
+  .donut-seg,.ring-seg{transition:stroke-dasharray .8s cubic-bezier(.22,.61,.36,1)}
+  /* منوی پایین و دکمهٔ + */
+  .nav-btn{transition:color .25s ease,background-color .25s ease}
+  .nav-btn svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .nav-btn.active svg{transform:translateY(-2px) scale(1.14)}
+  .nav-btn:active svg{transform:scale(.92)}
+  .add-btn{transition:transform .25s ease,box-shadow .25s ease}
+  .add-btn svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .add-btn:active{transform:scale(.93)}
+  body:has(#addOverlay.open) .add-btn svg{transform:rotate(45deg)}
+  /* شیت‌ها و کنترل‌های کوچک */
+  .overlay.open{animation:overlayIn .25s ease}
+  .sheet{animation:up .34s cubic-bezier(.22,.61,.36,1)}
+  .modal-card{animation:popIn .3s cubic-bezier(.22,.61,.36,1)}
+  .segmented button{transition:background-color .25s ease,color .25s ease,box-shadow .25s ease}
+  .cat-chip{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+  .quick button,.shortcut,.x-mini,.goal-actions button,.quick-add .plus{transition:transform .15s ease,background-color .2s ease}
+  /* تیک انجام تسک */
+  .task .check{transition:background-color .25s ease,border-color .25s ease,transform .25s ease}
+  .task .t{transition:color .3s ease}
+  .task.checking .check{background:var(--green);border-color:var(--green);transform:scale(1.12)}
+  .task.checking .check::after{content:"✓";animation:checkPop .35s cubic-bezier(.34,1.8,.64,1) backwards}
+  .task.checking .t{text-decoration:line-through;color:var(--muted)}
+  .task.checking{animation:taskOut .45s ease .15s forwards}
+  .btn-done{transition:background .3s ease}
+  .btn-done.checking{background:linear-gradient(135deg,#35d99a,#159a67);animation:donePulse .4s ease}
+  .points.pop{animation:pointsPop .45s cubic-bezier(.34,1.8,.64,1)}
+  /* اسکلت لودینگ */
+  .skel{position:relative;overflow:hidden;background:rgba(47,123,255,.14);border-radius:12px}
+  .skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(100%);animation:shimmer 1.3s ease-in-out infinite}
+  html[dir="ltr"] .skel::after{transform:translateX(-100%);animation-name:shimmerLtr}
+  html[data-theme="dark"] .skel{background:rgba(122,172,255,.16)}
+  html[data-theme="dark"] .skel::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+  @keyframes shimmer{to{transform:translateX(-100%)}}
+  @keyframes shimmerLtr{to{transform:translateX(100%)}}
+  .skel-wrap{padding:4px 2px 2px}
+  .skel-hero{height:92px;border-radius:20px}
+  .skel-line{height:16px;margin-top:14px}
+  .skel-line.w60{width:60%}
+  .skel-line.w80{width:80%}
+  .skel-num{display:block;height:1.15rem;width:70%;margin-top:6px;border-radius:8px}
+  /* احترام به کاهش حرکت */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .view.anim-in>*,.view.anim-in #dashTop>*,.view.anim-in #dashExtra>*,.view.anim-in #reportBody>*,
+    .view.anim-in #reportExtra>*,.view.anim-in #moreExtra>*,.view.anim-in #txGroups>*,
+    .view.anim-in #taskGroups>*,.view.anim-in #planList>*,.view.anim-in #goalList>*,
+    .view.anim-in #txTools>*,body.app-in .topbar,body.app-in .bottom-nav,.auth-hero,.auth-card,
+    .overlay.open,.sheet,.modal-card,.task.checking,.task.checking .check::after,
+    .points.pop,.btn-done.checking{animation:none!important}
+    .fill,.day-bar-fill,.trend-bar,.donut-seg,.ring-seg,.nav-btn,.nav-btn svg,.add-btn,.add-btn svg,
+    .segmented button,.cat-chip,.quick button,.shortcut,.x-mini,.goal-actions button,
+    .quick-add .plus,.task .check,.task .t,.btn-done{transition:none!important}
+    .skel::after{animation:none!important}
+    .nav-btn.active svg{transform:none}
+    body:has(#addOverlay.open) .add-btn svg{transform:none}
   }
   @media print{
     body.printing > *:not(#printArea){display:none !important}
@@ -831,7 +935,13 @@ try{
     </div>
     <section class="auth-card" aria-label="ورود به حساب" data-i18n-aria="authCardAria">
       <div id="authLoading">
-        <div class="spinner" aria-hidden="true"></div>
+        <div class="skel-wrap" id="authSkeleton" aria-hidden="true">
+          <div class="skel skel-hero"></div>
+          <div class="skel skel-line w60"></div>
+          <div class="skel skel-line"></div>
+          <div class="skel skel-line w80"></div>
+        </div>
+        <div class="spinner" aria-hidden="true" hidden></div>
         <p class="muted" id="authLoadingText" data-i18n="authLoading" style="text-align:center;margin:14px 0 0">یه لحظه صبر کن…</p>
         <button type="button" class="btn" id="authRetry" data-i18n="retry" hidden>تلاش دوباره</button>
       </div>
@@ -903,19 +1013,57 @@ try{
 
   <!-- ======== امروز ======== -->
   <main class="view active" id="view-home">
+    <section class="balance" id="balanceCard" aria-label="جمع حساب‌ها" data-i18n-aria="balanceAria">
+      <div class="balance-head">
+        <span class="lbl" data-i18n="balanceLbl">🏦 جمع حساب‌ها</span>
+        <span class="chip-gold" aria-hidden="true"></span>
+      </div>
+      <div class="balance-amount"><span id="totalBalance">۰</span> <span class="unit" data-i18n="toman">تومان</span></div>
+      <div class="balance-sub" id="balanceSub">برآیند لحظه‌ای · حساب اصلی</div>
+      <div class="balance-grid">
+        <button type="button" class="balance-cell income" data-goto="report">
+          <span class="balance-cell-top">
+            <span class="balance-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+            <span class="k" data-i18n="monthIncome">درآمد این ماه</span>
+          </span>
+          <span class="v"><span id="monthIncome">۰</span> <span class="unit" data-i18n="toman">تومان</span></span>
+        </button>
+        <button type="button" class="balance-cell expense" data-goto="report">
+          <span class="balance-cell-top">
+            <span class="balance-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 9v8H9"/></svg></span>
+            <span class="k" data-i18n="monthExpense">خرج این ماه</span>
+          </span>
+          <span class="v"><span id="monthExpense">۰</span> <span class="unit" data-i18n="toman">تومان</span></span>
+        </button>
+      </div>
+    </section>
+    <div class="empty-note" id="homeEmpty">🌱 هنوز درآمدی ثبت نشده</div>
+
     <div id="dashTop"></div>
+
     <section class="nearest-card" id="nearestCard" aria-label="نزدیک‌ترین تسک" data-i18n-aria="nearestAria"></section>
 
+    <section class="card budget-home" id="homeBudgetCard" aria-label="وضعیت بودجهٔ این ماه">
+      <button type="button" class="budget-home-main" data-goto="more" data-focus="budgetCard">
+        <span class="x-head"><h2 id="homeBudgetTitle">🎯 وضعیت بودجهٔ این ماه</h2><span class="chip" id="homeBudgetPct"></span></span>
+        <span class="progress" style="display:block"><span class="fill blue" id="homeBudgetFill" style="display:block;width:0%"></span></span>
+        <span class="stat-line"><span id="homeBudgetLine"></span><span><span id="homeBudgetLeftLbl"></span> <b id="homeBudgetLeft"></b></span></span>
+      </button>
+      <button type="button" class="budget-home-row" data-goto="more" data-focus="savingsCard">
+        <span id="homeSavingsLbl">💰 پس‌انداز</span>
+        <b id="homeSavings">۰ تومان</b>
+      </button>
+    </section>
+
+    <div class="section-title">
+      <h2 data-i18n="myTasks">تسک‌های من 📋</h2>
+      <span class="points" id="pointsLabel">⭐ ۰ امتیاز</span>
+    </div>
     <div class="quick-add">
       <input id="quickTaskInput" placeholder="کار جدید برای امروز..." data-i18n-ph="quickTaskPh" aria-label="کار جدید برای امروز" data-i18n-aria="quickTaskAria">
       <button type="button" class="plus" id="quickTaskAdd" aria-label="افزودن کار برای امروز" data-i18n-aria="quickTaskAddAria">+</button>
     </div>
     <button type="button" class="link-btn" id="openTaskSheetBtn" data-i18n="taskWithReminderBtn">＋ تسک با تاریخ، ساعت و یادآوری</button>
-
-    <div class="section-title" style="margin-top:10px">
-      <h2 data-i18n="myTasks">تسک‌های من 📋</h2>
-      <span class="points" id="pointsLabel">⭐ ۰ امتیاز</span>
-    </div>
     <div id="taskGroups"></div>
 
     <div class="section-title">
@@ -929,40 +1077,6 @@ try{
       <button type="button" class="link-btn" id="addGoalBtn" data-i18n="newGoalBtn">＋ هدف جدید</button>
     </div>
     <div id="goalList"></div>
-
-    <div class="section-title"><h2 data-i18n="myMoney">💰 پولم</h2></div>
-    <section class="balance" id="balanceCard" aria-label="جمع حساب‌ها" data-i18n-aria="balanceAria" style="margin-top:12px">
-      <div class="balance-head">
-        <span class="lbl" data-i18n="balanceLbl">🏦 جمع حساب‌ها</span>
-        <span class="chip-gold" aria-hidden="true"></span>
-      </div>
-      <div class="balance-amount"><span id="totalBalance">۰</span> <span class="unit" data-i18n="toman">تومان</span></div>
-      <div class="balance-sub" id="balanceSub">برآیند لحظه‌ای · حساب اصلی</div>
-      <div class="balance-grid">
-        <button type="button" data-goto="more" data-focus="savingsCard">
-          <span class="k" data-i18n="savingsLbl">💰 پس‌انداز</span>
-          <span class="v" id="homeSavings">۰ تومان</span>
-        </button>
-        <button type="button" data-goto="more" data-focus="budgetCard">
-          <span class="k" data-i18n="budgetLeftLbl">🎯 بودجهٔ باقی‌ماندهٔ ماه</span>
-          <span class="v" id="homeBudgetLeft">تنظیم نشده</span>
-        </button>
-      </div>
-    </section>
-
-    <div class="month-grid">
-      <section class="month-card income">
-        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
-        <div class="k" data-i18n="monthIncome">درآمد این ماه</div>
-        <div class="v"><span id="monthIncome">۰</span> <span class="unit" data-i18n="toman">تومان</span></div>
-      </section>
-      <section class="month-card expense">
-        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 9v8H9"/></svg></div>
-        <div class="k" data-i18n="monthExpense">خرج این ماه</div>
-        <div class="v"><span id="monthExpense">۰</span> <span class="unit" data-i18n="toman">تومان</span></div>
-      </section>
-    </div>
-    <div class="empty-note" id="homeEmpty">🌱 هنوز درآمدی ثبت نشده</div>
 
     <section class="card coach" id="coachCard" aria-label="مربی مالی" data-i18n-aria="coachAria">
       <div class="face" aria-hidden="true">😎</div>
@@ -1324,9 +1438,8 @@ try{
       <input id="noteInput" placeholder="مثلاً ناهار با بچه‌ها" data-i18n-ph="notePh">
     </div>
     <div class="field">
-      <label id="receiptLbl">رسید و صدا</label>
+      <label id="receiptLbl">رسید</label>
       <div class="x-actions">
-        <button type="button" class="btn ghost" id="voiceBtn">🎙️ ثبت صوتی</button>
         <button type="button" class="btn ghost" id="receiptBtn">🧾 اسکن رسید</button>
       </div>
       <input type="file" id="receiptFile" accept="image/*" capture="environment" hidden aria-label="عکس رسید">
@@ -2743,11 +2856,11 @@ try{
     document.querySelectorAll("[data-nav]").forEach(function(b){
       b.classList.toggle("active", b.getAttribute("data-nav")===view);
     });
-    window.scrollTo({top:0, behavior:"smooth"});
+    window.scrollTo({top:0, behavior:reduceMotion() ? "auto" : "smooth"});
     if(focusId){
       setTimeout(function(){
         var el=$(focusId);
-        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+        if(el) el.scrollIntoView({behavior:reduceMotion() ? "auto" : "smooth", block:"start"});
       },60);
     }
   }
@@ -2777,22 +2890,38 @@ try{
     if(balanceCard) balanceCard.hidden = state.settings.showBalance===false;
     var all = sums(state.transactions);
     var mon = sums(monthTxs(TODAY.y, TODAY.m));
-    $("totalBalance").textContent = fa(all.net);
-    $("monthIncome").textContent = fa(mon.income);
-    $("monthExpense").textContent = fa(mon.expense);
+    countUp($("totalBalance"), all.net);
+    countUp($("monthIncome"), mon.income);
+    countUp($("monthExpense"), mon.expense);
     $("homeEmpty").hidden = state.transactions.length>0;
     $("homeEmpty").textContent = mon.income===0 ? t("noIncomeYet") : "";
     $("balanceSub").textContent = state.transactions.length
       ? t(state.transactions.length===1 ? "balanceSubTxOne" : "balanceSubTx", {n:fa(state.transactions.length)})
       : t("balanceSub");
-    $("homeSavings").textContent = fa(state.savings.saved)+" "+t("toman");
+    countUp($("homeSavings"), state.savings.saved, {suffix:" "+t("toman")});
+    var hbTitle=$("homeBudgetTitle"), hbPct=$("homeBudgetPct"), hbFill=$("homeBudgetFill"),
+        hbLine=$("homeBudgetLine"), hbLeftLbl=$("homeBudgetLeftLbl"), hbLeft=$("homeBudgetLeft"),
+        hbSavLbl=$("homeSavingsLbl");
+    if(hbTitle) hbTitle.textContent = L("🎯 وضعیت بودجهٔ این ماه","🎯 This month's budget");
+    if(hbSavLbl) hbSavLbl.textContent = t("savingsLbl");
     if(state.budget>0){
       var left = state.budget - mon.expense;
-      $("homeBudgetLeft").textContent = fa(left)+" "+t("toman");
-      $("homeBudgetLeft").style.color = left<0 ? "var(--red)" : "";
+      var bpct = Math.round(mon.expense/state.budget*100);
+      if(hbPct) hbPct.textContent = pct(bpct);
+      if(hbFill){
+        hbFill.style.width = Math.min(100, bpct)+"%";
+        hbFill.className = "fill " + (bpct>=100 ? "red" : bpct>=80 ? "gold" : "blue");
+      }
+      if(hbLine) hbLine.innerHTML = t("budgetStatusLine",{exp:fa(mon.expense),budget:fa(state.budget)});
+      if(hbLeftLbl) hbLeftLbl.textContent = left<0 ? L("عبور از بودجه:","Over budget:") : L("باقی‌مانده:","Left:");
+      countUp(hbLeft, Math.abs(left), {suffix:" "+t("toman")});
+      if(hbLeft) hbLeft.style.color = left<0 ? "var(--red)" : "";
     }else{
-      $("homeBudgetLeft").textContent = t("notSet");
-      $("homeBudgetLeft").style.color = "";
+      if(hbPct) hbPct.textContent = t("notSet");
+      if(hbFill){ hbFill.style.width = "0%"; hbFill.className = "fill blue"; }
+      if(hbLine) hbLine.textContent = L("سقف خرج ماه رو تعیین کن تا وضعیت بودجه رو اینجا ببینی.","Set a monthly spending cap to see your budget status here.");
+      if(hbLeftLbl) hbLeftLbl.textContent = "";
+      if(hbLeft){ hbLeft.textContent = ""; hbLeft.style.color = ""; }
     }
     /* مربی مالی */
     var msg;
@@ -2946,9 +3075,9 @@ try{
   function renderProfileExtras(){
     /* آمار */
     var txEl=$("statsTx"), daysEl=$("statsDays"), accEl=$("statsAccounts");
-    if(txEl) txEl.textContent=fa(state.transactions.length);
-    if(daysEl) daysEl.textContent=fa(activeDaysCount());
-    if(accEl) accEl.textContent=fa(1);
+    if(txEl) countUp(txEl, state.transactions.length, {duration:550});
+    if(daysEl) countUp(daysEl, activeDaysCount(), {duration:550});
+    if(accEl) countUp(accEl, 1, {duration:550});
     /* دستاوردها: مدال تسک‌ها */
     var done=totalPoints()/10;
     var milestones=[8,20,50,100,200,500];
@@ -4028,6 +4157,7 @@ try{
     $("authLoadingText").textContent=t("authFatalText");
     $("authRetry").hidden=false;
     document.querySelector("#authLoading .spinner").hidden=true;
+    var skel=$("authSkeleton"); if(skel) skel.hidden=true;
   }
   $("authRetry").addEventListener("click",function(){ location.reload(); });
 
@@ -4217,7 +4347,7 @@ try{
 
   /* ============================================================
      امکانات جدید: داشبورد زنده، گزارش تصویری، بازار، خانواده،
-     چالش، تقویم پرداخت، خروجی/پشتیبان، رسید، صدا و آموزش
+     چالش، تقویم پرداخت، خروجی/پشتیبان، رسید و آموزش
      ============================================================ */
   function L(faText, enText){ return isEn() ? enText : faText; }
   function money(n){ return fa(n) + " " + t("toman"); }
@@ -4301,7 +4431,7 @@ try{
     var r = 52, c = 2*Math.PI*r, off = 0, parts = "";
     rows.slice(0,8).forEach(function(row){
       var frac = row.amount/total;
-      parts += '<circle cx="70" cy="70" r="' + r + '" fill="none" stroke="' + catColor(row.cat)
+      parts += '<circle class="donut-seg" cx="70" cy="70" r="' + r + '" fill="none" stroke="' + catColor(row.cat)
         + '" stroke-width="22" stroke-dasharray="' + Math.max(0, frac*c-2) + ' ' + c
         + '" stroke-dashoffset="' + (-off*c) + '" transform="rotate(-90 70 70)"/>';
       off += frac;
@@ -4324,9 +4454,9 @@ try{
     var p = Math.max(0, Math.min(100, percent)), r = 34, c = 2*Math.PI*r;
     return '<svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="' + pct(Math.round(p)) + '">'
       + '<circle cx="44" cy="44" r="' + r + '" fill="none" stroke="rgba(120,150,200,.2)" stroke-width="10"/>'
-      + '<circle cx="44" cy="44" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="10" stroke-linecap="round"'
+      + '<circle class="ring-seg" cx="44" cy="44" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="10" stroke-linecap="round"'
       + ' stroke-dasharray="' + (p/100*c) + ' ' + c + '" transform="rotate(-90 44 44)"/>'
-      + '<text x="44" y="50" text-anchor="middle" class="ring-pct">' + pct(Math.round(p)) + '</text></svg>';
+      + '<text x="44" y="50" text-anchor="middle" class="ring-pct" data-pct="' + Math.round(p) + '">' + pct(Math.round(p)) + '</text></svg>';
   }
   function dailyBarsHtml(y,m){
     var len = monthLength(y,m), byDay = {}, max = 1, d;
@@ -4423,12 +4553,12 @@ try{
   /* ---------- بازار: ارز، طلا و سکه (منبع: TGJU) ---------- */
   var MARKET_ITEMS = [
     {key:"usd",   tgju:"price_dollar_rl", group:"fx",   icon:"💵", fa:"دلار آزاد",          en:"USD"},
+    {key:"gold",  tgju:"geram18",         group:"coin", icon:"🪙", fa:"طلای ۱۸ عیار (گرم)", en:"18k gold (gram)"},
+    {key:"sekee", tgju:"sekee",           group:"coin", icon:"🪙", fa:"سکهٔ امامی",         en:"Emami coin"},
     {key:"eur",   tgju:"price_eur",       group:"fx",   icon:"💶", fa:"یورو",               en:"EUR"},
     {key:"gbp",   tgju:"price_gbp",       group:"fx",   icon:"💷", fa:"پوند",               en:"GBP"},
-    {key:"gold",  tgju:"geram18",         group:"coin", icon:"",   fa:"طلای ۱۸ عیار (گرم)", en:"18k gold (gram)"},
-    {key:"sekee", tgju:"sekee",           group:"coin", icon:"",   fa:"سکهٔ امامی",         en:"Emami coin"},
-    {key:"nim",   tgju:"nim",             group:"coin", icon:"",   fa:"نیم‌سکه",            en:"Half coin"},
-    {key:"rob",   tgju:"rob",             group:"coin", icon:"",   fa:"ربع‌سکه",            en:"Quarter coin"}
+    {key:"nim",   tgju:"nim",             group:"coin", icon:"🪙", fa:"نیم‌سکه",            en:"Half coin"},
+    {key:"rob",   tgju:"rob",             group:"coin", icon:"🪙", fa:"ربع‌سکه",            en:"Quarter coin"}
   ];
   var marketLoading = false, marketEditOpen = false;
   function marketTimeText(){
@@ -4477,25 +4607,27 @@ try{
     ensureX();
     var mk = state.market;
     var marketItemHtml = function(item){
+      var v = mk[item.key];
+      var body = v ? '<b data-market="' + item.key + '">' + fa(v) + "</b>"
+        : (marketLoading
+            ? '<b aria-hidden="true"><span class="skel skel-num"></span></b>'
+            : "<b>—</b>");
       return '<div class="market-item' + (item.group === "coin" ? " gold" : "") + '">'
-        + '<span class="market-k">' + (item.icon ? item.icon + " " : "") + L(item.fa, item.en) + "</span>"
-        + "<b>" + (mk[item.key] ? fa(mk[item.key]) : "—") + "</b></div>";
-    };
-    var marketGroupHtml = function(group, icon, faTitle, enTitle){
-      return '<div class="market-group-title">' + icon + " " + L(faTitle, enTitle)
-        + ' <span class="market-u">(' + t("toman") + ")</span></div>"
-        + '<div class="market-grid' + (group === "fx" ? " fx" : "") + '">'
-        + MARKET_ITEMS.filter(function(item){ return item.group === group; }).map(marketItemHtml).join("")
-        + "</div>";
+        + '<span class="market-top"><span class="market-ic" aria-hidden="true">' + item.icon + "</span>"
+        + '<span class="market-k">' + L(item.fa, item.en) + "</span></span>"
+        + body
+        + '<span class="market-u">' + t("toman") + "</span></div>";
     };
     var html = '<section class="card market-card" aria-label="' + L("قیمت ارز، طلا و سکه","Currency, gold and coin prices") + '">'
       + '<div class="x-head"><h2>📈 ' + L("ارز، طلا و سکه","Currencies, gold & coins") + '</h2>'
       + '<button type="button" class="x-mini" data-x="market-refresh"' + (marketLoading ? " disabled" : "") + ">"
       + (marketLoading ? "⏳ " + L("در حال گرفتن…","Updating…") : "🔄 " + L("رفرش قیمت","Refresh prices"))
       + "</button></div>"
-      + marketGroupHtml("fx", "💱", "ارز", "Currencies")
-      + marketGroupHtml("coin", "🪙", "طلا و سکه", "Gold & coins")
-      + '<div class="x-row-between"><span class="muted small">' + marketTimeText()
+      + '<div class="market-scroll" role="group" aria-label="'
+      + L("قیمت‌ها؛ برای دیدن بقیه به کنار بکش","Prices; swipe sideways for more") + '">'
+      + MARKET_ITEMS.map(marketItemHtml).join("")
+      + "</div>"
+      + '<div class="x-row-between market-foot"><span class="muted small">' + marketTimeText()
       + " · " + L("منبع: TGJU","Source: TGJU") + "</span>"
       + '<button type="button" class="link-btn" data-x="market-manual">' + L("واردکردن دستی","Enter manually") + "</button></div>";
     if(marketEditOpen){
@@ -4511,21 +4643,17 @@ try{
         + '<button type="button" class="btn ghost" data-x="market-save">' + L("ثبت قیمت‌ها","Save prices") + "</button>";
     }
     html += "</section>";
-    /* میانبرهای سریع */
+    /* چهار میانبر اصلی صفحهٔ اول؛ بقیه در «بیشتر» */
     var shortcuts = [
-      ["voice","🎙️",L("ثبت صوتی","Voice entry")],
       ["receipt","🧾",L("اسکن رسید","Scan receipt")],
       ["report","📊",L("گزارش ماه","Monthly report")],
       ["calendar","🗓️",L("تقویم پرداخت","Payments")],
-      ["family","👨‍👩‍👧",L("بودجهٔ خانوادگی","Family budget")],
-      ["challenge","🔥",L("چالش پس‌انداز","Savings challenge")],
-      ["share","🖼️",L("عکس گزارش","Report image")],
-      ["onboard","📱",L("آموزش نصب","Install guide")]
+      ["family","👨‍👩‍👧",L("بودجهٔ خانوادگی","Family budget")]
     ];
     html += '<div class="shortcuts" role="group" aria-label="' + L("میانبرهای سریع","Quick shortcuts") + '">'
       + shortcuts.map(function(s){
           return '<button type="button" class="shortcut" data-x="shortcut" data-target="' + s[0] + '">'
-            + '<span aria-hidden="true">' + s[1] + "</span>" + xEsc(s[2]) + "</button>";
+            + '<span class="shortcut-ic" aria-hidden="true">' + s[1] + "</span>" + xEsc(s[2]) + "</button>";
         }).join("") + "</div>";
     box.innerHTML = html;
     MARKET_ITEMS.forEach(function(item){
@@ -4775,10 +4903,23 @@ try{
           "The JSON backup holds all your data; restoring replaces current data with the chosen file.")
       + "</p></section>";
   }
+  function moreShortcutsHtml(){
+    var items = [
+      ["challenge","🔥",L("چالش پس‌انداز","Savings challenge")],
+      ["share","🖼️",L("عکس گزارش","Report image")],
+      ["onboard","📱",L("آموزش نصب","Install guide")]
+    ];
+    return '<section class="card" id="moreShortcutsCard"><h2>⚡ ' + L("میانبرها","Shortcuts") + "</h2>"
+      + '<div class="shortcuts three" role="group" aria-label="' + L("میانبرها","Shortcuts") + '">'
+      + items.map(function(s){
+          return '<button type="button" class="shortcut" data-x="shortcut" data-target="' + s[0] + '">'
+            + '<span class="shortcut-ic" aria-hidden="true">' + s[1] + "</span>" + xEsc(s[2]) + "</button>";
+        }).join("") + "</div></section>";
+  }
   function renderMoreExtra(){
     var box = $("moreExtra"); if(!box) return;
     ensureX();
-    box.innerHTML = calendarHtml() + familyCardHtml() + challengeCardHtml(false) + toolsHtml();
+    box.innerHTML = moreShortcutsHtml() + calendarHtml() + familyCardHtml() + challengeCardHtml(false) + toolsHtml();
     ["payAmount","famAmount","famBudget","chAmount"].forEach(function(id){
       var el = $(id); if(el) bindAmountFormat(el);
     });
@@ -5199,84 +5340,6 @@ try{
     setTimeout(function(){ $("receiptFile").click(); }, 150);
   }
 
-  /* ---------- ثبت صوتی ---------- */
-  var FA_NUM_WORDS = {"یک":1,"دو":2,"سه":3,"چهار":4,"پنج":5,"شش":6,"هفت":7,"هشت":8,"نه":9,"ده":10,
-    "یازده":11,"دوازده":12,"سیزده":13,"چهارده":14,"پانزده":15,"شانزده":16,"هفده":17,"هجده":18,"نوزده":19,
-    "بیست":20,"سی":30,"چهل":40,"پنجاه":50,"شصت":60,"هفتاد":70,"هشتاد":80,"نود":90,"صد":100,"دویست":200,"پانصد":500};
-  var VOICE_CATS = [
-    ["قهوه",["قهوه","کافی"]],["ناهار",["ناهار","غذا","رستوران","شام","صبحانه"]],
-    ["تاکسی",["تاکسی","اسنپ","تپسی"]],["حمل‌ونقل",["مترو","اتوبوس","بنزین","حمل"]],
-    ["خرید",["خرید","سوپر","فروشگاه"]],["قبض",["قبض","برق","آب","گاز","اینترنت","موبایل"]],
-    ["اجاره",["اجاره"]],["پوشاک",["لباس","پوشاک","کفش"]],["درمان",["دکتر","دارو","درمان"]],
-    ["تفریح",["سینما","تفریح","بازی"]],["حقوق",["حقوق","دستمزد"]],["پروژه",["پروژه"]]
-  ];
-  function parseVoiceAmount(text){
-    var s = String(text||"")
-      .replace(/[۰-۹]/g, function(c){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); })
-      .replace(/,/g,"").replace(/٬/g,"");
-    var m = s.match(/(\d+(?:\.\d+)?)\s*(میلیارد|میلیون|هزار)?/);
-    if(m){
-      var v = parseFloat(m[1]);
-      if(m[2]==="میلیارد") v *= 1000000000;
-      else if(m[2]==="میلیون") v *= 1000000;
-      else if(m[2]==="هزار") v *= 1000;
-      if(v) return Math.round(v);
-    }
-    var words = s.split(/\s+/), total = 0, current = 0, found = false;
-    words.forEach(function(w){
-      if(FA_NUM_WORDS[w] != null){ current += FA_NUM_WORDS[w]; found = true; }
-      else if(w==="هزار"){ current = (current||1)*1000; total += current; current = 0; found = true; }
-      else if(w==="میلیون"){ current = (current||1)*1000000; total += current; current = 0; found = true; }
-      else if(w==="میلیارد"){ current = (current||1)*1000000000; total += current; current = 0; found = true; }
-    });
-    return found ? total+current : 0;
-  }
-  function applyVoiceText(text){
-    var amount = parseVoiceAmount(text);
-    var isIncome = /حقوق|دریافت|درآمد|واریز|پورسانت/.test(text);
-    var cat = null;
-    VOICE_CATS.forEach(function(pair){
-      if(cat) return;
-      pair[1].forEach(function(kw){ if(text.indexOf(kw) !== -1) cat = pair[0]; });
-    });
-    if(!$("addOverlay").classList.contains("open")) openAdd(cat);
-    addType = isIncome ? "income" : "expense";
-    if(cat) addCat = cat;
-    else if(isIncome) addCat = "حقوق";
-    renderCats();
-    if(amount) $("amountInput").value = fa(amount);
-    $("noteInput").value = text.trim();
-    toast(amount
-      ? "🎙️ " + money(amount) + (cat ? " · " + catLabel(cat) : "") + L(" — بررسی و ثبت کن"," — review and save")
-      : L("صدا شنیده شد ولی مبلغ پیدا نشد؛ مبلغ رو دستی بنویس 🎙️","Heard you, but no amount found; type it manually 🎙️"));
-  }
-  function startVoice(){
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if(!SR){
-      toast(L("مرورگرت ثبت صوتی رو پشتیبانی نمی‌کنه؛ با کروم یا سافاری جدید امتحان کن 🎙️",
-              "Your browser does not support voice entry; try a recent Chrome or Safari 🎙️"));
-      return;
-    }
-    var rec = new SR();
-    rec.lang = isEn() ? "en-US" : "fa-IR";
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
-    var btn = $("voiceBtn");
-    var oldText = btn ? btn.textContent : "";
-    if(btn) btn.textContent = L("🎙️ در حال گوش‌دادن… بگو «۵۰ هزار ناهار»","🎙️ Listening… say “50 thousand lunch”");
-    rec.onresult = function(e){
-      var text = e.results[0][0].transcript || "";
-      if(btn) btn.textContent = oldText;
-      applyVoiceText(text);
-    };
-    rec.onerror = function(){
-      if(btn) btn.textContent = oldText;
-      toast(L("صدا گرفته نشد؛ دوباره امتحان کن یا دستی ثبت کن 🎙️","Could not capture voice; try again or enter manually 🎙️"));
-    };
-    rec.onend = function(){ if(btn && btn.textContent !== oldText) btn.textContent = oldText; };
-    try{ rec.start(); }catch(e){ rec.onerror(); }
-  }
-
   /* ---------- معرفی و آموزش نصب (مرحله‌به‌مرحله، فقط اولین ورود) ---------- */
   var onboardStep = 0;
   var onboardShownFor = "";
@@ -5292,7 +5355,7 @@ try{
     var p = onboardPlatform();
     var features = [
       ["📈", L("داشبورد زنده","Live dashboard"), L("نمودار خرج ماه، درصد بودجه و قیمت ارز، طلا و سکه در صفحهٔ اول","Monthly chart, budget percentage and currency, gold and coin prices up front")],
-      ["🧾", L("اسکن رسید و ثبت صوتی","Receipt scan & voice"), L("عکس رسید بگیر یا بگو «۵۰ هزار ناهار»","Snap a receipt or say “50 thousand lunch”")],
+      ["🧾", L("اسکن رسید","Receipt scan"), L("عکس رسید بگیر تا مبلغش خودکار خونده و پیوست بشه","Snap a receipt and its amount is read and attached automatically")],
       ["👨‍👩‍👧", L("بودجهٔ خانوادگی","Family budget"), L("گروه مشترک با کد دعوت و مجموع ورودی و خرج","Shared group with invite code and totals")],
       ["🗓️", L("تقویم پرداخت و یادآوری","Payments & reminders"), L("قسط، اجاره و قبض با یادآوری سررسید","Installments, rent and bills with due reminders")],
       ["😎", L("تحلیل بیل گیتس","Bill Gates analysis"), L("کجا زیاد خرج شد و پیشنهاد برای ماه بعد","Where you overspent, plus a tip")],
@@ -5450,8 +5513,7 @@ try{
 
   /* ---------- برچسب‌های ثابت جدید ---------- */
   function renderStaticX(){
-    var vb = $("voiceBtn"), rb = $("receiptBtn"), oa = $("onboardOpenAuth");
-    if(vb) vb.textContent = L("🎙️ ثبت صوتی","🎙️ Voice entry");
+    var rb = $("receiptBtn"), oa = $("onboardOpenAuth");
     if(rb) rb.textContent = L("🧾 اسکن رسید","🧾 Scan receipt");
     if(oa) oa.textContent = L("📱 معرفی اپ و آموزش نصب","📱 About the app & install guide");
     var gp = $("goalPhotoBtn");
@@ -5459,7 +5521,7 @@ try{
     var gl = $("goalPhotoLbl");
     if(gl) gl.textContent = L("عکس هدف","Goal photo");
     var rl = $("receiptLbl");
-    if(rl) rl.textContent = L("رسید و صدا","Receipt & voice");
+    if(rl) rl.textContent = L("رسید","Receipt");
   }
 
   /* ---------- رندر کلی ---------- */
@@ -5498,8 +5560,7 @@ try{
     }
     else if(action === "shortcut"){
       var target = el.getAttribute("data-target");
-      if(target === "voice") startVoice();
-      else if(target === "receipt") openReceiptPicker();
+      if(target === "receipt") openReceiptPicker();
       else if(target === "report") goto("report");
       else if(target === "calendar") goto("more", "calendarCard");
       else if(target === "family") goto("more", "familyCardFull");
@@ -5659,8 +5720,7 @@ try{
   });
 
   /* دکمه‌های داخل شیت‌ها */
-  var voiceBtnEl = $("voiceBtn"), receiptBtnEl = $("receiptBtn");
-  if(voiceBtnEl) voiceBtnEl.addEventListener("click", startVoice);
+  var receiptBtnEl = $("receiptBtn");
   if(receiptBtnEl) receiptBtnEl.addEventListener("click", function(){ $("receiptFile").click(); });
   var onboardAuthBtn = $("onboardOpenAuth");
   if(onboardAuthBtn) onboardAuthBtn.addEventListener("click", openOnboard);
@@ -5760,6 +5820,240 @@ try{
   ensureX();
   setTimeout(function(){ fetchMarket(true); }, 600);
 
+
+  /* ============================================================
+     انیمیشن‌های سبک: ورود نرم، شمارش عددها، پر شدن نمودارها،
+     تیک تسک و اسکلت لودینگ — بدون تغییر داده و منطق اپ
+     ============================================================ */
+  function reduceMotion(){
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  /* شمارش متحرک عدد؛ مقدار قبلی نگه داشته می‌شود تا فقط هنگام تغییر بشمارد */
+  var countState = {};
+  function countUp(el, to, opts){
+    if(!el) return;
+    if(!countState) countState = {};
+    opts = opts || {};
+    var key = opts.key || el.id || null;
+    var suffix = opts.suffix || "";
+    var fmt = opts.fmt || function(n){ return fa(Math.round(n)); };
+    var from = (key && countState[key]) ? countState[key].val
+      : (typeof el._countVal === "number" ? el._countVal : null);
+    var store = function(v){
+      el._countVal = v;
+      if(key){ if(!countState[key]) countState[key] = {}; countState[key].val = v; }
+    };
+    if(el._countRaf) cancelAnimationFrame(el._countRaf);
+    if(key && countState[key] && countState[key].raf) cancelAnimationFrame(countState[key].raf);
+    if(from === null || reduceMotion() || document.hidden
+       || document.body.classList.contains("auth-locked")){
+      el.textContent = fmt(to) + suffix;
+      store(to);
+      return;
+    }
+    if(from === to){ el.textContent = fmt(to) + suffix; return; }
+    var dur = opts.duration || 750, start = null;
+    var step = function(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var v = from + (to - from) * eased;
+      el.textContent = fmt(v) + suffix;
+      store(v);
+      if(p < 1){
+        el._countRaf = requestAnimationFrame(step);
+        if(key) countState[key].raf = el._countRaf;
+      }else{
+        el.textContent = fmt(to) + suffix;
+        store(to);
+      }
+    };
+    el._countRaf = requestAnimationFrame(step);
+    if(key){ if(!countState[key]) countState[key] = {}; countState[key].raf = el._countRaf; }
+  }
+  function resetCounts(ids){
+    if(!countState) countState = {};
+    ids.forEach(function(id){
+      var el = $(id);
+      if(el) el._countVal = 0;
+      if(countState[id]) countState[id].val = 0;
+    });
+  }
+
+  /* پر شدن متحرک نوارها و نمودارها؛ force یعنی از صفر پر شود (ورود به بخش) */
+  var barState = {};
+  function animateBars(root, force){
+    if(!barState) barState = {};
+    root = root || document;
+    root.querySelectorAll(".ring-pct[data-pct]").forEach(function(el){
+      countUp(el, parseFloat(el.getAttribute("data-pct")) || 0, {
+        key:"ringPct", duration:700,
+        fmt:function(n){ return pct(Math.round(n)); }
+      });
+    });
+    if(reduceMotion()) return;
+    var jobs = [];
+    var queue = function(el, prop, target, key, delay){
+      var from = force ? 0 : (key in barState ? barState[key] : 0);
+      barState[key] = target;
+      if(from !== target)
+        jobs.push({el:el, prop:prop, from:from, target:target, delay:delay || 0});
+    };
+    root.querySelectorAll(".fill").forEach(function(el, i){
+      var target = parseFloat(el.style.width);
+      if(!isNaN(target))
+        queue(el, "width", target, "fill|" + i + "|" + el.className,
+              force ? Math.min(i * 40, 200) : 0);
+    });
+    root.querySelectorAll(".day-bar-fill").forEach(function(el, i){
+      var target = parseFloat(el.style.height);
+      if(!isNaN(target))
+        queue(el, "height", target, "day|" + i, Math.min(i * 14, 320));
+    });
+    root.querySelectorAll(".trend-bar").forEach(function(el, i){
+      var target = parseFloat(el.style.height);
+      if(!isNaN(target))
+        queue(el, "height", target, "trend|" + i, Math.min(i * 45, 270));
+    });
+    root.querySelectorAll(".donut-seg,.ring-seg").forEach(function(el, i){
+      var parts = (el.getAttribute("stroke-dasharray") || "").split(/\s+/);
+      var len = parseFloat(parts[0]), circ = parseFloat(parts[1]);
+      if(isNaN(len) || isNaN(circ)) return;
+      var key = "seg|" + i + "|" + (el.getAttribute("stroke") || "");
+      var from = force ? 0 : (key in barState ? barState[key] : 0);
+      barState[key] = len;
+      if(from !== len)
+        jobs.push({el:el, prop:"dash", from:from, target:len, circ:circ,
+                   delay:force ? Math.min(i * 60, 300) : 0});
+    });
+    if(!jobs.length) return;
+    jobs.forEach(function(j){
+      j.el.style.transitionDelay = j.delay + "ms";
+      if(j.prop === "dash") j.el.setAttribute("stroke-dasharray", j.from + " " + j.circ);
+      else j.el.style[j.prop] = j.from + "%";
+    });
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        jobs.forEach(function(j){
+          if(j.prop === "dash") j.el.setAttribute("stroke-dasharray", j.target + " " + j.circ);
+          else j.el.style[j.prop] = j.target + "%";
+        });
+      });
+    });
+  }
+
+  /* ورود نرم کارت‌های هر بخش */
+  function animateViewIn(viewEl){
+    if(!viewEl || reduceMotion()) return;
+    viewEl.classList.remove("anim-in");
+    void viewEl.offsetWidth;
+    viewEl.classList.add("anim-in");
+    clearTimeout(viewEl._animTimer);
+    viewEl._animTimer = setTimeout(function(){
+      viewEl.classList.remove("anim-in");
+    }, 950);
+  }
+
+  /* قیمت‌های بازار: شمارش هنگام رسیدن قیمت تازه */
+  var _renderDashTopAnim = renderDashTop;
+  renderDashTop = function(){
+    _renderDashTopAnim();
+    document.querySelectorAll("[data-market]").forEach(function(el){
+      var k = el.getAttribute("data-market");
+      countUp(el, (state.market && state.market[k]) || 0, {key:"market-" + k});
+    });
+  };
+
+  /* بعد از هر رندر کلی: نمودارها از مقدار قبلی به تازه حرکت کنند + پاپ امتیاز */
+  var lastPoints = null;
+  var _renderAllAnim = renderAll;
+  renderAll = function(){
+    _renderAllAnim();
+    animateBars(document, false);
+    var p = totalPoints();
+    if(lastPoints !== null && p !== lastPoints && !reduceMotion()){
+      ["pointsLabel", "achPoints"].forEach(function(id){
+        var el = $(id);
+        if(!el) return;
+        el.classList.remove("pop");
+        void el.offsetWidth;
+        el.classList.add("pop");
+        setTimeout(function(){ el.classList.remove("pop"); }, 500);
+      });
+    }
+    lastPoints = p;
+  };
+
+  /* تعویض ماه در گزارش: نمودارها دوباره پر شوند */
+  var _renderReportAnim = renderReport;
+  renderReport = function(){
+    _renderReportAnim();
+    if(currentView === "report") animateBars($("view-report"), true);
+  };
+
+  /* جابه‌جایی بین بخش‌ها: ورود نرم + شمارش عددهای همان بخش */
+  var _gotoAnim = goto;
+  goto = function(view, focusId){
+    var changed = view !== currentView;
+    _gotoAnim(view, focusId);
+    if(!changed && !focusId) return;
+    var el = $("view-" + view);
+    animateViewIn(el);
+    if(view === "home"){
+      resetCounts(["totalBalance", "monthIncome", "monthExpense", "homeSavings", "homeBudgetLeft"]);
+      renderHome();
+    }else if(view === "more"){
+      resetCounts(["statsTx", "statsDays", "statsAccounts"]);
+      renderProfileExtras();
+    }
+    animateBars(el, true);
+  };
+
+  /* تیک انجام تسک: اول انیمیشن، بعد ثبت انجام‌شدن */
+  var pendingTasks = {};
+  var _completeTaskAnim = completeTask;
+  completeTask = function(id){
+    if(pendingTasks[id]) return;
+    if(reduceMotion()){ _completeTaskAnim(id); return; }
+    var checkBtn = document.querySelector('[data-task-check="' + id + '"]');
+    var row = checkBtn && checkBtn.closest ? checkBtn.closest(".task") : null;
+    if(row && row.classList.contains("done")){ _completeTaskAnim(id); return; }
+    pendingTasks[id] = true;
+    if(row) row.classList.add("checking");
+    var nearestBtn = document.querySelector('[data-nearest-done="' + id + '"]');
+    if(nearestBtn) nearestBtn.classList.add("checking");
+    setTimeout(function(){
+      delete pendingTasks[id];
+      _completeTaskAnim(id);
+    }, 430);
+  };
+
+  /* ورود به اپ: هدر و منو نرم بیایند، عددها از صفر بشمارند */
+  var enteredOnce = false;
+  var _enterAppAnim = enterApp;
+  enterApp = function(user){
+    _enterAppAnim(user);
+    if(enteredOnce) return;
+    enteredOnce = true;
+    document.body.classList.add("app-in");
+    setTimeout(function(){ document.body.classList.remove("app-in"); }, 750);
+    resetCounts(["totalBalance", "monthIncome", "monthExpense", "homeSavings", "homeBudgetLeft"]);
+    MARKET_ITEMS.forEach(function(item){
+      if(!countState["market-" + item.key]) countState["market-" + item.key] = {};
+      countState["market-" + item.key].val = 0;
+    });
+    if(countState.ringPct) countState.ringPct.val = 0;
+    renderHome();
+    renderDashTop();
+    animateViewIn($("view-" + currentView));
+    animateBars($("view-" + currentView), true);
+  };
+  var _showAuthAnim = showAuth;
+  showAuth = function(){
+    enteredOnce = false;
+    _showAuthAnim();
+  };
 
   applySettings();
   initAuth();
