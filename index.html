@@ -763,6 +763,41 @@ try{
   .onboard-row > span{font-size:1.55rem;line-height:1.3}
   .onboard-row b{display:block}
   .onboard-row p{margin:3px 0 0;color:var(--muted);font-size:.88rem;line-height:1.8}
+  .onboard-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .onboard-count{color:var(--muted);font-size:.82rem;font-weight:800;white-space:nowrap}
+  .onboard-dots{display:flex;gap:6px;align-items:center}
+  .onboard-dots button{
+    width:26px;height:26px;border-radius:999px;display:grid;place-items:center;padding:0;
+  }
+  .onboard-dots button i{
+    display:block;width:8px;height:8px;border-radius:999px;background:var(--check-line);
+    transition:width .25s ease,background .25s ease;
+  }
+  .onboard-dots button.on i{width:24px;background:var(--blue)}
+  @media (prefers-reduced-motion:reduce){.onboard-dots button i{transition:none}}
+  .onboard-step{animation:fade .25s ease}
+  @media (prefers-reduced-motion:reduce){.onboard-step{animation:none}}
+  .onboard-badge{
+    display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;
+    background:rgba(46,204,143,.16);color:var(--green);font-size:.8rem;font-weight:900;
+  }
+  .onboard-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .onboard-steps li{
+    display:flex;gap:12px;align-items:flex-start;line-height:1.9;font-size:.95rem;
+    background:var(--empty-bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;
+  }
+  .onboard-steps .n{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#4a97ff,var(--blue2));color:#fff;font-weight:900;font-size:.92rem;
+  }
+  .onboard-steps b{font-weight:900}
+  .onboard-note{
+    margin:14px 0 0;color:var(--muted);font-size:.88rem;line-height:1.9;
+    background:var(--chip-bg);border-radius:14px;padding:11px 14px;
+  }
+  .onboard-nav{display:flex;gap:9px;margin-top:18px}
+  .onboard-nav .btn{margin-top:0;flex:1}
+  .onboard-later{margin-top:9px}
   @media (max-width:420px){
     .shortcuts{grid-template-columns:repeat(4,1fr);gap:7px}
     .shortcut{font-size:.7rem;padding:11px 2px}
@@ -5200,10 +5235,19 @@ try{
     try{ rec.start(); }catch(e){ rec.onerror(); }
   }
 
-  /* ---------- معرفی و آموزش نصب ---------- */
-  var onboardShown = false;
-  function renderOnboard(){
-    var box = $("onboardBody"); if(!box) return;
+  /* ---------- معرفی و آموزش نصب (مرحله‌به‌مرحله، فقط اولین ورود) ---------- */
+  var onboardStep = 0;
+  var onboardShownFor = "";
+  function onboardPlatform(){
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua)
+      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var standalone = !!((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+      || navigator.standalone);
+    return {ios:ios, android:/Android/.test(ua), standalone:standalone};
+  }
+  function onboardStepsHtml(){
+    var p = onboardPlatform();
     var features = [
       ["📈", L("داشبورد زنده","Live dashboard"), L("نمودار خرج ماه، درصد بودجه و قیمت دلار و طلا در صفحهٔ اول","Monthly chart, budget percentage and dollar/gold prices up front")],
       ["🧾", L("اسکن رسید و ثبت صوتی","Receipt scan & voice"), L("عکس رسید بگیر یا بگو «۵۰ هزار ناهار»","Snap a receipt or say “50 thousand lunch”")],
@@ -5212,34 +5256,155 @@ try{
       ["😎", L("تحلیل بیل گیتس","Bill Gates analysis"), L("کجا زیاد خرج شد و پیشنهاد برای ماه بعد","Where you overspent, plus a tip")],
       ["💾", L("خروجی و پشتیبان","Export & backup"), L("Excel، چاپ/PDF، عکس گزارش و فایل JSON","Excel, print/PDF, report image and JSON backup")]
     ];
-    box.innerHTML = '<div class="onboard-hero"><div class="onboard-logo" aria-hidden="true">💰</div>'
-      + "<h2>" + L("به جیب من خوش آمدی","Welcome to Jib Man") + "</h2>"
-      + "<p>" + L("پول، تسک، هدف و برنامه‌هات؛ مرتب، امن و همیشه همراهت ☁️",
-                  "Your money, tasks, goals and plans — tidy, safe and always with you ☁️") + "</p></div>"
+    function hero(icon, title, sub, badge){
+      return '<div class="onboard-hero"><div class="onboard-logo" aria-hidden="true">' + icon + "</div>"
+        + "<h2>" + title + "</h2><p>" + sub + "</p>"
+        + (badge ? '<span class="onboard-badge">' + badge + "</span>" : "") + "</div>";
+    }
+    function numbered(items){
+      return '<ol class="onboard-steps">' + items.map(function(s, i){
+        return '<li><span class="n" aria-hidden="true">' + fa(i + 1) + "</span><div>" + s + "</div></li>";
+      }).join("") + "</ol>";
+    }
+    function note(text){ return '<p class="onboard-note">' + text + "</p>"; }
+    var installedBadge = p.standalone
+      ? L("✅ همین حالا روی گوشی‌ت نصبه","✅ Already installed on your phone") : "";
+    var iosBadge = installedBadge || (p.ios ? L("📍 دستگاه تو همینه","📍 This is your device") : "");
+    var androidBadge = installedBadge || (p.android ? L("📍 دستگاه تو همینه","📍 This is your device") : "");
+    return [
+      /* ۱) خوش‌آمد و معرفی */
+      hero("💰", L("به جیب من خوش آمدی!","Welcome to Jib Man!"),
+        L("رفیق، اینجا پولت مرتب می‌شه: درآمد و خرج، بودجه، هدف پس‌انداز، قسط و بدهی، تسک و برنامه — همه یکجا، امن و همگام روی همهٔ دستگاه‌هات ☁️",
+          "Your money, sorted: income and spending, budget, savings goals, installments and debts, tasks and plans — all in one place, safe and synced on every device ☁️"))
+      + note(L("فقط چند قدم کوتاهه: اول امکانات رو می‌بینی، بعد یاد می‌گیری چطور مثل یه اپ واقعی روی صفحهٔ اصلی گوشی‌ت نصبش کنی 📱",
+               "Just a few short steps: first the features, then how to install it on your home screen like a real app 📱")),
+      /* ۲) امکانات */
+      hero("✨", L("چی کار می‌تونی بکنی؟","What can you do?"),
+        L("مهم‌ترین امکانات جیب من:","The highlights:"))
       + features.map(function(f){
           return '<div class="onboard-row"><span aria-hidden="true">' + f[0] + "</span><div><b>"
             + xEsc(f[1]) + "</b><p>" + xEsc(f[2]) + "</p></div></div>";
+        }).join(""),
+      /* ۳) نصب آیفون با سافاری */
+      hero("🍎", L("نصب روی آیفون با سافاری","Install on iPhone with Safari"),
+        L("دونه‌دونه انجامش بده:","Step by step:"), iosBadge)
+      + numbered([
+          L("همین صفحه رو با <b>سافاری</b> باز کن. اگه از داخل تلگرام یا اینستاگرام اومدی، لینک رو کپی کن و توی سافاری بچسبون.",
+            "Open this page in <b>Safari</b>. If you came from Telegram or Instagram, copy the link and paste it into Safari."),
+          L("پایین صفحه دکمهٔ <b>اشتراک‌گذاری</b> رو بزن؛ همون مربع با فلش رو به بالا ⬆️",
+            "Tap the <b>Share</b> button at the bottom — the square with an up arrow ⬆️"),
+          L("توی لیستی که باز می‌شه، <b>Add to Home Screen</b> رو پیدا کن و بزن.",
+            "In the list that opens, find and tap <b>Add to Home Screen</b>."),
+          L("بالا سمت راست <b>Add</b> رو بزن؛ آیکون آبی «جیب من» میاد روی صفحهٔ اصلی 💙",
+            "Tap <b>Add</b> at the top right; the blue Jib Man icon lands on your home screen 💙")
+        ])
+      + note(L("از این به بعد از روی همون آیکون بازش کن تا تمام‌صفحه و مثل اپ واقعی باشه؛ نوتیفیکیشن یادآوری هم فقط توی همین حالت می‌رسه 🔔",
+               "From then on, open it from that icon: full-screen like a real app, and reminder notifications only arrive this way 🔔")),
+      /* ۴) نصب آیفون با کروم */
+      hero("🧭", L("نصب روی آیفون با کروم","Install on iPhone with Chrome"),
+        L("اگه روی آیفونت کروم استفاده می‌کنی:","If you use Chrome on your iPhone:"), iosBadge)
+      + numbered([
+          L("همین صفحه رو با <b>کروم</b> باز کن.","Open this page in <b>Chrome</b>."),
+          L("آیکون <b>اشتراک‌گذاری</b> کنار نوار آدرس رو بزن؛ اگه ندیدیش، منوی سه‌نقطهٔ <b>…</b> رو باز کن.",
+            "Tap the <b>Share</b> icon next to the address bar; if you don't see it, open the <b>…</b> menu."),
+          L("<b>Add to Home Screen</b> رو انتخاب کن.","Choose <b>Add to Home Screen</b>."),
+          L("<b>Add</b> رو بزن تا آیکون جیب من بیاد روی صفحهٔ اصلی 💙",
+            "Tap <b>Add</b> and the Jib Man icon appears on your home screen 💙")
+        ])
+      + note(L("اگه گزینهٔ Add to Home Screen رو پیدا نکردی، با سافاری نصبش کن؛ دقیقاً همون قدم‌های مرحلهٔ قبله 🍎",
+               "If you can't find Add to Home Screen, install it with Safari instead — same steps as the previous page 🍎")),
+      /* ۵) نصب اندروید با کروم */
+      hero("🤖", L("نصب روی اندروید با کروم","Install on Android with Chrome"),
+        L("دونه‌دونه انجامش بده:","Step by step:"), androidBadge)
+      + numbered([
+          L("همین صفحه رو با <b>کروم</b> باز کن.","Open this page in <b>Chrome</b>."),
+          L("منوی سه‌نقطهٔ <b>⋮</b> بالای صفحه رو بزن.","Tap the <b>⋮</b> menu at the top."),
+          L("<b>Install app</b> یا <b>Add to Home screen</b> رو بزن.",
+            "Tap <b>Install app</b> or <b>Add to Home screen</b>."),
+          L("<b>Install</b> رو تأیید کن؛ آیکون آبی «جیب من» میاد روی صفحهٔ اصلی 💙",
+            "Confirm <b>Install</b>; the blue Jib Man icon lands on your home screen 💙")
+        ])
+      + note(L("اگه بنر نصب پایین صفحه اومد، همون رو بزن و دیگه لازم نیست منو رو باز کنی 📲",
+               "If an install banner appears at the bottom, just tap it — no need for the menu 📲")),
+      /* ۶) پایان و نکته‌ها */
+      hero("🎉", L("آماده‌ای، شروع کنیم!","You're ready, let's go!"),
+        L("سه تا نکتهٔ کوچیک که به کارت میاد:","Three small tips:"))
+      + [
+          ["🔔", L("نوتیفیکیشن رو فعال کن","Turn on notifications"),
+           L("از بخش «بیشتر» یادآوری تسک و سررسید قسط رو روشن کن","In “More”, enable task and installment reminders")],
+          ["🔄", L("اپ رو به‌روز نگه دار","Keep the app updated"),
+           L("توی «بیشتر» آیکون بروزرسانی کنار اسمت آخرین نسخه رو میاره","In “More”, the refresh icon next to your name fetches the latest version")],
+          ["📱", L("این آموزش گم نمی‌شه","This guide stays here"),
+           L("هر وقت خواستی از «بیشتر ← معرفی و آموزش نصب» دوباره ببینش","Reopen it anytime from “More ← Intro & install guide”")]
+        ].map(function(f){
+          return '<div class="onboard-row"><span aria-hidden="true">' + f[0] + "</span><div><b>"
+            + xEsc(f[1]) + "</b><p>" + xEsc(f[2]) + "</p></div></div>";
         }).join("")
-      + '<section class="card" style="margin-top:16px"><h2>📱 ' + L("نصب روی گوشی (مثل اپ واقعی)","Install on your phone (like a real app)") + "</h2>"
-      + '<p class="muted small" style="margin:8px 0 0;line-height:2">'
-      + L("<b>آیفون (سافاری):</b> دکمهٔ اشتراک‌گذاری (مربع با فلش) ← Add to Home Screen ← Add<br>"
-        + "<b>اندروید (کروم):</b> منوی سه‌نقطه ← Add to Home screen / نصب برنامه ← Install<br>"
-        + "بعدش آیکون آبی «جیب من» روی صفحهٔ اصلی میاد و تمام‌صفحه باز می‌شه 💙",
-          "<b>iPhone (Safari):</b> Share button ← Add to Home Screen ← Add<br>"
-          + "<b>Android (Chrome):</b> ⋮ menu ← Add to Home screen / Install app ← Install<br>"
-          + "The blue Jib Man icon then opens full-screen from your home screen 💙")
-      + "</p></section>"
-      + '<button type="button" class="btn" data-x="onboard-close">' + L("شروع کنیم 🚀","Let's start 🚀") + "</button>";
+    ];
   }
-  function openOnboard(){ renderOnboard(); $("onboardOverlay").classList.add("open"); }
-  function closeOnboard(){
+  function renderOnboard(){
+    var box = $("onboardBody"); if(!box) return;
+    var steps = onboardStepsHtml();
+    if(onboardStep < 0) onboardStep = 0;
+    if(onboardStep > steps.length - 1) onboardStep = steps.length - 1;
+    var last = onboardStep === steps.length - 1;
+    var dots = steps.map(function(_, i){
+      return '<button type="button" data-x="onboard-dot" data-step="' + i + '"'
+        + (i === onboardStep ? ' class="on"' : "")
+        + ' aria-label="' + L("مرحلهٔ ","Step ") + fa(i + 1) + '"><i></i></button>';
+    }).join("");
+    box.innerHTML =
+      '<div class="onboard-top"><span class="onboard-count">'
+      + L("مرحلهٔ ","Step ") + fa(onboardStep + 1) + L(" از "," of ") + fa(steps.length)
+      + '</span><span class="onboard-dots">' + dots + "</span></div>"
+      + '<div class="onboard-step">' + steps[onboardStep] + "</div>"
+      + '<div class="onboard-nav">'
+      + (onboardStep > 0
+          ? '<button type="button" class="btn ghost" data-x="onboard-prev">'
+            + L("→ قبلی","← Back") + "</button>" : "")
+      + (last
+          ? '<button type="button" class="btn" data-x="onboard-done">'
+            + L("فهمیدم ✅","Got it ✅") + "</button>"
+          : '<button type="button" class="btn" data-x="onboard-next">'
+            + L("بعدی ←","Next →") + "</button>")
+      + "</div>"
+      + '<button type="button" class="btn ghost onboard-later" data-x="onboard-later">'
+      + L("بعداً","Later") + "</button>";
+    var sheet = box.parentNode;
+    if(sheet) sheet.scrollTop = 0;
+  }
+  function openOnboard(){
+    onboardStep = 0;
+    if(currentUser) onboardShownFor = currentUser.id;
+    renderOnboard();
+    $("onboardOverlay").classList.add("open");
+  }
+  function closeOnboard(how){
     $("onboardOverlay").classList.remove("open");
-    onboardShown = true;
-    if(currentUser && state.settings && !state.settings.onboarded){
+    if(currentUser) onboardShownFor = currentUser.id;
+    var firstTime = !!(currentUser && state.settings && !state.settings.onboarded);
+    if(firstTime){
+      /* پرچم در state کاربر ذخیره و با save() همگام می‌شود تا دیگر نشان داده نشود */
       state.settings.onboarded = true;
       save();
+      if(how === "later"){
+        toast(L("باشه رفیق؛ هر وقت خواستی از «بیشتر ← معرفی و آموزش نصب» ببینش 📱",
+                "No problem; reopen it anytime from “More ← Intro & install guide” 📱"));
+      }
     }
   }
+  /* نمایش خودکار فقط در اولین ورود: بعد از پایان همگام‌سازی اولیه، تا پرچم
+     ذخیره‌شده روی سرور خوانده شده باشد و کاربر قدیمی روی دستگاه جدید دوباره نبیند.
+     اگر همگام‌سازی آفلاین بماند، این ورود نشان داده نمی‌شود و پرچم دست‌نخورده می‌ماند. */
+  setInterval(function(){
+    if(!currentUser || document.body.classList.contains("auth-locked")) return;
+    if(onboardShownFor === currentUser.id) return;
+    if(!state.settings) return;
+    if(state.settings.onboarded){ onboardShownFor = currentUser.id; return; }
+    if(syncStatusKey !== "synced" && syncStatusKey !== "syncFail") return;
+    if($("onboardOverlay").classList.contains("open")) return;
+    openOnboard();
+  }, 600);
 
   /* ---------- برچسب‌های ثابت جدید ---------- */
   function renderStaticX(){
@@ -5419,6 +5584,14 @@ try{
     else if(action === "backup-import") $("backupFile").click();
     else if(action === "onboard-open") openOnboard();
     else if(action === "onboard-close") closeOnboard();
+    else if(action === "onboard-next"){ onboardStep++; renderOnboard(); }
+    else if(action === "onboard-prev"){ onboardStep--; renderOnboard(); }
+    else if(action === "onboard-dot"){
+      onboardStep = parseInt(el.getAttribute("data-step"), 10) || 0;
+      renderOnboard();
+    }
+    else if(action === "onboard-done") closeOnboard("done");
+    else if(action === "onboard-later") closeOnboard("later");
     else if(action === "adv-clear"){
       advCat = "all"; advMin = 0; advMax = 0; advSort = "new"; advPeriod = "all";
       renderTxTools(); renderTx();
@@ -5451,7 +5624,7 @@ try{
   $("receiptOverlay").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("open"); });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
-      $("onboardOverlay").classList.remove("open");
+      if($("onboardOverlay").classList.contains("open")) closeOnboard();
       $("receiptOverlay").classList.remove("open");
     }
   });
@@ -5539,20 +5712,9 @@ try{
     if(file) backupImportFile(file);
   });
 
-  /* شروع: قیمت بازار + معرفی برای کاربر جدید */
+  /* شروع: قیمت بازار (معرفی اولین ورود با ناظر کنار closeOnboard باز می‌شود) */
   ensureX();
   setTimeout(function(){ fetchMarket(true); }, 600);
-  var onboardWait = 0;
-  var onboardTimer = setInterval(function(){
-    onboardWait++;
-    if(onboardShown || onboardWait > 40){ clearInterval(onboardTimer); return; }
-    if(currentUser && state.settings && !state.settings.onboarded
-       && document.body.classList.contains("auth-locked") === false && onboardWait >= 4){
-      onboardShown = true;
-      openOnboard();
-      clearInterval(onboardTimer);
-    }
-  }, 1000);
 
 
   applySettings();
