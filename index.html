@@ -683,12 +683,18 @@ try{
   .x-actions.wrap .btn{flex:1 1 46%}
   .x-row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
   .market-card{background:linear-gradient(150deg,var(--card),var(--card2));overflow:hidden;position:relative}
-  .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  .market-item{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--empty-bg);min-width:0}
+  .market-group-title{display:flex;align-items:center;gap:7px;margin-top:16px;font-size:.88rem;font-weight:900;color:var(--muted)}
+  .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+  .market-grid.fx{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .market-item{border:1px solid var(--line);border-radius:18px;padding:13px 14px;background:var(--empty-bg);min-width:0}
+  .market-grid.fx .market-item{padding:11px 7px;text-align:center}
   .market-item.gold{border-color:rgba(242,193,78,.55);background:rgba(242,193,78,.10)}
-  .market-k{display:block;color:var(--muted);font-size:.82rem;font-weight:700}
-  .market-item b{display:block;font-size:1.35rem;font-weight:900;margin-top:5px;word-break:break-word}
-  .market-u{color:var(--muted);font-size:.78rem}
+  .market-k{display:block;color:var(--muted);font-size:.83rem;font-weight:700;line-height:1.7}
+  .market-item b{display:block;font-size:1.16rem;font-weight:900;margin-top:4px;white-space:nowrap}
+  .market-grid.fx .market-item b{font-size:1.03rem}
+  .market-u{color:var(--muted);font-size:.78rem;font-weight:600}
+  .market-manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .x-mini[disabled]{opacity:.6;cursor:default}
   .shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
   .shortcut{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 4px;border-radius:18px;
     background:var(--card);border:1px solid var(--line);font-weight:800;font-size:.76rem;line-height:1.5;
@@ -801,7 +807,9 @@ try{
   @media (max-width:420px){
     .shortcuts{grid-template-columns:repeat(4,1fr);gap:7px}
     .shortcut{font-size:.7rem;padding:11px 2px}
-    .market-item b{font-size:1.12rem}
+    .market-item{padding:12px 10px}
+    .market-item b{font-size:1.05rem}
+    .market-grid.fx .market-item b{font-size:.95rem}
   }
   @media print{
     body.printing > *:not(#printArea){display:none !important}
@@ -2232,7 +2240,10 @@ try{
            startedAt:d.challenge.startedAt||0}
         : null,
       payments: Array.isArray(d.payments) ? d.payments : [],
-      market: {usd:(d.market&&d.market.usd)||0, gold:(d.market&&d.market.gold)||0,
+      market: {usd:(d.market&&d.market.usd)||0, eur:(d.market&&d.market.eur)||0,
+               gbp:(d.market&&d.market.gbp)||0, gold:(d.market&&d.market.gold)||0,
+               sekee:(d.market&&d.market.sekee)||0, nim:(d.market&&d.market.nim)||0,
+               rob:(d.market&&d.market.rob)||0,
                updatedAt:(d.market&&d.market.updatedAt)||0, manual:!!(d.market&&d.market.manual)},
       profile: {
         name: (d.profile && typeof d.profile.name==="string") ? d.profile.name : "",
@@ -4240,7 +4251,11 @@ try{
     if(!state.family || typeof state.family !== "object") state.family = null;
     if(!state.challenge || typeof state.challenge !== "object") state.challenge = null;
     if(!Array.isArray(state.payments)) state.payments = [];
-    if(!state.market || typeof state.market !== "object") state.market = {usd:0, gold:0, updatedAt:0, manual:false};
+    if(!state.market || typeof state.market !== "object")
+      state.market = {usd:0, eur:0, gbp:0, gold:0, sekee:0, nim:0, rob:0, updatedAt:0, manual:false};
+    ["usd","eur","gbp","gold","sekee","nim","rob"].forEach(function(k){
+      if(!(state.market[k] > 0)) state.market[k] = 0;
+    });
     if(!state.settings) state.settings = {lang:"fa", theme:"light", currencyCountry:"IR", showBalance:true, onboarded:false};
   }
   function prevMonthOf(y,m){ return m===1 ? {y:y-1,m:12} : {y:y,m:m-1}; }
@@ -4405,15 +4420,26 @@ try{
     return {lines:lines, top:rows[0]||null, s:s, prev:prev, dailyAvg:dailyAvg};
   }
 
-  /* ---------- بازار: دلار و طلا ---------- */
+  /* ---------- بازار: ارز، طلا و سکه (منبع: TGJU) ---------- */
+  var MARKET_ITEMS = [
+    {key:"usd",   tgju:"price_dollar_rl", group:"fx",   icon:"💵", fa:"دلار آزاد",          en:"USD"},
+    {key:"eur",   tgju:"price_eur",       group:"fx",   icon:"💶", fa:"یورو",               en:"EUR"},
+    {key:"gbp",   tgju:"price_gbp",       group:"fx",   icon:"💷", fa:"پوند",               en:"GBP"},
+    {key:"gold",  tgju:"geram18",         group:"coin", icon:"",   fa:"طلای ۱۸ عیار (گرم)", en:"18k gold (gram)"},
+    {key:"sekee", tgju:"sekee",           group:"coin", icon:"",   fa:"سکهٔ امامی",         en:"Emami coin"},
+    {key:"nim",   tgju:"nim",             group:"coin", icon:"",   fa:"نیم‌سکه",            en:"Half coin"},
+    {key:"rob",   tgju:"rob",             group:"coin", icon:"",   fa:"ربع‌سکه",            en:"Quarter coin"}
+  ];
   var marketLoading = false, marketEditOpen = false;
   function marketTimeText(){
     var mk = state.market || {};
     if(!mk.updatedAt) return L("هنوز به‌روزرسانی نشده","Not updated yet");
     var d = new Date(mk.updatedAt);
     var hh = String(d.getHours()).padStart(2,"0"), mm = String(d.getMinutes()).padStart(2,"0");
-    return (mk.manual ? L("ثبت دستی · ","Manual · ") : L("آخرین به‌روزرسانی ","Updated "))
-      + faPlain(hh) + ":" + faPlain(mm);
+    var j = gregorianToJalali(d.getFullYear(), d.getMonth()+1, d.getDate());
+    var dayText = cmpDate(j, TODAY) === 0 ? "" : fmtShort(j) + " · ";
+    return (mk.manual ? L("ثبت دستی · ","Manual · ") : L("آخرین به‌روزرسانی: ","Last updated: "))
+      + dayText + faPlain(hh) + ":" + faPlain(mm);
   }
   function fetchMarket(silent){
     if(marketLoading) return;
@@ -4430,12 +4456,13 @@ try{
       .then(function(data){
         if(timer) clearTimeout(timer);
         var cur = (data && data.current) || {};
-        var usdRial = parseAmount(cur.price_dollar_rl && cur.price_dollar_rl.p);
-        var goldRial = parseAmount(cur.geram18 && cur.geram18.p);
-        if(!usdRial && !goldRial) throw new Error("empty");
         ensureX();
-        if(usdRial) state.market.usd = Math.round(usdRial/10);
-        if(goldRial) state.market.gold = Math.round(goldRial/10);
+        var got = false;
+        MARKET_ITEMS.forEach(function(item){
+          var rial = parseAmount(cur[item.tgju] && cur[item.tgju].p);
+          if(rial){ state.market[item.key] = Math.round(rial/10); got = true; }
+        });
+        if(!got) throw new Error("empty");
         state.market.updatedAt = Date.now();
         state.market.manual = false;
         save(true);
@@ -4449,23 +4476,38 @@ try{
     var box = $("dashTop"); if(!box) return;
     ensureX();
     var mk = state.market;
-    var html = '<section class="card market-card" aria-label="' + L("قیمت دلار و طلا","Dollar and gold prices") + '">'
-      + '<div class="x-head"><h2>💵 ' + L("دلار و طلا","Dollar & gold") + '</h2>'
-      + '<button type="button" class="x-mini" data-x="market-refresh">' + (marketLoading ? "⏳" : "🔄") + " " + L("به‌روزرسانی","Refresh") + "</button></div>"
-      + '<div class="market-grid">'
-      + '<div class="market-item"><span class="market-k">💵 ' + L("دلار آزاد","USD (free market)") + '</span>'
-      + '<b>' + (mk.usd ? fa(mk.usd) : "—") + '</b><span class="market-u">' + t("toman") + "</span></div>"
-      + '<div class="market-item gold"><span class="market-k">🪙 ' + L("طلای ۱۸ عیار (گرم)","18k gold (gram)") + '</span>'
-      + '<b>' + (mk.gold ? fa(mk.gold) : "—") + '</b><span class="market-u">' + t("toman") + "</span></div>"
-      + "</div>"
-      + '<div class="x-row-between"><span class="muted small">' + marketTimeText() + " · TGJU</span>"
+    var marketItemHtml = function(item){
+      return '<div class="market-item' + (item.group === "coin" ? " gold" : "") + '">'
+        + '<span class="market-k">' + (item.icon ? item.icon + " " : "") + L(item.fa, item.en) + "</span>"
+        + "<b>" + (mk[item.key] ? fa(mk[item.key]) : "—") + "</b></div>";
+    };
+    var marketGroupHtml = function(group, icon, faTitle, enTitle){
+      return '<div class="market-group-title">' + icon + " " + L(faTitle, enTitle)
+        + ' <span class="market-u">(' + t("toman") + ")</span></div>"
+        + '<div class="market-grid' + (group === "fx" ? " fx" : "") + '">'
+        + MARKET_ITEMS.filter(function(item){ return item.group === group; }).map(marketItemHtml).join("")
+        + "</div>";
+    };
+    var html = '<section class="card market-card" aria-label="' + L("قیمت ارز، طلا و سکه","Currency, gold and coin prices") + '">'
+      + '<div class="x-head"><h2>📈 ' + L("ارز، طلا و سکه","Currencies, gold & coins") + '</h2>'
+      + '<button type="button" class="x-mini" data-x="market-refresh"' + (marketLoading ? " disabled" : "") + ">"
+      + (marketLoading ? "⏳ " + L("در حال گرفتن…","Updating…") : "🔄 " + L("رفرش قیمت","Refresh prices"))
+      + "</button></div>"
+      + marketGroupHtml("fx", "💱", "ارز", "Currencies")
+      + marketGroupHtml("coin", "🪙", "طلا و سکه", "Gold & coins")
+      + '<div class="x-row-between"><span class="muted small">' + marketTimeText()
+      + " · " + L("منبع: TGJU","Source: TGJU") + "</span>"
       + '<button type="button" class="link-btn" data-x="market-manual">' + L("واردکردن دستی","Enter manually") + "</button></div>";
     if(marketEditOpen){
-      html += '<div class="field-row">'
-        + '<div class="field"><label for="marketUsdInput">' + L("دلار (تومان)","USD (Toman)") + '</label>'
-        + '<input id="marketUsdInput" inputmode="numeric" value="' + (mk.usd ? fa(mk.usd) : "") + '"></div>'
-        + '<div class="field"><label for="marketGoldInput">' + L("طلا (تومان)","Gold (Toman)") + '</label>'
-        + '<input id="marketGoldInput" inputmode="numeric" value="' + (mk.gold ? fa(mk.gold) : "") + '"></div></div>'
+      html += '<p class="muted small" style="margin:12px 0 0">' + L("قیمت‌ها را به تومان وارد کن:","Enter prices in Toman:") + "</p>"
+        + '<div class="market-manual-grid">'
+        + MARKET_ITEMS.map(function(item){
+            return '<div class="field"><label for="marketInput-' + item.key + '">'
+              + (item.icon ? item.icon + " " : "") + L(item.fa, item.en) + "</label>"
+              + '<input id="marketInput-' + item.key + '" inputmode="numeric" value="'
+              + (mk[item.key] ? fa(mk[item.key]) : "") + '"></div>';
+          }).join("")
+        + "</div>"
         + '<button type="button" class="btn ghost" data-x="market-save">' + L("ثبت قیمت‌ها","Save prices") + "</button>";
     }
     html += "</section>";
@@ -4486,8 +4528,8 @@ try{
             + '<span aria-hidden="true">' + s[1] + "</span>" + xEsc(s[2]) + "</button>";
         }).join("") + "</div>";
     box.innerHTML = html;
-    ["marketUsdInput","marketGoldInput"].forEach(function(id){
-      var el = $(id); if(el) bindAmountFormat(el);
+    MARKET_ITEMS.forEach(function(item){
+      var el = $("marketInput-" + item.key); if(el) bindAmountFormat(el);
     });
   }
 
@@ -5249,7 +5291,7 @@ try{
   function onboardStepsHtml(){
     var p = onboardPlatform();
     var features = [
-      ["📈", L("داشبورد زنده","Live dashboard"), L("نمودار خرج ماه، درصد بودجه و قیمت دلار و طلا در صفحهٔ اول","Monthly chart, budget percentage and dollar/gold prices up front")],
+      ["📈", L("داشبورد زنده","Live dashboard"), L("نمودار خرج ماه، درصد بودجه و قیمت ارز، طلا و سکه در صفحهٔ اول","Monthly chart, budget percentage and currency, gold and coin prices up front")],
       ["🧾", L("اسکن رسید و ثبت صوتی","Receipt scan & voice"), L("عکس رسید بگیر یا بگو «۵۰ هزار ناهار»","Snap a receipt or say “50 thousand lunch”")],
       ["👨‍👩‍👧", L("بودجهٔ خانوادگی","Family budget"), L("گروه مشترک با کد دعوت و مجموع ورودی و خرج","Shared group with invite code and totals")],
       ["🗓️", L("تقویم پرداخت و یادآوری","Payments & reminders"), L("قسط، اجاره و قبض با یادآوری سررسید","Installments, rent and bills with due reminders")],
@@ -5445,9 +5487,11 @@ try{
     if(action === "market-refresh") fetchMarket();
     else if(action === "market-manual"){ marketEditOpen = !marketEditOpen; renderDashTop(); }
     else if(action === "market-save"){
-      var usd = parseAmount($("marketUsdInput").value), gold = parseAmount($("marketGoldInput").value);
-      if(usd) state.market.usd = usd;
-      if(gold) state.market.gold = gold;
+      MARKET_ITEMS.forEach(function(item){
+        var el = $("marketInput-" + item.key);
+        var v = el ? parseAmount(el.value) : 0;
+        if(v) state.market[item.key] = v;
+      });
       state.market.updatedAt = Date.now(); state.market.manual = true;
       marketEditOpen = false; save(); renderDashTop();
       toast(L("قیمت‌ها ثبت شد 💵","Prices saved 💵"));
