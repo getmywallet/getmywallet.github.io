@@ -4519,16 +4519,21 @@ window.__authWatchdog=setTimeout(function(){
       return;
     }
     if(!sbClient){ authFatal(); return; }
+    function authTimeout(p){
+      return Promise.race([p,new Promise(function(_,reject){
+        setTimeout(function(){ reject(new Error("network timeout")); },20000);
+      })]);
+    }
     var btn=$("authSubmit");
     btn.disabled=true;
     btn.textContent=t("authLoading");
     try{
       if(authMode==="signup"){
-        var up=await sbClient.auth.signUp({
+        var up=await authTimeout(sbClient.auth.signUp({
           email:email,
           password:password,
           options:{data:{full_name:fullName, name:fullName, phone:phone}}
-        });
+        }));
         if(up.error) throw up.error;
         if(up.data && up.data.user && Array.isArray(up.data.user.identities) && up.data.user.identities.length===0){
           throw new Error("User already registered");
@@ -4550,7 +4555,7 @@ window.__authWatchdog=setTimeout(function(){
           showVerify(email, fullName, 60);
         }
       }else{
-        var inn=await sbClient.auth.signInWithPassword({email:email, password:password});
+        var inn=await authTimeout(sbClient.auth.signInWithPassword({email:email, password:password}));
         if(inn.error) throw inn.error;
         if(inn.data && inn.data.user) enterApp(inn.data.user);
       }
@@ -4670,10 +4675,23 @@ window.__authWatchdog=setTimeout(function(){
     }
     authInitStarted=true;
     try{
-      sbClient=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      sbClient=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,{
+        global:{fetch:function(url,opts){
+          opts=opts||{};
+          if(!("AbortController" in window) || opts.signal) return fetch(url,opts);
+          var ctrl=new AbortController();
+          var timer=setTimeout(function(){ ctrl.abort(); },15000);
+          opts.signal=ctrl.signal;
+          return fetch(url,opts).then(function(r){ clearTimeout(timer); return r; },
+            function(e){ clearTimeout(timer); throw e; });
+        }}
+      });
     }catch(e){ authFatal(); return; }
     sbClient.auth.onAuthStateChange(function(event, session){
-      if(session && session.user) enterApp(session.user);
+      if(session && session.user){
+        var u=session.user;
+        setTimeout(function(){ enterApp(u); },0);
+      }
       else if(event==="SIGNED_OUT") showAuth();
     });
     sbClient.auth.getSession().then(function(res){
