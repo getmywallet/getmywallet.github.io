@@ -2994,6 +2994,16 @@ window.__authWatchdog=setTimeout(function(){
   refreshPushState();
 
   var syncTimer=null, syncDirty=false, localRev=0, syncRetryDelay=5000;
+  var serverDataLoaded=false, syncFetchTimer=null, syncFetchDelay=8000;
+  function scheduleSyncFetch(user){
+    clearTimeout(syncFetchTimer);
+    syncFetchTimer=setTimeout(function(){
+      if(currentUser && user && currentUser.id===user.id && !serverDataLoaded){
+        syncFromServer(user);
+      }
+    }, syncFetchDelay);
+    syncFetchDelay=Math.min(syncFetchDelay*2, 60000);
+  }
   var syncStatusKey="syncConnecting";
   function setSyncStatus(key){
     syncStatusKey=key;
@@ -3014,6 +3024,12 @@ window.__authWatchdog=setTimeout(function(){
   }
   async function pushNow(){
     if(!currentUser || !sbClient) return;
+    if(!serverDataLoaded){
+      syncDirty=true;
+      setSyncStatus("syncOffline");
+      scheduleSyncFetch(currentUser);
+      return;
+    }
     clearTimeout(syncTimer);
     var userId=currentUser.id, revAtStart=localRev;
     var payload=JSON.parse(JSON.stringify(state));
@@ -3044,6 +3060,7 @@ window.__authWatchdog=setTimeout(function(){
   }
   async function syncFromServer(user){
     var revAtStart=localRev;
+    var hadLocalAtStart=hasData(state);
     setSyncStatus("syncFetching");
     try{
       var res=await sbClient.from("user_data").select("data").eq("user_id",user.id).maybeSingle();
@@ -3055,7 +3072,10 @@ window.__authWatchdog=setTimeout(function(){
       var owner=null;
       try{ owner=localStorage.getItem(OWNER_KEY); }catch(e){}
       if(serverHas){
-        if(localRev!==revAtStart){ scheduleSync(); return; }
+        serverDataLoaded=true;
+        syncFetchDelay=8000;
+        clearTimeout(syncFetchTimer);
+        if(localRev!==revAtStart && hadLocalAtStart){ scheduleSync(); return; }
         state=normalizeState(serverData);
         var mergedProfile=mergeProfileFromMetadata(user) || ensureAccountMeta(user);
         try{ localStorage.setItem(OWNER_KEY,user.id); }catch(e){}
@@ -3067,6 +3087,9 @@ window.__authWatchdog=setTimeout(function(){
           state=normalizeState({settings:state.settings});
           save(true); renderAll();
         }
+        serverDataLoaded=true;
+        syncFetchDelay=8000;
+        clearTimeout(syncFetchTimer);
         mergeProfileFromMetadata(user);
         ensureAccountMeta(user);
         applyProfileUI();
@@ -3079,13 +3102,15 @@ window.__authWatchdog=setTimeout(function(){
       }
     }catch(e){
       setSyncStatus("syncOffline");
+      if(currentUser && currentUser.id===user.id) scheduleSyncFetch(user);
     }
   }
   document.addEventListener("visibilitychange",function(){
     if(document.visibilityState==="hidden" && syncDirty) pushNow();
   });
   window.addEventListener("online",function(){
-    if(syncDirty) pushNow();
+    if(currentUser && !serverDataLoaded) syncFromServer(currentUser);
+    else if(syncDirty) pushNow();
   });
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
@@ -4458,6 +4483,8 @@ window.__authWatchdog=setTimeout(function(){
     applyProfileUI();
     if(enteredUserId!==user.id){
       enteredUserId=user.id;
+      serverDataLoaded=false;
+      syncFetchDelay=8000;
       syncFromServer(user);
     }
     refreshPushState();
@@ -4465,6 +4492,8 @@ window.__authWatchdog=setTimeout(function(){
   function showAuth(){
     currentUser=null;
     enteredUserId=null;
+    serverDataLoaded=false;
+    clearTimeout(syncFetchTimer);
     stopVerifyTimer();
     document.body.classList.add("auth-locked");
     $("authScreen").hidden=false;
