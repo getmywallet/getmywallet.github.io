@@ -4547,7 +4547,7 @@ window.__authWatchdog=setTimeout(function(){
       $("authPassword").focus();
       return;
     }
-    if(!sbClient){ authFatal(); return; }
+    if(!sbClient){ initAuth(); $("authErr").textContent=t("authFatalText"); return; }
     function authTimeout(p){
       return Promise.race([p,new Promise(function(_,reject){
         setTimeout(function(){ reject(new Error("network timeout")); },20000);
@@ -4676,6 +4676,10 @@ window.__authWatchdog=setTimeout(function(){
   var authInitStarted=false;
   function initAuth(){
     if(authInitStarted) return;
+    setTimeout(function(){
+      if(document.body.classList.contains("auth-locked")
+         && !$("authLoading").hidden && $("authRetry").hidden) showAuth();
+    }, 4000);
     if(!window.supabase || !window.supabase.createClient){
       var sources=[
         "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
@@ -4689,7 +4693,10 @@ window.__authWatchdog=setTimeout(function(){
         var done=false;
         var timer=setTimeout(function(){ finish(false); },5000);
         function finish(ok){
-          if(done) return;
+          if(done){
+            if(window.supabase && window.supabase.createClient) initAuth();
+            return;
+          }
           done=true;
           clearTimeout(timer);
           if(ok && window.supabase && window.supabase.createClient) initAuth();
